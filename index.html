@@ -299,7 +299,8 @@ main footer{color:#bdcabe;gap:8px}
 #river .deal small{display:block;margin-top:3px}
 #river #journey button{font-size:13px;min-height:38px;padding:6px 10px}
 #river #journey button:disabled{opacity:.46;cursor:default}
-#roadFoot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 18px;border-top:1px solid #a8845480;background:#111b2afc}
+#roadBottom{position:sticky;bottom:0;z-index:2}
+#roadFoot{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 18px;border-top:1px solid #a8845480;background:#111b2afc}
 #roadFoot span{font-size:13px;color:#a9e8dc}
 #roadSheet .contract{background:#12232f;padding:10px;border-radius:8px;line-height:1.7;border-left:3px solid #dfad56;margin:9px 0;font-size:14px}
 #roadSheet .contract button{margin:4px 6px 0 0}
@@ -393,13 +394,41 @@ main footer{color:#bdcabe;gap:8px}
  #roadSheet.simple-road #roadBody{padding:10px 12px}
  #roadSheet.simple-road .openingOptions{grid-template-columns:1fr;gap:6px}
 }
+#roadSheet.simple-route #roadMap{height:clamp(143px,25vh,246px)}
+#roadSheet.simple-road .roadProgress{display:grid;gap:7px;margin:0 0 9px;padding:11px 13px;border:1px solid #4e685c;border-radius:12px;background:#192f29}
+.roadProgress .routeEnds{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#ffdfa4;font-size:15px}
+.roadProgress .routeEnds span{flex:1;text-align:center;color:#b2c9bb;font-size:14px}
+.roadProgress .routeEnds b:last-child{text-align:right}
+.roadProgress progress{width:100%;height:8px;border:0;accent-color:#e6c486;color:#e6c486;background:#304b43;border-radius:10px;overflow:hidden}
+.roadProgress progress::-webkit-progress-bar{background:#304b43}
+.roadProgress progress::-webkit-progress-value{background:#e6c486}
+.roadProgress progress::-moz-progress-bar{background:#e6c486}
+.roadMeters{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#roadSheet.simple-road .roadAlert{padding:10px 12px;margin:0 0 9px;background:#382d24;border:1px solid #988063;border-radius:10px;color:#ffe2b8}
+#roadSheet.simple-road #roadReceipt{min-height:32px;padding:6px 12px;margin:0;border-left:3px solid #eac884;background:#254033;color:#fff1d7;font-size:13px;line-height:1.45}
+#roadSheet.simple-road #roadReceipt:not([hidden]){border-top:1px solid #678774}
+#roadSheet.simple-route #roadFoot .roadDecisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+#roadSheet.simple-route #roadFoot .roadDecisions button{padding:5px 4px}
+#roadSheet.simple-road .marketTrade{margin:0 0 8px;padding:0 11px 9px;border:1px solid #53685b;border-radius:12px;background:#192e27}
+#roadSheet.simple-road .marketTrade>summary{cursor:pointer;padding:10px 1px;line-height:1.5;color:#f6e4c6}
+#roadSheet.simple-road .marketTrade>summary small{color:#b6cdbc}
+#roadSheet.simple-road .marketTrade[open]>summary{border-bottom:1px solid #486456}
+#roadSheet.simple-road .marketGoods{margin:0 0 3px}
+#roadSheet.simple-road .marketGoods>.deal{gap:6px;padding:7px 0;border-color:#466154}
+#roadSheet.simple-road .marketGoods>.deal:first-of-type{border-top:0}
+#roadSheet.simple-road .marketGoods>.deal b{display:block;color:#faecd0}
+#roadSheet.simple-road .marketGoods>.deal small{margin-top:1px;color:#bbd0bf;font-size:12px}
+#roadSheet.simple-road .marketGoods .stockHeld{color:#ffdf9c}
+#roadSheet.simple-road .marketGoods .deal button{min-width:68px;padding:6px 7px;white-space:nowrap}
+@media(max-width:450px){#roadSheet.simple-road #roadReceipt{padding-inline:10px}#roadSheet.simple-road .marketGoods .deal button{min-width:63px;padding:6px 4px}}
+@media(max-height:650px){#roadSheet.simple-route #roadMap{height:clamp(119px,23vh,159px)}}
 </style>
 <div id="journey" hidden>
  <div id="roadSheet" role="dialog" aria-labelledby="roadTitle">
   <header><b id="roadTitle"></b><small id="roadClock"></small></header>
   <canvas id="roadMap" aria-label="대륙 교역로"></canvas>
   <div id="roadBody"></div>
-  <div id="roadFoot"></div>
+  <div id="roadBottom"><div id="roadReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="roadFoot"></div></div>
  </div>
 </div>
 </section>
@@ -409,7 +438,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=07f27f9ca821" defer></script><script>'use strict'
+<script src="playtest.js?v=776b70adb3db" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -7700,6 +7729,7 @@ const TravelUI=(()=>{
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const btn=(k,text,off=false,i=0,main=false,goal='')=>'<button data-trip="'+k+'" data-item="'+i+'"'+(goal?' data-goal="'+goal+'"':'')+' '+(off?'disabled':'')+' class="'+(main?'primary':'')+'">'+text+'</button>'
  const wear=p=>Growth.fatigue(w,p)
+ const receipt=$('#roadReceipt'),receipts=new Set([241,242,243,245,249,252,257,281,282,291,352,353,397,404])
  let simple=false
  try{simple=sessionStorage.getItem('vivarium-travel-view')==='simple'}catch{}
  function useSimple(value){
@@ -7918,16 +7948,29 @@ const TravelUI=(()=>{
    (s.sale?'<br>당시 차익 '+Lives.goods[s.sale.i]+' +'+s.sale.gain+'냥/개':'')+
    '<br>'+(s.guide?esc(s.guide)+' · ':'')+(s.army?(s.threatAt!=null?'직행로 '+s.threatAt+'칸 부근에 적군 확인':'길목에 적군 흔적'):'조사 시점에 적군 흔적 없음')+'</p></div>'+EnterpriseUI.book(c.id)
  }
+ function roadProgress(t,a){
+  const back=t.phase==='return',home=w.cities[0],city=back?home:a
+  const piece=back&&(t.directBack||t),start=!back&&t.firstStop?t.firstStop.pivot:0
+  const total=t.path.length-1-start,done=Math.max(0,t.pos-start)
+  const remaining=back?piece.pos:Math.max(0,total-done)
+  const from=back?a:t.firstStop?w.cities[t.firstStop.id]:home
+  return '<section class="roadProgress" aria-label="이동 상황"><div class="routeEnds"><b>'+esc(from.name)+'</b><span aria-hidden="true">→</span><b>'+esc(city.name)+'</b></div>'+
+   (!back&&total>0?'<progress max="'+total+'" value="'+done+'" aria-label="현재 구간 이동"></progress>':'')+
+   '<div class="roadMeters"><small>'+(remaining?esc(city.name)+'까지 '+remaining+'칸':t.phase==='out'?'장터 도착 직전':'장터 앞 · 통과 대기')+'</small><small>원정 식량 '+Math.max(0,t.food-t.used)+'</small></div></section>'
+ }
  function render(t){
   const g=w.guild,a=w.cities[t.dest],away=t.phase==='market',prep=t.phase==='prepare',home=t.phase==='home'
   const town=away?a:w.cities[0],m=town.market,r=t.request,load=Travel.count(g.cargo),size=Travel.room(w)
   const total=t.pay+t.sales-t.spent
   const focus=simple&&t.returnLoop&&(prep||away||home)
-  sheet.classList.toggle('simple-road',!!focus)
+  const routeFocus=simple&&t.returnLoop&&['out','return','risk','border','marketClosed','outsideWait'].includes(t.phase)
+  sheet.classList.toggle('simple-road',!!(focus||routeFocus))
+  sheet.classList.toggle('simple-route',!!routeFocus)
   let main=''
   const status='<span>'+g.coins+'냥　짐 '+load+'/'+size+'</span>'
   sheet.classList.toggle('travelling',Travel.moving(t)||['risk','border'].includes(t.phase))
-  $('#roadClock').textContent=fmt(w.tick)+' · 식량 '+Math.max(0,t.food-t.used)
+  const progressVisible=routeFocus&&['out','return','risk','border'].includes(t.phase)
+  $('#roadClock').textContent=fmt(w.tick)+(progressVisible?'':' · 식량 '+Math.max(0,t.food-t.used))
   $('#roadTitle').textContent=t.phase==='marketClosed'||t.phase==='outsideWait'?a.name+' 성문 밖':t.phase==='layover'?a.name+' 체류':t.phase==='townwork'?a.name+' 현지 운반':Travel.moving(t)?(t.phase==='out'?a.name:w.cities[0].name)+' 방면':t.phase==='risk'?'길목의 위협':t.phase==='border'?'변경 관문':home?'귀환 정산':town.name+' 시장'
   let html='<div id="roadNote">'+esc(home?'본거지 도착 · 귀환 식량 사용 '+Math.min(t.food,t.used):t.news)+'</div>'
   const packing=prep?ReturnLoopUI.packed(t,btn,TravelCrew(t),planWorld===w&&t.dest===dest?purpose:'',focus):''
@@ -7939,7 +7982,15 @@ const TravelUI=(()=>{
   }else html+=packing+returned+recovery+opening
   if(away)html+=JourneyUI.comparison(t,btn)
   html+=JourneyUI.news(t)
-  if(t.decision&&t.phase==='marketClosed')html+=JourneyUI.closed(t,btn)+JourneyUI.comparison(t,btn)
+  if(routeFocus){
+   if(progressVisible)main+=roadProgress(t,a)
+   if(['risk','border','marketClosed','outsideWait'].includes(t.phase))main+='<div class="roadAlert">'+esc(t.news)+'</div>'
+  }
+  if(t.decision&&t.phase==='marketClosed'){
+   if(routeFocus)main+=JourneyUI.closed(t,btn)
+   else html+=JourneyUI.closed(t,btn)
+   html+=JourneyUI.comparison(t,btn)
+  }
   html+=JourneyUI.field(t,btn)
   if(away)html+=JourneyUI.offer(t,btn)+TownUI.memory(t)+TownUI.market(t,btn)
   html+=TownUI.aid(t,btn)+seasonTravel(t)
@@ -7964,31 +8015,41 @@ const TravelUI=(()=>{
    if(!prep&&g.caravanNews?.dest===t.dest)html+='<div class="tradeHint">'+esc(g.caravanNews.text)+'</div>'
   }
   if(t.phase!=='layover')html+=ItineraryUI.calendar(t)
-  if(t.phase==='marketClosed'){if(!t.decision)html+=AdventureUI.closed(t,btn);foot.innerHTML=status+btn(244,'본거지로 귀환')}
+  if(t.phase==='marketClosed'){
+   if(!t.decision){if(routeFocus)main+=AdventureUI.closed(t,btn);else html+=AdventureUI.closed(t,btn)}
+   foot.innerHTML=status+btn(244,'본거지로 귀환')
+  }
   else if(t.phase==='outsideWait')foot.innerHTML=status+'<span>다음 달 성문 확인</span>'
   else if(t.phase==='townwork')foot.innerHTML=status+'<span>현지 작업 중</span>'
   else if(t.phase==='layover')foot.innerHTML=status+'<span>시장 갱신 대기</span>'
   else if(Errands.travelling(t))html+=ErrandUI.expedition(t,btn)
   else if(Travel.moving(t)){
-   html+='<p>'+TravelCrew(t)+'　·　'+t.pos+' / '+(t.path.length-1)+'칸</p>'
+   if(!routeFocus)html+='<p>'+TravelCrew(t)+'　·　'+t.pos+' / '+(t.path.length-1)+'칸</p>'
+   if(routeFocus&&t.phase==='out'&&(t.detour||t.camp==='resting'||Travel.crossingWait(t)))main+='<p class="roadAlert">'+
+    (t.camp==='resting'?'야영 중':t.detour?'우회 중 · 한 달 대기':'물길이 불어 한 달 대기')+'</p>'
    if(t.phase==='out'&&t.growth&&!t.camp&&!t.detour&&t.food-t.used>=2)html+=btn(292,'야영 · 식량 2 · 한 달')
    html+=EnterpriseUI.road(t,btn)
    if(Growth.canRescue(w))html+='<div class="contract"><b>경쟁 길드 수레 구조</b><br>식량 2 · 한 달 소요<br>'+btn(288,'구조하고 다음 공동 운송에서 식량 추가 지원 받기')+'</div>'
    foot.innerHTML=status+(t.phase==='out'?btn(244,'돌아서기'):'<span>돌아오는 길</span>')
   }else if(t.phase==='border'){
-   html+='<div class="contract"><b>'+esc(a.name)+' 관문</b><br>'+
+   const gate='<div class="contract"><b>'+esc(a.name)+' 관문</b><br>'+
     btn(287,'통행료 '+Growth.fee+'냥',g.coins<Growth.fee,0)+
     btn(287,JourneyChoice.negotiates(w,t)?'담당 대원으로 관문 협상':'신뢰·인맥으로 협상',!Growth.canNegotiate(w,t),1)+
     btn(287,'우회 · 한 달',false,2)+btn(305,'12개월 통행증 · '+Itinerary.passCost+'냥',g.coins<Itinerary.passCost)+'</div>'
+   if(routeFocus)main+=gate;else html+=gate
    foot.innerHTML=status+btn(244,'되돌아가기')
   }else if(t.phase==='risk'){
-   html+='<p>'+TravelCrew(t)+'　·　우회하면 한 달이 더 걸립니다.</p>'
+   if(!routeFocus)html+='<p>'+TravelCrew(t)+'　·　우회하면 한 달이 더 걸립니다.</p>'
    const ps=Travel.crew(w,t)
-   if(Charter.canGuide(w,t))html+=btn(344,'안내인과 약탈자 우회')
+   if(Charter.canGuide(w,t)){
+    const guide=btn(344,'안내인과 약탈자 우회')
+    if(routeFocus)main+=guide;else html+=guide
+   }
    if(t.errand?.kind===3&&t.errand.loaded)html+='<div class="contract">선착 기한 '+fmt(t.rivalAt??t.rivalDue??t.errand.deadline)+'<br>'+btn(274,'강행군 · 예비 식량 2로 지연 방지')+'</div>'
    if(Travel.bonded(ps))html+='<p>인연 동행 · 호위 체력 +10</p>'
    if(!t.known&&(ps.some(p=>p.quest.role===1||p.trait==='호기심')||Travel.bonded(ps)))html+=btn(250,'샛길 조사 · 한 달 소요')
-   foot.innerHTML=btn(244,'되돌아가기')+btn(246,'우회')+btn(247,'직접 전투',false,0,true)
+   foot.innerHTML=routeFocus?'<div class="roadDecisions">'+btn(244,'되돌아가기')+btn(246,'우회 · 1개월',false,0,true)+btn(247,'직접 전투')+'</div>':
+    btn(244,'되돌아가기')+btn(246,'우회')+btn(247,'직접 전투',false,0,true)
   }else{
    html+=ErrandUI.panel(t,btn)
    if(home)html+=OperationsUI.ledger(t)
@@ -8029,7 +8090,7 @@ const TravelUI=(()=>{
    }
    if(away)html+=btn(249,'귀환 식량 +4 · 10냥',g.coins<10||town.food<10||!!t.supplies)
    html+=OperationsUI.market(t,town,btn)
-   let goods='<h3>교역품　<small>마을 금고 '+Math.floor(m.treasury)+'냥</small></h3>'
+   let goods=focus?'<div class="marketGoods">':'<h3>교역품　<small>마을 금고 '+Math.floor(m.treasury)+'냥</small></h3>'
    let rows=0
    Lives.goods.forEach((name,i)=>{
     const stock=Travel.stock(t,town,i,w)
@@ -8037,23 +8098,29 @@ const TravelUI=(()=>{
     if(!(home?g.cargo[i]:stock||g.cargo[i]||shelf||prep&&i===0))return
     const price=Travel.bid(town,i)
     rows++
-    goods+='<div class="deal"><span>'+name+'　짐 '+g.cargo[i]+'<small>재고 '+stock+(prep?' · 목적지 '+Math.max(1,t.prices[i]-1)+'냥':'')+'</small></span>'+
-     (home?'':btn(241,'구매 '+m.prices[i],!stock||g.coins<m.prices[i]||load>=size,i))+
-     btn(242,'판매 '+price,g.cargo[i]<=SupplyTrade.locked(t,i,w)||m.treasury<price||m.goods[i]>=50,i)+'</div>'+
+    goods+='<div class="deal"><span>'+(focus?'<b>'+name+'</b><small><span class="'+(g.cargo[i]?'stockHeld':'')+'">보유 '+g.cargo[i]+'개</span> · 장터 '+stock+'개</small>':
+     name+'　짐 '+g.cargo[i]+'<small>재고 '+stock+(prep?' · 목적지 '+Math.max(1,t.prices[i]-1)+'냥':'')+'</small>')+'</span>'+
+     (home?'':btn(241,'구매 '+m.prices[i]+(focus?'냥':''),!stock||g.coins<m.prices[i]||load>=size,i))+
+     btn(242,'판매 '+price+(focus?'냥':''),g.cargo[i]<=SupplyTrade.locked(t,i,w)||m.treasury<price||m.goods[i]>=50,i)+'</div>'+
      (away&&g.offices?.[town.id]&&(g.cargo[i]||shelf)?'<div class="shelfActions"><small>지부 보관 '+shelf+'개</small>'+
       btn(281,'보관',g.cargo[i]<=SupplyTrade.locked(t,i,w)||Travel.count(g.offices[town.id].personal||[])+Operations.inbound(w,town.id)>=Charter.capacity(w,town.id),i)+
       (shelf?btn(282,'회수',load>=size||TownTrade.available(w,town.id,i)<1,i):'')+'</div>':'')
    })
    if(!rows)goods+='<p>'+(home?'짐칸이 비었습니다.':'현재 거래할 물품이 없습니다.')+'</p>'
-   if(focus&&away&&(!main||r&&(r.closed||w.tick>Charter.due(t))&&!opening&&!recovery))main+=goods
-   else html+=goods
+   if(focus){
+    const marketOpen=previous===t.phase&&$('#marketTrade')?.open
+    if(away||prep||load)main+='<details class="marketTrade" id="marketTrade"'+(marketOpen||away&&(!main||r&&(r.closed||w.tick>Charter.due(t))&&!opening&&!recovery)?' open':'')+'><summary>'+
+     (home?'남은 짐 판매':'교역품 매매')+' <small>· 보유 '+load+'/'+size+'개</small></summary>'+goods+'</div></details>'
+   }else html+=goods
    const returnText=r&&r.paid<r.amount&&!t.opening?.done?(focus?'미납분 취소 후 귀환':'미납분 취소 · 귀환'):'본거지로 귀환'
    const shortCargo=focus&&prep&&r&&g.cargo[0]-SupplyTrade.locked(t,0,w)<r.amount
    const mainAction=!shortCargo&&!(focus&&home)&&!(focus&&away&&(opening||recovery||r&&r.paid<r.amount&&!t.opening?.done&&w.tick<=Charter.due(t)))
    foot.innerHTML=status+(prep?btn(248,'준비 종료'):'')+btn(home?248:244,prep?(shortCargo?'짐 덜 싣고 출발':focus?a.name+'로 출발':'출발'):home?'마을로':returnText,false,prep?3:0,mainAction)+(home&&t.tradeDetail?btn(248,'교역로 보기',false,1):'')
   }
   const showDetails=previous===t.phase&&$('#roadDetails')?.open
-  body.innerHTML=focus?'<div class="roadHighlights">'+main+'</div><details class="travelMore" id="roadDetails"'+(showDetails?' open':'')+'><summary>'+ (home?'거래 내역과 여정 기록':prep?'시장과 여행 세부 정보':'다른 거래와 마을 정보')+'</summary>'+html+'</details>':html
+  const active=document.activeElement,marketFocus=active?.closest('#marketTrade')?active.dataset:null
+  body.innerHTML=focus||routeFocus?'<div class="roadHighlights">'+main+'</div><details class="travelMore" id="roadDetails"'+(showDetails?' open':'')+'><summary>'+ (routeFocus?'여행 세부 정보':home?'거래 내역과 여정 기록':prep?'출발 세부 정보':'마을과 거래 정보')+'</summary>'+html+'</details>':html
+  if(marketFocus?.trip&&marketFocus.item!==undefined)$('#marketTrade [data-trip="'+Number(marketFocus.trip)+'"][data-item="'+Number(marketFocus.item)+'"]:not(:disabled)')?.focus({preventScroll:true})
   ErrandUI.faces()
   if($('#speaker'))Art.portrait($('#speaker').getContext('2d'),w.people.find(p=>p.id===t.heard.id)||t.heard,'#d8a361')
  }
@@ -8117,6 +8184,9 @@ const TravelUI=(()=>{
   if(act(w,0,k,arg)){
    if(paused)$('#rPause').click()
    acc=0;stamp='';Stage.reset();update();saveSlot(0);refresh()
+   if(simple&&t?.returnLoop&&w.guild.trip===t&&receipts.has(k)){
+    receipt.hidden=false;receipt.textContent=t.news
+   }
    if(next){select(next,t.phase==='prepare'?purpose:goal);GuildDesk.travel(t.phase==='prepare'?t.ids:undefined)}
   }else if(k===291)$('#marketOrderNote').textContent='지정가, 거래 수량, 운영금과 적재 공간을 확인하세요.'
  }
@@ -8128,6 +8198,7 @@ const TravelUI=(()=>{
   const key=w.tick+'-'+t.phase+'-'+w.commands.length
   const changed=stamp!==key||world!==w
   if(changed){
+   if(world!==w||previous!==t.phase){receipt.hidden=true;receipt.textContent=''}
    stamp=key;world=w;render(t)
    if(previous!==t.phase)sheet.scrollTop=0
    previous=t.phase
