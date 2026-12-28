@@ -329,7 +329,9 @@ main footer{color:#bdcabe;gap:8px}
 <div id="rEnd"><button id="gLog">모험 일지</button><button id="gFollow">원정 관전 중</button><button id="gSound">소리 켜기</button><button id="rOpen">숲 일지</button><button id="rPause">Ⅱ 정지</button><button id="rSpeed">1×</button><button id="rNames">이름 보기</button><button id="rBack">대륙으로 ↗</button></div>
 <div id="rCard" hidden><button id="rClose">×</button><h2 id="rWho"></h2><small id="rJob"></small><p id="rSoul"></p><p id="rWish"></p><p id="rHistory"></p><button id="rBless">✦ 별의 아이</button> <button id="rLife">생애 보기 ↗</button></div>
 <div id="rBook" hidden><button id="rShut">닫기</button><h2>✧ 강변의 숲</h2><small id="rFauna"></small><p id="rState"></p><div><button id="rBanish">늑대 쫓기　✦ 3</button> <button id="rSpring">마나 샘　✦ 3</button></div><p id="rTip"></p><div id="rEntries"></div></div><div id="rFoot"><button id="rNews" popovertarget="rRecent" title="최근 소식"></button><div id="rRecent" popover><button popovertarget="rRecent" popovertargetaction="hide">닫기</button><strong>최근 소식</strong><div id="rRecentList"></div></div><button id="rHide">풍경만 보기</button></div>
-<section id="battleHud" aria-label="전투 상태"><div class="battleHeading"><b id="battlePlace"></b><small id="battleRound"></small></div><div class="battleMeters"><div class="battleMeter"><div class="battleMeterLabel"><span id="battleAlly"></span><b id="battleAllyValue"></b></div><progress id="battleAllyHP" aria-label="아군 체력"></progress></div><div class="battleMeter foe"><div class="battleMeterLabel"><span id="battleFoe"></span><b id="battleFoeValue"></b></div><progress id="battleFoeHP" aria-label="상대 체력"></progress></div></div><style>
+<section id="battleHud" aria-label="전투 상태"><div class="battleHeading"><b id="battlePlace"></b><small id="battleRound"></small></div><div class="battleMeters"><div class="battleMeter"><div class="battleMeterLabel"><span id="battleAlly"></span><b id="battleAllyValue"></b></div><progress id="battleAllyHP" aria-label="아군 체력"></progress></div><div class="battleMeter foe"><div class="battleMeterLabel"><span id="battleFoe"></span><b id="battleFoeValue"></b></div><progress id="battleFoeHP" aria-label="상대 체력"></progress></div></div></section><div id="gMobile" aria-live="polite"><strong id="battleTurn"></strong><small id="battleDetail"></small></div><div id="gActions" hidden><button id="gWard">수호 ✦3</button><button id="gStrike">계시 ✦2</button><button id="gEscape">귀환 ✦1</button></div>
+<div id="gBox" hidden><button id="gClose">닫기</button><h2>강변 모험가 길드</h2><div id="gContent"></div></div>
+<style>
 #journey{position:absolute;inset:0;z-index:12;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;background:#091221dd;backdrop-filter:blur(5px);padding:10px}
 #roadSheet{width:min(840px,100%);max-height:100%;min-height:0;overflow:auto;background:linear-gradient(145deg,#23384a,#101623 76%);border:1px solid #b8965c;border-radius:14px;box-shadow:0 14px 50px #000a;scrollbar-width:thin}
 #roadSheet header{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;gap:10px;min-height:0}
@@ -509,8 +511,6 @@ main footer{color:#bdcabe;gap:8px}
   <div id="roadBottom"><div id="roadReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="roadFoot"></div></div>
  </div>
 </div>
-</section><div id="gMobile" aria-live="polite"><strong id="battleTurn"></strong><small id="battleDetail"></small></div><div id="gActions" hidden><button id="gWard">수호 ✦3</button><button id="gStrike">계시 ✦2</button><button id="gEscape">귀환 ✦1</button></div>
-<div id="gBox" hidden><button id="gClose">닫기</button><h2>강변 모험가 길드</h2><div id="gContent"></div></div>
 </section>
 
 <main>
@@ -518,7 +518,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=d109c69841a8" defer></script><script>'use strict'
+<script src="playtest.js?v=0829c2d4fd00" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
