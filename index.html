@@ -311,15 +311,55 @@ main footer{color:#bdcabe;gap:8px}
  #river.encounter.quiet #rEnd{display:none}
 }
 #battleDetail.heavy-turn{color:#ffcd92;font-weight:700}
+#river.journey-entry #guildEntry{grid-template-columns:minmax(0,1fr) auto auto;column-gap:7px}
+#river.journey-entry #inventoryOpen{grid-column:3;grid-row:2;min-height:52px}
+#river #inventoryOpen{min-width:44px;min-height:44px;padding:7px 11px;background:#263f34;color:#f5ead2;border-color:#657e70;box-shadow:none}
+#river #guildDesk button[data-do^="manageGear"],#river #guildDesk button[data-do="openBag"]{min-height:44px}
+#guildDesk.inventory-desk #guildStock,#guildDesk:not(.inventory-desk) #inventoryNote{display:none}
+#inventoryNav{margin:12px 15px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid #465f51;border-radius:11px;background:#0f2520}
+#river #guildDesk :is(#inventoryNav button,.gearMethod button,button[data-do="inventoryRecruit"]){min-height:44px;border-radius:8px;background:#243c34;border-color:#667e70;color:#f5ebd4;box-shadow:none}
+#river #guildDesk #inventoryNav button[aria-pressed="true"]{background:#3d4d3b;border-color:#c5a775;color:#ffe4a8;font-weight:750}
+#river #guildDesk.inventory-desk :is(button,select):focus-visible{outline:2px solid #ffdb8e;outline-offset:2px}
+#guildDesk.inventory-desk .head{justify-content:space-between}
+#guildDesk.inventory-desk #guildRoster{padding-top:11px}
+.packOverview,.packGoods,.gearCompare>div,.gearMethod,.packEmpty{margin:0;padding:11px 12px;border:1px solid #536c5e;border-radius:10px;background:#1d342c}
+.packOverview{display:grid;gap:7px}
+.packOverview div,.packGoods>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.packOverview strong,.packGoods dd{color:#ffe1a4;font-variant-numeric:tabular-nums}
+.packOverview progress{display:block;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#314b40;height:8px;accent-color:#e2bf7c}
+.packOverview progress::-webkit-progress-bar{background:#314b40}
+.packOverview progress::-webkit-progress-value{background:#e2bf7c}
+.packOverview progress::-moz-progress-bar{background:#e2bf7c}
+.packOverview span{color:#c9d7cb}
+.packGoods,.packOverview+.packEmpty{margin-top:8px}
+.packGoods>div{padding:8px 0}
+.packGoods>div+div{border-top:1px solid #4c6858}
+.packGoods dd{margin:0;font-weight:700}
+.gearMember{display:grid;gap:5px;color:#c9d7cb}
+.gearMember select{width:100%;min-height:44px;padding:7px 10px;border:1px solid #718579;border-radius:8px;background:#1c352c;color:#f4ead3;font-size:16px}
+.gearCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.gearCompare>div:only-child{grid-column:1/-1}
+.gearCompare>div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;overflow-wrap:anywhere}
+.gearCompare>div small{grid-column:1/-1;margin:0 0 3px}
+.gearCompare>div strong{color:#ffe1a4;font-size:18px;font-variant-numeric:tabular-nums}
+.gearCompare .gearUpgrade{border-color:#bc9f69;background:#304335}
+.gearEffect{margin:8px 0;color:#f0d9a6;font-size:13px}
+.gearMethods{display:grid;gap:5px}
+.gearMethod{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto);align-items:center;gap:6px;padding:6px 8px}
+.gearMethod small{overflow-wrap:anywhere}
+#inventoryNote:not(:empty){padding:9px 15px;color:#ffdfa5;background:#253e32;border-top:1px solid #567363}
+@media(max-width:460px){#inventoryNav{margin-inline:12px}.gearCompare>div{padding:8px}}
 </style>
 <section id="river" hidden>
-<div id="guildEntry"><div id="villageIdentity"><b>비바리움 2D</b></div><button id="guildOpen">길드 · 원정</button><button id="travelOpen" hidden>교역 여행</button></div>
+<div id="guildEntry"><div id="villageIdentity"><b>비바리움 2D</b></div><button id="guildOpen">길드 · 원정</button><button id="travelOpen" hidden>교역 여행</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
 <div id="guildOrders" role="group" aria-label="전투 행동" hidden></div>
 <dialog id="guildDesk" aria-labelledby="guildHeading">
  <div class="head"><h2 id="guildHeading">모험가 길드</h2><button id="guildMode">자동 관전으로</button><button id="guildView" hidden>상세 보기</button><button id="guildExit">닫기</button></div>
  <div id="guildStock"></div>
  <div id="guildTabs"><button id="guildTeam">원정 편성</button><button id="guildTravel">교역 여행</button><button id="guildShop">영입 · 성장</button><button id="guildOffice">경영</button></div>
+ <div id="inventoryNav" role="group" aria-label="가방 보기" hidden><button type="button" data-pane="bag" aria-pressed="true">보유 물품</button><button type="button" data-pane="gear" aria-pressed="false">장착 장비</button></div>
  <div id="guildRoster"></div>
+ <div id="inventoryNote" role="status" aria-atomic="true"></div>
  <div id="guildFoot"><div id="guildPicked"></div><button id="guildGo" class="primary">출발</button></div>
 </dialog>
 <img id="summer" src="summer.png" alt=""><img id="autumn" src="autumn.png" alt=""><img id="winter" src="winter.png" alt=""><img id="fauna" src="fauna.png" alt=""><img src="river.png" id="plate" alt=""><img src="people.png" id="castSheet" alt="">
@@ -502,10 +542,12 @@ main footer{color:#bdcabe;gap:8px}
 #roadSheet.simple-road .marketGoods .deal button{min-width:68px;padding:6px 7px;white-space:nowrap}
 @media(max-width:450px){#roadSheet.simple-road #roadReceipt{padding-inline:10px}#roadSheet.simple-road .marketGoods .deal button{min-width:63px;padding:6px 4px}}
 @media(max-height:650px){#roadSheet.simple-route #roadMap{height:clamp(119px,23vh,159px)}}
+#roadSheet #roadTitle{margin-right:auto;overflow-wrap:anywhere}
+#river #journey #roadInventory{min-width:44px;min-height:44px;flex:none}
 </style>
 <div id="journey" hidden>
  <div id="roadSheet" role="dialog" aria-labelledby="roadTitle">
-  <header><b id="roadTitle"></b><small id="roadClock"></small></header>
+  <header><b id="roadTitle"></b><small id="roadClock"></small><button type="button" id="roadInventory">가방</button></header>
   <canvas id="roadMap" aria-label="대륙 교역로"></canvas>
   <div id="roadBody"></div>
   <div id="roadBottom"><div id="roadReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="roadFoot"></div></div>
@@ -518,7 +560,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=0829c2d4fd00" defer></script><script>'use strict'
+<script src="playtest.js?v=14de17e2db6a" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -7618,6 +7660,8 @@ const GuildDesk=(()=>{
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const button=(action,text,off=false,cls='')=>'<button type="button" data-do="'+action+'" class="'+cls+'" '+(off?'disabled':'')+'>'+text+'</button>'
  let team=[],site=0,mode='team',owner,signature=''
+ let inventoryPane='bag',inventoryFrom='',equipmentId=0
+ const packNav=$('#inventoryNav'),packNote=$('#inventoryNote'),close=$('#guildExit')
  function run(k,arg=0){
   if(!act(w,0,k,arg))return false
   signature='';Stage.reset();update();saveSlot(0);return true
@@ -7639,23 +7683,32 @@ const GuildDesk=(()=>{
  function render(){
   const g=w.guild,c=w.cities[0],level=g.level||1,pool=Guild.candidates(w)
   const active=g.party||!g.manual,simple=mode==='travel'&&!active&&TravelUI.simple,result=mode==='result'&&g.report
+  const inventory=mode==='inventory'
   desk.classList.toggle('result-desk',!!result)
   desk.classList.toggle('simple-trip',simple)
+  desk.classList.toggle('inventory-desk',inventory)
+  close.textContent=inventory&&inventoryFrom?'뒤로':'닫기'
+  packNav.hidden=!inventory
   const titles={team:'길드 원정',travel:'교역 준비',office:'길드 운영',shop:'영입과 성장',result:'원정 결과'}
-  $('#guildHeading').textContent=result?'원정 결과':simple?'여행 준비':active?'모험가 길드':titles[mode]
+  $('#guildHeading').textContent=inventory?'가방':result?'원정 결과':simple?'여행 준비':active?'모험가 길드':titles[mode]
   const view=$('#guildView')
   view.hidden=mode!=='travel'||!!active
   view.textContent=simple?'상세 보기':'간단히 보기'
   $('#guildMode').textContent=g.manual?'자동 관전으로':'직접 지휘하기'
   $('#guildMode').disabled=!!g.party?.order
-  $('#guildMode').hidden=!!result
+  $('#guildMode').hidden=!!result||inventory
   $('#guildStock').textContent='길드 Lv.'+level+'　 식량 '+Math.floor(c.food)+'　 석재 '+Math.floor(c.stone)+'　 '+g.wins+'승'
   $('#guildFoot').hidden=!!active||mode!=='team'
-  $('#guildTabs').hidden=!!active||!!result
+  $('#guildTabs').hidden=!!active||!!result||inventory
   $('#guildTeam').classList.toggle('chosen',mode==='team')
   $('#guildShop').classList.toggle('chosen',mode==='shop')
   $('#guildTravel').classList.toggle('chosen',mode==='travel')
   $('#guildOffice').classList.toggle('chosen',mode==='office')
+  if(inventory){
+   for(const tab of packNav.querySelectorAll('button'))tab.setAttribute('aria-pressed',String(tab.dataset.pane===inventoryPane))
+   list.innerHTML=inventoryPane==='bag'?InventoryUI.bag(g.trip):InventoryUI.equipment(pool,equipmentId,button,esc)
+   return
+  }
   if(mode==='office'&&!active){OfficeUI.render(pool);return}
   if(mode==='travel')team=team.filter(id=>pool.some(p=>p.id===id))
   if(mode==='travel'&&!active){$('#guildFoot').hidden=false;TravelUI.plan(team,pool);return}
@@ -7680,7 +7733,7 @@ const GuildDesk=(()=>{
    const stat=Math.round([p.power,(p.power+p.charm)/2,p.wit+p.magic*2][role])
    const text='<b>'+esc(p.name)+'　'+Guild.roles[role]+'</b><small>역량 '+stat+' · '+(a?Guild.grade(a.wins)+'급　경험 '+a.xp+' · '+Guild.gear[role]+' +'+a.gear:'신입 · '+esc(p.trait))+'</small>'
    if(mode==='team')return button('pick:'+p.id,'<span>'+(idx<0?'＋':idx+1)+'</span>'+text,idx<0&&team.length===3,'member'+(idx>=0?' chosen':''))
-   return '<div class="member">'+text+'<div>'+(a?button('train:'+p.id,'훈련 · 식량 6',a.xp>=160||c.food<13)+button('gear:'+p.id,'강화 · 석재 6',a.gear>=9||c.stone<6):button('hire:'+p.id,'영입'))+'</div></div>'
+   return '<div class="member">'+text+'<div>'+(a?button('manageGear:'+p.id,'장비 보기')+button('train:'+p.id,'훈련 · 식량 6',a.xp>=160||c.food<13):button('hire:'+p.id,'영입'))+'</div></div>'
   })
   list.innerHTML=head+'<h3>출전 가능　'+pool.length+'명</h3>'+rows.join('')+(pool.length<2?'<p>마을에서 대원들의 회복을 기다립니다.</p>':'')+lastResult
  }
@@ -7689,9 +7742,31 @@ const GuildDesk=(()=>{
   if(previousTeam)team=previousTeam.slice()
   mode=page;desk.showModal();render();list.scrollTop=0
  }
+ function showInventory(pane='bag',id=0){
+  inventoryFrom=desk.open?mode:''
+  inventoryPane=pane;equipmentId=id;packNote.textContent=''
+  if(inventoryFrom){mode='inventory';render();list.scrollTop=0}
+  else open('inventory')
+  if(pane==='gear')list.querySelector('select')?.focus({preventScroll:true})
+  else packNav.querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+ }
  entry.onclick=()=>{TravelUI.useSimple(false);open('team')}
  travelEntry.onclick=()=>{TravelUI.useSimple(true);open('travel')}
- $('#guildExit').onclick=()=>desk.close()
+ $('#inventoryOpen').onclick=$('#roadInventory').onclick=()=>showInventory()
+ close.onclick=()=>{
+  if(mode==='inventory'&&inventoryFrom){mode=inventoryFrom;render();list.scrollTop=0;return}
+  desk.close()
+ }
+ packNav.onclick=e=>{
+  const pane=e.target.closest('button')?.dataset.pane
+  if(!pane||pane===inventoryPane)return
+  inventoryPane=pane;packNote.textContent='';render();list.scrollTop=0
+ }
+ list.addEventListener('change',e=>{
+  if(e.target.id!=='equipmentMember')return
+  equipmentId=Number(e.target.value);packNote.textContent='';render()
+  $('#equipmentMember').focus({preventScroll:true})
+ })
  $('#guildView').onclick=()=>{TravelUI.useSimple(!TravelUI.simple);render();list.scrollTop=0}
  $('#guildOffice').onclick=()=>{mode='office';render();list.scrollTop=0}
  $('#guildTravel').onclick=()=>{mode='travel';render();list.scrollTop=0}
@@ -7720,7 +7795,19 @@ const GuildDesk=(()=>{
    const fields=['item','price','limit'].map(key=>list.querySelector('[data-reserve-'+key+'="'+id+'"]'))
    if(fields.every(f=>f?.value!==''&&f?.checkValidity()))run(264,[id,...fields.map(f=>+f.value)])
   }else if(action==='sendReserve')run(265,id)
-  else if(action==='forge')run(262,id)
+  else if(action==='openBag'){showInventory();return}
+  else if(action==='manageGear'){showInventory('gear',id);return}
+  else if(action==='inventoryRecruit'){mode='shop';render();list.scrollTop=0;return}
+  else if(action==='gear'||action==='forge'){
+   equipmentId=id
+   const changed=run(action==='gear'?224:262,id)
+   const p=w.people.find(p=>p.id===id)
+   packNote.textContent=changed?Guild.gear[p.quest.role]+' +'+p.quest.gear+' 장착 완료':'대원 상태와 재료를 다시 확인해 주세요.'
+   const y=list.scrollTop;render();list.scrollTop=y
+   const nextFocus=list.querySelector('button[data-do="'+b.dataset.do+'"]:enabled')||$('#equipmentMember')
+   nextFocus?.focus({preventScroll:true})
+   return
+  }
   else if(action==='inheritance')run(266,[+$('#legacyMentor').value,+$('#legacyPupil').value,$('#legacyKind').value])
   else if(action==='lesson')run(263,[+$('#mentor').value,+$('#pupil').value])
   else if(action==='next'){mode='team';list.scrollTop=0}
@@ -7779,7 +7866,7 @@ const GuildDesk=(()=>{
   else if(action==='route'||action==='tradeAgain')TravelUI.select(id)
   else if(action==='site')site=id
   else if(action==='pick')team=team.includes(id)?team.filter(i=>i!==id):team.concat(id)
-  else run({level:225,train:226,gear:224,hire:227}[action],id||0)
+  else run({level:225,train:226,hire:227}[action],id||0)
   const y=action==='tradeAgain'?0:list.scrollTop;render();list.scrollTop=y
  }
  orders.onclick=e=>{
@@ -7797,11 +7884,19 @@ const GuildDesk=(()=>{
   const key=[w.tick,manual,q?.stage,q?.round,!!g.trip,ready,paused].join(':')
   if(key===signature&&owner===w)return
   signature=key
-  if(owner!==w){team=[];site=0;owner=w}
+  if(owner!==w){
+   if(desk.open&&mode==='inventory')desk.close()
+   team=[];site=0;owner=w
+  }
+  if(desk.open&&mode==='inventory'&&inventoryPane==='bag'){
+   const html=InventoryUI.bag(g.trip)
+   if(list.innerHTML!==html)list.innerHTML=html
+  }
   $('#gFollow').hidden=manual
   entry.hidden=!!g.trip
   travelEntry.hidden=!manual||!!q||!!g.trip
   const available=manual&&!q&&!g.trip,first=available&&!g.firstJourney&&!g.lastTrip?.used
+  $('#inventoryOpen').hidden=!available
   village.classList.toggle('village-command',available)
   village.classList.toggle('journey-entry',first)
   if(!available&&village.classList.contains('controls-open')){
@@ -7819,6 +7914,47 @@ const GuildDesk=(()=>{
    button(233,'물약 <small>'+q.potions+'개</small>',!q.potions||q.hp>=q.max)+button(234,'귀환')
  }
  return {refresh,travel(ids){open('travel',ids)},summary(){if(w.guild.report)open('result')},get open(){return desk.open}}
+})()
+
+;
+const InventoryUI=(()=>{
+ function bag(t){
+  const cargo=Travel.bag(w),used=Travel.count(cargo),capacity=Travel.room(w)
+  const goods=Lives.goods.map((name,i)=>{
+   if(!cargo[i])return ''
+   const locked=Math.min(cargo[i],SupplyTrade.locked(t,i,w))
+   return '<div><dt>'+name+(locked?'<small>계약에 배정 '+locked+'개</small>':'')+'</dt><dd>'+cargo[i]+'개</dd></div>'
+  }).join('')
+  return '<section class="packOverview" aria-label="짐칸 요약"><div><b>짐칸</b><strong>'+used+' / '+capacity+'칸</strong></div>'+
+   '<progress aria-label="짐칸 사용량" value="'+used+'" max="'+capacity+'"></progress>'+
+   '<div><span>운영금</span><b>'+Travel.cash(w)+'냥</b></div>'+
+   (t?'<div><span>남은 여행 식량</span><b>'+Math.max(0,t.food-t.used)+'</b></div>':'')+'</section>'+
+   (goods?'<dl class="packGoods" aria-label="보유 물품">'+goods+'</dl>':'<p class="packEmpty">짐칸이 비어 있어요.</p>')
+ }
+ function equipment(pool,selected,button,esc){
+  const t=w.guild.trip,away=!!(t||w.guild.party||!w.guild.manual)
+  const members=w.people.filter(p=>p.quest&&(t?t.ids.includes(p.id):p.city===0))
+  const available=new Set(pool.map(p=>p.id))
+  const member=members.find(p=>p.id===selected)||members.find(p=>available.has(p.id))||members[0]
+  if(!member)return '<p class="packEmpty">'+(t?'착용 장비를 가진 여행 대원이 없어요.':'영입한 대원이 없어요.')+'</p>'+
+   (away?'':button('inventoryRecruit','대원 영입으로',false,'wide'))
+  const a=member.quest,name=Guild.gear[a.role],max=a.gear>=9
+  const options=members.map(p=>'<option value="'+p.id+'"'+(p===member?' selected':'')+'>'+esc(p.name)+' · '+Guild.roles[p.quest.role]+'</option>').join('')
+  const stone=Math.floor(w.cities[0].stone),iron=Travel.bag(w)[2],cash=Travel.cash(w)
+  const blocked=away?'장비는 마을로 돌아온 뒤 바꿀 수 있어요.':!available.has(member.id)?'지금은 이 대원의 장비를 바꿀 수 없어요.':''
+  const method=(action,label,cost,owned,off)=>'<div class="gearMethod"><div><b>'+cost+'</b><small>보유 '+owned+'</small></div>'+
+   button(action+':'+member.id,label,off)+'</div>'
+  return '<label class="gearMember" for="equipmentMember">대원<select id="equipmentMember">'+options+'</select></label>'+
+   '<div class="gearCompare"><div><small>현재 장비</small><b>'+name+'</b><strong>+'+a.gear+'</strong></div>'+
+   (max?'':'<div class="gearUpgrade"><small>변경 후</small><b>'+name+'</b><strong>+'+(a.gear+1)+'</strong></div>')+'</div>'+
+   (max?'<p class="gearEffect">최고 단계에 도달했어요.</p>':
+    '<p class="gearEffect">장비 단계 +1 · 공격·기술 피해 증가</p>'+
+    (blocked?'<p class="packEmpty">'+blocked+'</p>':
+     '<h3>장비 변경 방법</h3><div class="gearMethods">'+
+      method('gear','강화','석재 6','석재 '+stone,stone<6)+
+      method('forge','제작 후 장착','철괴 1개 · 4냥','철괴 '+iron+'개 · '+cash+'냥',!iron||cash<4)+'</div>'))
+ }
+ return {bag,equipment}
 })()
 
 ;
@@ -8416,7 +8552,8 @@ const OfficeUI=(()=>{
   const roster=$('#guildRoster'),open=new Map([...roster.querySelectorAll('.officeBlock')].map(el=>[el.dataset.officeGroup,el.open]))
   const group=(id,title,initial=false)=>'<details class="officeBlock" data-office-group="'+id+'"'+((open.get(id)??initial)?' open':'')+'><summary>'+title+'</summary><div>'
   const end='</div></details>'
-  let html='<div class="missionResult officeBalance"><b>길드 운영금　'+cash+'냥</b><br>'+ (cargo.map((n,i)=>n?Lives.goods[i]+' '+n:'').filter(Boolean).join(' · ')||'보관 중인 교역품 없음')+'</div>'
+  let html='<div class="missionResult officeBalance"><b>길드 운영금　'+cash+'냥</b><br>'+ (cargo.map((n,i)=>n?Lives.goods[i]+' '+n:'').filter(Boolean).join(' · ')||'보관 중인 교역품 없음')+
+   action('openBag','가방 보기',false)+'</div>'
   html+=group('branches','교역 지부',true)
   if(!g.enterprise)html+=action('enterprise','길드 교역 경쟁과 전문 수련 시작',false)
   if(!g.supplyRival)html+=action('supplyRival','납품 길드와 함께 교역',false)
@@ -8473,11 +8610,7 @@ const OfficeUI=(()=>{
    const i=p.quest.inheritance
    html+='<p class="tradeHint">'+esc(p.name)+' · '+esc(i.mentor)+'의 '+Network.legacyNames[i.kind]+(i.used?' · 사용 완료':' · 사용 가능')+'</p>'
   }
-  html+=end+group('gear','장비 제작 · 철괴 '+cargo[2]+'개')
-  if(cargo[2])for(const p of pool.filter(p=>p.quest&&p.quest.gear<9)){
-   html+=action('forge:'+p.id,esc(p.name)+' · '+Guild.gear[p.quest.role]+' +'+(p.quest.gear+1)+'　철괴 1 · 4냥',cash<4)
-  }
-  else html+='<small>귀환 후 철괴를 보관하면 장비 재료로 쓸 수 있습니다.</small>'
+  html+=end+group('gear','장비 제작 · 철괴 '+cargo[2]+'개')+action('manageGear','장비 화면 열기',false)
   html+=end+group('history','길드 연대기')
   if(g.lastTrip)html+='<p>'+fmt(g.lastTrip.at)+' · '+esc(w.cities[g.lastTrip.dest].name)+' 방면 수지 '+(g.lastTrip.sales+g.lastTrip.pay-g.lastTrip.spent)+'냥</p>'
   for(const l of g.book||[])html+='<p>'+fmt(l.at)+' · '+esc(l.text)+'</p>'
