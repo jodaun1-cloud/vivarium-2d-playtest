@@ -96,6 +96,27 @@ body{background:radial-gradient(ellipse at 15% -20%,#354957,#172938 52%,#0e1924)
 @media(max-width:640px){#river #rNews{font-size:12px;padding:6px;max-width:calc(100% - 94px)}#rCard{bottom:76px}}
 #river #guildOpen,#river .primary{background:linear-gradient(#ffdf9f,#dbab5f);color:#292010;font-weight:bold;border-color:#fff1bd}
 #guildEntry{position:absolute;left:18px;bottom:78px;display:flex;gap:6px}
+#villageIdentity,#river #villageTools{display:none}
+#river.journey-entry #villageTools{display:block;position:absolute;z-index:3;top:68px;right:16px;min-height:42px;padding:7px 14px;border-color:#c8b78c;background:#0d2020e8}
+#river.journey-entry.quiet #villageTools{display:none}
+#river.journey-entry #rEnd{top:116px;right:16px;z-index:3;flex-wrap:wrap;max-width:min(356px,94vw);padding:8px;background:#0b201ff7;border:1px solid #756f59;border-radius:12px}
+#river.journey-entry:not(.controls-open) #rFoot,#river.journey-entry:not(.controls-open) #rEnd button:not(#rBack){display:none}
+#river.journey-entry:not(.controls-open) #rEnd{top:68px;right:120px;padding:0;background:none;border:0}
+#river.journey-entry:not(.controls-open) #rEnd #rBack{min-height:42px;padding:7px 12px;background:#0d2020e8;border-color:#c8b78c}
+@media(max-width:990px){#river.journey-entry:not(.controls-open) #rEnd{top:54px;right:100px}}
+@media(max-height:510px){#river.journey-entry:not(.controls-open) #rEnd{top:8px}}
+#river.journey-entry.quiet #rEnd{display:none}
+#river.journey-entry #rHead{border-color:#bdaf805e;background:#0b1b1ae6;box-shadow:0 6px 24px #060c13a0}
+#river.journey-entry #guildEntry{left:18px;right:auto;bottom:24px;width:min(420px,calc(100vw - 36px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:18px;border:1px solid #d9c59572;border-radius:18px;background:linear-gradient(135deg,#192d29f7,#102121f5);box-shadow:0 16px 50px #070e15d9;align-items:center}
+#river.journey-entry.controls-open #guildEntry{bottom:72px}
+#river.journey-entry #villageIdentity{display:block;grid-column:1/-1;color:#f9eed6;font:700 25px/1.2 Batang,serif}
+#river.journey-entry #travelOpen{grid-column:1;grid-row:2;min-height:52px;padding:10px 12px;border-color:#f7e4ad;background:#eac785;color:#292316;box-shadow:none;font-size:15px;font-weight:800}
+#river.journey-entry #guildOpen{grid-column:2;grid-row:2;min-height:52px;padding:8px 12px;background:#243935;color:#f4e7c9;border-color:#ac9e785f;box-shadow:none;font-weight:600}
+#river.journey-entry #travelOpen:hover,#river.journey-entry #travelOpen:focus-visible{background:#f7dba2}
+@media(max-width:990px){#river.journey-entry #villageTools{top:54px;right:8px}#river.journey-entry #rEnd{top:103px;right:8px}}
+@media(max-width:600px){#river.journey-entry #guildEntry{left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:14px 15px}#river.journey-entry.controls-open #guildEntry{bottom:63px}#river.journey-entry #villageIdentity{font-size:23px}}
+@media(max-height:510px){#river.journey-entry #villageTools{top:8px}#river.journey-entry #rEnd{top:58px}}
+#river.journey-entry.quiet #guildEntry,#river.journey-entry:has(#rCard:not([hidden])) #guildEntry{display:none}
 #river #travelOpen{min-height:44px;color:#ffdf9f;border-color:#d7b475}
 #river:has(#rCard:not([hidden])) #guildEntry{display:none}
 #river.encounter #guildEntry{top:65px;bottom:auto;left:45%}
@@ -143,7 +164,7 @@ body{background:radial-gradient(ellipse at 15% -20%,#354957,#172938 52%,#0e1924)
 }
 </style>
 <section id="river" hidden>
-<div id="guildEntry"><button id="guildOpen">길드 · 원정</button><button id="travelOpen" hidden>교역 여행</button></div>
+<div id="guildEntry"><div id="villageIdentity"><b>비바리움 2D</b></div><button id="guildOpen">길드 · 원정</button><button id="travelOpen" hidden>교역 여행</button></div>
 <div id="guildOrders" hidden></div>
 <dialog id="guildDesk" aria-labelledby="guildHeading">
  <div class="head"><h2 id="guildHeading">모험가 길드</h2><button id="guildMode">자동 관전으로</button><button id="guildExit">닫기</button></div>
@@ -155,7 +176,7 @@ body{background:radial-gradient(ellipse at 15% -20%,#354957,#172938 52%,#0e1924)
 <img id="summer" src="summer.png" alt=""><img id="autumn" src="autumn.png" alt=""><img id="winter" src="winter.png" alt=""><img id="fauna" src="fauna.png" alt=""><img src="river.png" id="plate" alt=""><img src="people.png" id="castSheet" alt="">
 <img id="gForest" src="forest.png" alt=""><img id="gMine" src="mine.png" alt=""><img id="gActors" src="heroes.png" alt="">
 <div id="rPan"><canvas width="1672" height="941" id="rCanvas" aria-label="강변 광장 · 주민을 누르면 생애와 소망을 봅니다"></canvas></div>
-<div id="rHead"><strong id="rTitle"></strong><span id="rDate"></span><span id="rPop"></span></div>
+<div id="rHead"><strong id="rTitle"></strong><span id="rDate"></span><span id="rPop"></span></div><button id="villageTools" aria-controls="rEnd" aria-expanded="false">마을 메뉴</button>
 <div id="rEnd"><button id="gLog">모험 일지</button><button id="gFollow">원정 관전 중</button><button id="gSound">소리 켜기</button><button id="rOpen">숲 일지</button><button id="rPause">Ⅱ 정지</button><button id="rSpeed">1×</button><button id="rNames">이름 보기</button><button id="rBack">대륙으로 ↗</button></div>
 <div id="rCard" hidden><button id="rClose">×</button><h2 id="rWho"></h2><small id="rJob"></small><p id="rSoul"></p><p id="rWish"></p><p id="rHistory"></p><button id="rBless">✦ 별의 아이</button> <button id="rLife">생애 보기 ↗</button></div>
 <div id="rBook" hidden><button id="rShut">닫기</button><h2>✧ 강변의 숲</h2><small id="rFauna"></small><p id="rState"></p><div><button id="rBanish">늑대 쫓기　✦ 3</button> <button id="rSpring">마나 샘　✦ 3</button></div><p id="rTip"></p><div id="rEntries"></div></div><div id="rFoot"><button id="rNews" popovertarget="rRecent" title="최근 소식"></button><div id="rRecent" popover><button popovertarget="rRecent" popovertargetaction="hide">닫기</button><strong>최근 소식</strong><div id="rRecentList"></div></div><button id="rHide">풍경만 보기</button></div>
@@ -247,6 +268,62 @@ body{background:radial-gradient(ellipse at 15% -20%,#354957,#172938 52%,#0e1924)
 .discovery{text-align:center;background:linear-gradient(110deg,#15313c,#162331);border:1px solid #bd9c5d;padding:15px;border-radius:8px}
 .discovery h2{font:700 28px Batang,serif;letter-spacing:4px;color:#ffda88;margin:8px}
 @media(max-width:480px){#roadBody .errand{font-size:13px;gap:6px;padding:8px}.errand canvas{width:35px}}
+/* Common travel actions sit above the optional ledger and world details. */
+#river #guildDesk.simple-trip{width:min(530px,calc(100vw - 18px));max-height:93dvh;padding:0;border:1px solid #77877a;border-radius:18px;background:#122725;box-shadow:0 22px 65px #040b0ad9;color:#f4ead3}
+#guildDesk.simple-trip[open]{gap:0}
+#guildDesk.simple-trip .head{padding:16px 18px;border-bottom:1px solid #314741;background:#172d28}
+#guildDesk.simple-trip .head h2{font:700 25px/1.25 Batang,serif;color:#f8eed8;margin:0}
+#guildDesk.simple-trip :is(#guildMode,#guildStock,#guildTabs){display:none}
+#guildDesk.simple-trip #guildRoster{padding:16px 18px}
+#guildDesk.simple-trip #guildFoot{padding:12px 18px 15px;background:#10231f;border-top:1px solid #314741}
+#guildDesk.simple-trip #guildPicked{font-size:12px;color:#bccac0;line-height:1.4}
+#river #guildDesk.simple-trip button,#river #journey .simple-road button{min-height:44px;border-radius:10px;box-shadow:none}
+#river #guildDesk.simple-trip button:not(.primary):not(.chosen),#river #journey .simple-road button:not(.primary){background:#243a34;border-color:#647369;color:#f4ebd6}
+#river #guildDesk.simple-trip button.primary,#river #journey .simple-road button.primary{background:#ecc986;color:#242718;border-color:#ecc986;font-weight:800}
+#river #guildDesk.simple-trip button:focus-visible,#river #journey .simple-road button:focus-visible,#river .travelMore summary:focus-visible{outline:2px solid #ffe0a1;outline-offset:2px}
+#river #guildDesk.simple-trip .simpleRoute:focus-visible{outline-offset:3px}
+#river #guildDesk.simple-trip #guildGo{min-width:116px}
+.travelBasics{padding:0;border:0;display:grid;gap:11px}
+.travelBasics .travelStep{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+#guildDesk.simple-trip .travelBasics h3{margin:0;font-size:17px;color:#f7edd7}
+#guildDesk.simple-trip .travelBasics small{margin:0;color:#bccac0;font-size:12px;line-height:1.45}
+.simpleRoutes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:8px}
+#river #guildDesk.simple-trip .simpleRoute{text-align:left;padding:11px 12px;min-height:82px;display:grid;align-content:center;gap:3px}
+#river #guildDesk.simple-trip .simpleRoute b{font-size:16px;color:#f5ead2;display:block}
+#river #guildDesk.simple-trip .simpleRoute.chosen{background:#2c4136;box-shadow:inset 0 0 0 1px #dfbd82;border-color:#dfbd82}
+#river #guildDesk.simple-trip .simpleRoute.chosen b{color:#ffdda3}
+.simpleCrew,.simpleNotice{padding:12px;background:#1a302a;border:1px solid #3a5348;border-radius:12px}
+.simpleCrew p{margin:6px 0 2px;color:#e8ecdf;font-size:13px}
+.simpleCrew button,.simpleNotice button{margin:7px 4px 0 0}
+.simpleCrew summary,.travelMore summary{cursor:pointer;color:#e8e5d6;font-size:14px;padding:9px 2px;line-height:1.4}
+.travelMore{margin-top:12px;padding:0 10px 3px;border-top:1px solid #465a50}
+.travelMore[open]{padding-bottom:10px}
+.simpleIntent{color:#ffdda3!important}
+#roadSheet.simple-road{background:#132925;border:1px solid #818e7f;border-radius:18px;color:#f4ead3;box-shadow:0 22px 65px #040b0acb}
+#roadSheet.simple-road header{background:#172d28;border-bottom:1px solid #40554d;padding:13px 17px}
+#roadSheet.simple-road #roadTitle{color:#f8eed8;font-size:25px}
+#roadSheet.simple-road #roadClock{color:#bbcbc0;white-space:nowrap}
+#roadSheet.simple-road #roadMap{height:clamp(116px,19vh,175px);object-fit:fill;background:#203732}
+#roadSheet.simple-road .tripOverview,#roadSheet.simple-road .contract{padding:13px;margin:0 0 8px;border:1px solid #4c6458;border-radius:12px;background:#1b322b;color:#f4ead3}
+#roadSheet.simple-road .tripOverview> b,#roadSheet.simple-road .openingChoice>b{font-size:18px;color:#ffdfaa}
+#roadSheet.simple-road :is(.tripOverview,.contract) small{color:#c4d6c8;font-size:13px;line-height:1.5}
+#roadSheet.simple-road .tripPacking{border-color:#4c6458}
+#roadSheet.simple-road .tripNext{gap:8px}
+#roadSheet.simple-road .tripNext article{padding:10px;border:1px solid #4c6458;border-radius:10px;background:#152c25}
+#roadSheet.simple-road .tripNext b{display:block;color:#ffdfaa}
+#roadSheet.simple-road #roadFoot{background:#11251f;border-color:#40554d;padding:10px 14px}
+#roadSheet.simple-road #roadFoot span{color:#c5d9c9}
+#roadSheet.simple-road .roadHighlights>.deal{padding:7px 3px}
+@media(max-width:600px){
+ #river #guildDesk.simple-trip .head{padding:13px 14px}
+ #guildDesk.simple-trip #guildRoster{padding:12px 14px}
+ #guildDesk.simple-trip #guildFoot{padding:9px 14px 12px}
+ #roadSheet.simple-road #roadTitle{font-size:20px}
+ #roadSheet.simple-road header{padding:10px 12px}
+ #roadSheet.simple-road #roadMap{height:clamp(93px,16vh,135px)}
+ #roadSheet.simple-road #roadBody{padding:10px 12px}
+ #roadSheet.simple-road .openingOptions{grid-template-columns:1fr;gap:6px}
+}
 </style>
 <div id="journey" hidden>
  <div id="roadSheet" role="dialog" aria-labelledby="roadTitle">
@@ -6729,11 +6806,12 @@ const timelines=(()=>{
 })()
 
 ;
+const webLaunch=new URLSearchParams(location.search),webSave=webLaunch.get('playtest')==='1'?'vivarium-2d-public-playtest'+(webLaunch.get('attempt')==='2'?'-2':''):'vivarium-2d-public'
 const status=$('#saved')
 let disabled=false,lastSave=0
 function storage(){
  return new Promise((ok,fail)=>{
- let r=indexedDB.open(new URLSearchParams(location.search).get('playtest')==='1'?'vivarium-2d-public-playtest':'vivarium-2d-public',1)
+ let r=indexedDB.open(webSave,1)
  r.onupgradeneeded=()=>r.result.createObjectStore('worlds')
  r.onsuccess=()=>{db=r.result;ok()}
  r.onerror=()=>fail(r.error)
@@ -7350,7 +7428,11 @@ return {get active(){return !root.hidden},get speed(){return speed},get hits(){r
 ;
 const GuildDesk=(()=>{
  const desk=$('#guildDesk'),list=$('#guildRoster'),orders=$('#guildOrders'),entry=$('#guildOpen')
- const travelEntry=$('#travelOpen')
+ const travelEntry=$('#travelOpen'),village=$('#river'),villageTools=$('#villageTools')
+ villageTools.onclick=()=>{
+  const open=village.classList.toggle('controls-open')
+  villageTools.setAttribute('aria-expanded',String(open))
+ }
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const button=(action,text,off=false,cls='')=>'<button type="button" data-do="'+action+'" class="'+cls+'" '+(off?'disabled':'')+'>'+text+'</button>'
  let team=[],site=0,mode='team',owner,signature=''
@@ -7360,7 +7442,9 @@ const GuildDesk=(()=>{
  }
  function render(){
   const g=w.guild,c=w.cities[0],level=g.level||1,pool=Guild.candidates(w)
-  const active=g.party||!g.manual
+  const active=g.party||!g.manual,simple=mode==='travel'&&!active&&TravelUI.simple
+  desk.classList.toggle('simple-trip',simple)
+  $('#guildHeading').textContent=simple?'여행 준비':'모험가 길드'
   $('#guildMode').textContent=g.manual?'자동 관전으로':'직접 지휘하기'
   $('#guildMode').disabled=!!g.party?.order
   $('#guildStock').textContent='길드 Lv.'+level+'　 식량 '+Math.floor(c.food)+'　 석재 '+Math.floor(c.stone)+'　 '+g.wins+'승'
@@ -7407,8 +7491,8 @@ const GuildDesk=(()=>{
   if(previousTeam)team=previousTeam.slice()
   mode=page;desk.showModal();render();list.scrollTop=0
  }
- entry.onclick=()=>open('team')
- travelEntry.onclick=()=>open('travel')
+ entry.onclick=()=>{TravelUI.useSimple(false);open('team')}
+ travelEntry.onclick=()=>{TravelUI.useSimple(true);open('travel')}
  $('#guildExit').onclick=()=>desk.close()
  $('#guildOffice').onclick=()=>{mode='office';render();list.scrollTop=0}
  $('#guildTravel').onclick=()=>{mode='travel';render();list.scrollTop=0}
@@ -7516,7 +7600,10 @@ const GuildDesk=(()=>{
   $('#gFollow').hidden=manual
   entry.hidden=!!g.trip
   travelEntry.hidden=!manual||!!q||!!g.trip
-  entry.textContent=manual?(q?'지휘 설정':'길드 · 원정'):'직접 지휘'
+  const first=manual&&!q&&!g.trip&&!g.firstJourney&&!g.lastTrip?.used
+  village.classList.toggle('journey-entry',first)
+  travelEntry.textContent=first?'첫 여행 준비':'교역 여행'
+  entry.textContent=manual?(q?'지휘 설정':first?'길드 보기':'길드 · 원정'):'직접 지휘'
   orders.hidden=!ready
   if(!ready)return
   const actor=q.members[q.duel?0:q.round%q.members.length]
@@ -7533,6 +7620,12 @@ const TravelUI=(()=>{
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const btn=(k,text,off=false,i=0,main=false,goal='')=>'<button data-trip="'+k+'" data-item="'+i+'"'+(goal?' data-goal="'+goal+'"':'')+' '+(off?'disabled':'')+' class="'+(main?'primary':'')+'">'+text+'</button>'
  const wear=p=>Growth.fatigue(w,p)
+ let simple=false
+ try{simple=sessionStorage.getItem('vivarium-travel-view')==='simple'}catch{}
+ function useSimple(value){
+  simple=value
+  try{sessionStorage.setItem('vivarium-travel-view',value?'simple':'full')}catch{}
+ }
  const point=n=>[n%96+.5,Math.floor(n/96)+.5]
  let dest=0,purpose='',useAlternate=false,showRisk=false,planWorld,stamp='',world,previous='',lastPaint=0
  function chart(canvas,plans,selected,progress=0){
@@ -7649,16 +7742,17 @@ const TravelUI=(()=>{
   dest=chosen?.dest||0
   const go=$('#guildGo')
   go.disabled=!chosen||team.length<2||w.cities[0].food<chosen.food+5
-  go.textContent=!chosen?'교역로 없음':team.length<2?'편성 중':go.disabled?'식량 부족':'짐 준비 · 식량 −'+chosen.food
+  go.textContent=!chosen?'교역로 없음':team.length<2?(simple?'대원 2명 필요':'편성 중'):go.disabled?'식량 부족':simple?'짐 준비로':'짐 준비 · 식량 −'+chosen.food
   $('#guildPicked').textContent=team.map(id=>pool.find(p=>p.id===id)?.name).join(' · ')||'여행할 대원 2~3명'
   const log=w.guild.lastTrip
-  const choices=all.map(route=>{
+  const choices=simple?'':all.map(route=>{
    const r=route===standard?chosen:TradeSeason.withCrossing(w,route)
    const season=seasonArrival(r)
    return '<button data-do="route:'+r.dest+'" class="'+(route===standard?'chosen':'')+'"><b>'+(w.guild.atlas?.[r.dest]?'✦ ':'')+(w.guild.favorites?.includes(r.dest)?'★ ':'')+esc(w.cities[r.dest].name)+'</b>　'+r.legs+'개월<br>'+(r.alternate?'우회로':r.known?'샛길':r.sea?'수륙':'육로')+' · '+(!r.known&&r.danger>=5||w.guild.sites[0].threat>=30&&r.danger>=3?'위험':'보통')+' · 식량 '+r.food+'<br>'+(r.request?'밀가루 '+r.request.amount+'개 · '+r.request.amount*r.request.unit+'냥':'자유 교역') + (r.flood?'<br>봄철 물길 대기 포함':'')+ (Adventure.siege(w,r.dest)?'<br>공성 중 · 장터 폐쇄':'')+(w.guild.facilities?.[r.dest]?'<br>'+Growth.facilities[w.guild.facilities[r.dest].kind].name:'')+(TownLegacy.stall(w,r.dest)?'<br>특산품 가판대':'')+season+(ReturnLoop.offer(w,r,all)?'<br>귀환 보고서 전달 · +'+ReturnLoop.pay+'냥':'')+TradePlanUI.quote(r)+'</button>'
   }).join('')
   const crewButtons=pool.map(p=>'<button class="member '+(team.includes(p.id)?'chosen':'')+'" data-do="pick:'+p.id+'" '+(!team.includes(p.id)&&team.length>=3?'disabled':'')+'><span>'+(team.includes(p.id)?'✓':'＋')+'</span><b>'+esc(p.name)+'　'+Guild.roles[Guild.vocation(p)]+'</b><small>'+esc(p.trait)+' · 체력 '+p.hp+(p.travelFatigue?' · 피로 '+wear(p)+(wear(p)>=14?' · 휴식 권장':''):'')+(team.some(id=>[p.friend,p.spouse,p.quest?.partner].includes(id))?' · 인연 동행':'')+'</small></button>').join('')
-  $('#guildRoster').innerHTML=ReturnLoopUI.summary(chosen,team,pool,crewButtons,all,purpose)+(chosen?'<canvas id="planMap"></canvas><div class="roadOptions">'+choices+'</div>':'<p>다른 마을과 연결되는 길이 없습니다.</p>')+
+  const roster=$('#guildRoster'),mapHTML=chosen?'<canvas id="planMap"></canvas>':'<p>다른 마을과 연결되는 길이 없습니다.</p>'
+  const extra=(
    (chosen?'<div class="itineraryButtons"><button data-do="riskLayer" aria-pressed="'+showRisk+'">'+(showRisk?'위험 표시 끄기':'지도에 위험 표시')+'</button>'+(showRisk?'<small>원 · 험지 / 사각형 · 최근 관측 / 점선 사각형 · 오래된 관측</small>':'')+'</div>':'')+
    TradePlanUI.last(all)+TownUI.board(all)+TownUI.reports()+AdventureUI.plan()+ItineraryUI.routes(chosen)+EnterpriseUI.story()+seasonPanel(all)+ItineraryUI.calendar(null)+ItineraryUI.records()+
    '<div class="tradeHint">운영금 '+Travel.cash(w)+'냥 · 적재 '+Travel.count(Travel.bag(w))+'/'+Travel.room(w)+(chosen?' · 신뢰 '+(w.guild.trust?.[dest]||0):'')+'</div>'+
@@ -7668,13 +7762,18 @@ const TravelUI=(()=>{
    (chosen?scoutPanel(chosen,pool,team):'')+ErrandUI.standings(dest,pool,team)+
    (w.guild.lastErrand?'<p class="tradeHint">'+esc(w.guild.lastErrand)+'</p>':'')+
    AdventureUI.atlas()+OperationsUI.ledger(null)+
-   (log&&!log.detail?'<small>지난 여정 수지 '+(log.pay+log.sales-log.spent)+'냥 · 식량 −'+log.used+'</small>':'')
+   (log&&!log.detail?'<small>지난 여정 수지 '+(log.pay+log.sales-log.spent)+'냥 · 식량 −'+log.used+'</small>':'') )
+  roster.innerHTML=simple?ReturnLoopUI.simplePlan(chosen,team,pool,crewButtons,all,purpose)+
+   '<details class="travelMore" id="tripDetails"'+(roster.querySelector('#tripDetails')?.open?' open':'')+'><summary>지도와 교역 정보</summary>'+mapHTML+extra+'</details>':
+   ReturnLoopUI.summary(chosen,team,pool,crewButtons,all,purpose)+mapHTML+(chosen?'<div class="roadOptions">'+choices+'</div>':'')+extra
   AdventureUI.bindTrace((canvas,q,e)=>{
    const route={dest:q.dest,path:q.path}
    chart(canvas,[route],route,Math.max(0,q.path.indexOf(e.cell)))
   })
   if(!chosen)return
-  const canvas=$('#planMap'),labels=chart(canvas,options,chosen)
+  const canvas=$('#planMap'),details=$('#tripDetails')
+  let labels=chart(canvas,options,chosen)
+  if(details)details.ontoggle=()=>{if(details.open)labels=chart(canvas,options,chosen)}
   canvas.onclick=e=>{
    const hit=labels?.find(l=>l.id&&Math.abs(e.offsetX-l.u)<35&&Math.abs(e.offsetY-l.h)<22)
    if(hit)$('#guildRoster [data-do="route:'+hit.id+'"]').click()
@@ -7743,14 +7842,22 @@ const TravelUI=(()=>{
   const g=w.guild,a=w.cities[t.dest],away=t.phase==='market',prep=t.phase==='prepare',home=t.phase==='home'
   const town=away?a:w.cities[0],m=town.market,r=t.request,load=Travel.count(g.cargo),size=Travel.room(w)
   const total=t.pay+t.sales-t.spent
+  const focus=simple&&t.returnLoop&&(prep||away||home)
+  sheet.classList.toggle('simple-road',!!focus)
+  let main=''
   const status='<span>'+g.coins+'냥　짐 '+load+'/'+size+'</span>'
   sheet.classList.toggle('travelling',Travel.moving(t)||['risk','border'].includes(t.phase))
   $('#roadClock').textContent=fmt(w.tick)+' · 식량 '+Math.max(0,t.food-t.used)
   $('#roadTitle').textContent=t.phase==='marketClosed'||t.phase==='outsideWait'?a.name+' 성문 밖':t.phase==='layover'?a.name+' 체류':t.phase==='townwork'?a.name+' 현지 운반':Travel.moving(t)?(t.phase==='out'?a.name:w.cities[0].name)+' 방면':t.phase==='risk'?'길목의 위협':t.phase==='border'?'변경 관문':home?'귀환 정산':town.name+' 시장'
   let html='<div id="roadNote">'+esc(home?'본거지 도착 · 귀환 식량 사용 '+Math.min(t.food,t.used):t.news)+'</div>'
-  if(prep)html+=ReturnLoopUI.packed(t,btn,TravelCrew(t),planWorld===w&&t.dest===dest?purpose:'')
-  if(home)html+=ReturnLoopUI.returned(t,btn)
-  if(away)html+=ReturnLoopUI.market(t,btn)+AdventureUI.opening(t,btn)+JourneyUI.comparison(t,btn)
+  const packing=prep?ReturnLoopUI.packed(t,btn,TravelCrew(t),planWorld===w&&t.dest===dest?purpose:'',focus):''
+  const returned=home?ReturnLoopUI.returned(t,btn,focus):''
+  const opening=away?AdventureUI.opening(t,btn):'',recovery=away?ReturnLoopUI.market(t,btn):''
+  if(focus){
+   $('#roadTitle').textContent=prep?'출발 전 짐 준비':home?'여행을 마쳤어요':a.name+' 도착'
+   main=packing+returned+recovery+opening
+  }else html+=packing+returned+recovery+opening
+  if(away)html+=JourneyUI.comparison(t,btn)
   html+=JourneyUI.news(t)
   if(t.decision&&t.phase==='marketClosed')html+=JourneyUI.closed(t,btn)+JourneyUI.comparison(t,btn)
   html+=JourneyUI.field(t,btn)
@@ -7809,11 +7916,12 @@ const TravelUI=(()=>{
    if(home)html+=TradePlanUI.live(t)
    if(home&&!t.tradeDetail)html+='<div class="contract">매입·보급 −'+t.spent+'냥　판매 +'+t.sales+'냥　납품 +'+t.pay+'냥<br><b>현금 수지 '+(total>=0?'+':'')+total+'냥</b>　미판매 '+load+'개 보관'+(t.supplies?' · 식량 +4':'')+'</div>'
    if(!home&&r){
-    html+='<div class="contract"><b>'+esc(r.name)+'의 밀가루 요청　'+r.paid+' / '+r.amount+'</b><br>개당 '+r.unit+'냥 · '+fmt(Charter.due(t))+'까지<br>'
-    if(prep&&!ReturnLoopUI.needsMilling(t))html+=btn(243,'제분 · 식량 −2',town.food<7||m.goods[0]>=50)
-    if(away)html+=btn(245,r.paid===r.amount?'납품 완료':w.tick>Charter.due(t)?'기한 만료':'한 개 납품',r.paid===r.amount||g.cargo[0]<=SupplyTrade.locked(t,0,w)||m.goods[0]>=50||w.tick>Charter.due(t),0,true)
-    if(Charter.canExtend(w,t))html+=btn(342,'기한 두 달 연장 · '+Charter.extendCost+'냥')
-    html+='</div>'
+    let request='<div class="contract"><b>'+esc(r.name)+'의 밀가루 요청　'+r.paid+' / '+r.amount+'</b><br>개당 '+r.unit+'냥 · '+fmt(Charter.due(t))+'까지<br>'
+    if(prep&&!ReturnLoopUI.needsMilling(t))request+=btn(243,'제분 · 식량 −2',town.food<7||m.goods[0]>=50)
+    if(away)request+=btn(245,r.paid===r.amount?'납품 완료':w.tick>Charter.due(t)?'기한 만료':focus?'밀가루 1개 배달':'한 개 납품',r.paid===r.amount||g.cargo[0]<=SupplyTrade.locked(t,0,w)||m.goods[0]>=50||w.tick>Charter.due(t),0,true)
+    if(Charter.canExtend(w,t))request+=btn(342,'기한 두 달 연장 · '+Charter.extendCost+'냥')
+    if(focus&&away&&!opening&&!recovery)main+=request+'</div>'
+    else html+=request+'</div>'
    }else if(prep&&!ReturnLoopUI.needsMilling(t))html+=btn(243,'제분 · 식량 −2',town.food<7||m.goods[0]>=50)
    if(prep)html+='<p>'+esc(a.name)+' 매입가 · '+fmt(t.start)+' 확인　마을 식량 '+Math.floor(town.food)+'</p>'
    if(away){
@@ -7833,10 +7941,15 @@ const TravelUI=(()=>{
    const direct=Charter.directOffer(w,t)
    if(direct&&!t.decision)html+='<div class="contract"><b>본거지 직행</b><br>경유 귀환 '+direct.normal+'개월 · 직행 '+direct.legs+'개월<br>'+
     btn(345,'본거지로 직행 귀환',t.food-t.used<direct.legs)+'</div>'
-   if(away)html+=AdventureUI.market(t,btn)+EnterpriseUI.market(t,town,btn)+ItineraryUI.market(t,town,btn)+investmentPanel(t,town)+supplyPanel(t,town)+marketChoices(t,town)
+   if(away){
+    const adventure=AdventureUI.market(t,btn)
+    if(focus&&g.firstJourney?.dest===t.dest&&!g.firstJourney.done)main+=adventure
+    else html+=adventure
+    html+=EnterpriseUI.market(t,town,btn)+ItineraryUI.market(t,town,btn)+investmentPanel(t,town)+supplyPanel(t,town)+marketChoices(t,town)
+   }
    if(away)html+=btn(249,'귀환 식량 +4 · 10냥',g.coins<10||town.food<10||!!t.supplies)
    html+=OperationsUI.market(t,town,btn)
-   html+='<h3>교역품　<small>마을 금고 '+Math.floor(m.treasury)+'냥</small></h3>'
+   let goods='<h3>교역품　<small>마을 금고 '+Math.floor(m.treasury)+'냥</small></h3>'
    let rows=0
    Lives.goods.forEach((name,i)=>{
     const stock=Travel.stock(t,town,i,w)
@@ -7844,17 +7957,23 @@ const TravelUI=(()=>{
     if(!(home?g.cargo[i]:stock||g.cargo[i]||shelf||prep&&i===0))return
     const price=Travel.bid(town,i)
     rows++
-    html+='<div class="deal"><span>'+name+'　짐 '+g.cargo[i]+'<small>재고 '+stock+(prep?' · 목적지 '+Math.max(1,t.prices[i]-1)+'냥':'')+'</small></span>'+
+    goods+='<div class="deal"><span>'+name+'　짐 '+g.cargo[i]+'<small>재고 '+stock+(prep?' · 목적지 '+Math.max(1,t.prices[i]-1)+'냥':'')+'</small></span>'+
      (home?'':btn(241,'구매 '+m.prices[i],!stock||g.coins<m.prices[i]||load>=size,i))+
      btn(242,'판매 '+price,g.cargo[i]<=SupplyTrade.locked(t,i,w)||m.treasury<price||m.goods[i]>=50,i)+'</div>'+
      (away&&g.offices?.[town.id]&&(g.cargo[i]||shelf)?'<div class="shelfActions"><small>지부 보관 '+shelf+'개</small>'+
       btn(281,'보관',g.cargo[i]<=SupplyTrade.locked(t,i,w)||Travel.count(g.offices[town.id].personal||[])+Operations.inbound(w,town.id)>=Charter.capacity(w,town.id),i)+
       (shelf?btn(282,'회수',load>=size||TownTrade.available(w,town.id,i)<1,i):'')+'</div>':'')
    })
-   if(!rows)html+='<p>'+(home?'짐칸이 비었습니다.':'현재 거래할 물품이 없습니다.')+'</p>'
-   foot.innerHTML=status+(prep?btn(248,'준비 종료'):'')+btn(home?248:244,prep?'출발':home?'길드로':r&&r.paid<r.amount?'미납분 취소 · 귀환':'귀환',false,prep?3:0,true)+(home&&t.tradeDetail?btn(248,'다음 교역 비교',false,1):'')
+   if(!rows)goods+='<p>'+(home?'짐칸이 비었습니다.':'현재 거래할 물품이 없습니다.')+'</p>'
+   if(focus&&away&&(!main||r&&(r.closed||w.tick>Charter.due(t))&&!opening&&!recovery))main+=goods
+   else html+=goods
+   const returnText=r&&r.paid<r.amount&&!t.opening?.done?(focus?'미납분 취소 후 귀환':'미납분 취소 · 귀환'):'본거지로 귀환'
+   const shortCargo=focus&&prep&&r&&g.cargo[0]-SupplyTrade.locked(t,0,w)<r.amount
+   const mainAction=!shortCargo&&!(focus&&home)&&!(focus&&away&&(opening||recovery||r&&r.paid<r.amount&&!t.opening?.done&&w.tick<=Charter.due(t)))
+   foot.innerHTML=status+(prep?btn(248,'준비 종료'):'')+btn(home?248:244,prep?(shortCargo?'짐 덜 싣고 출발':focus?a.name+'로 출발':'출발'):home?'마을로':returnText,false,prep?3:0,mainAction)+(home&&t.tradeDetail?btn(248,'교역로 보기',false,1):'')
   }
-  body.innerHTML=html
+  const showDetails=previous===t.phase&&$('#roadDetails')?.open
+  body.innerHTML=focus?'<div class="roadHighlights">'+main+'</div><details class="travelMore" id="roadDetails"'+(showDetails?' open':'')+'><summary>'+ (home?'거래 내역과 여정 기록':prep?'시장과 여행 세부 정보':'다른 거래와 마을 정보')+'</summary>'+html+'</details>':html
   ErrandUI.faces()
   if($('#speaker'))Art.portrait($('#speaker').getContext('2d'),w.people.find(p=>p.id===t.heard.id)||t.heard,'#d8a361')
  }
@@ -7914,6 +8033,7 @@ const TravelUI=(()=>{
   const t=w.guild.trip
   const next=k!==248||!t?0:
    t.phase==='prepare'&&arg===1?t.dest:t.phase==='home'?(arg===1&&t.tradeDetail?t.dest:arg>=3?arg-2:0):0
+  if(k===244&&simple&&t?.phase==='prepare'&&Adventure.firstOffer(w,t))act(w,0,350)
   if(act(w,0,k,arg)){
    if(paused)$('#rPause').click()
    acc=0;stamp='';Stage.reset();update();saveSlot(0);refresh()
@@ -7941,7 +8061,7 @@ const TravelUI=(()=>{
    }else chart(map,[t],t,t.pos+(t.phase==='return'?-Travel.returnStep(t):t.phase==='out'&&!t.detour&&!Travel.crossingWait(t)?Math.min(t.pace,t.path.length-1-t.pos):0)*acc)
   }
  }
- return {refresh,plan,toggleRisk(){showRisk=!showRisk},select,toggle(){useAlternate=!useAlternate},get alternate(){return useAlternate&&!!Travel.alternate(w,Travel.routes(w).find(r=>r.dest===dest))},get destination(){return dest}}
+ return {refresh,plan,useSimple,get simple(){return simple},toggleRisk(){showRisk=!showRisk},select,toggle(){useAlternate=!useAlternate},get alternate(){return useAlternate&&!!Travel.alternate(w,Travel.routes(w).find(r=>r.dest===dest))},get destination(){return dest}}
 })()
 
 ;
@@ -8800,6 +8920,36 @@ const ReturnLoopUI=(()=>{
  const dates=(state,r,q)=>q.kind==='contract'?fmt(Charter.due({...r,start:state.tick}))+'까지':
   fmt(state.tick+r.legs+(TradePlan.completesHome(q)?Math.ceil((r.path.length-1)/r.pace):0))+' '+(TradePlan.completesHome(q)?'귀환 예상':'도착 예상')
  const lotLabel=q=>({contract:'납품',out:'현지 판매',return:'귀환 판매',craft:'공방 주문·귀환 판매'})[q.kind]
+ function simplePlan(r,team,pool,crewButtons,routes,purpose){
+  const h=w.cities[0],missing=r?Math.max(0,Math.ceil(r.food+5-h.food)):0
+  const closed=!!r&&Adventure.siege(w,r.dest),s=w.guild.firstJourney
+  const selected=purposeLabel(purpose,s),order=ReturnLoop.pending(w)
+  const companion=s&&!s.done&&s.dest===r?.dest&&!team.includes(s.who)&&pool.some(p=>p.id===s.who)
+  const routesHTML=routes.map(route=>{
+   const active=route.dest===r?.dest,option=active?r:TradeSeason.withCrossing(w,route)
+   const blocked=Adventure.siege(w,option.dest)
+   const request=option.request?'밀가루 '+option.request.amount+'개 배달 · '+(option.request.unit*option.request.amount)+'냥':'장터 교역'
+   const support=order&&ReturnLoop.offer(w,option,routes)
+   return '<button data-do="route:'+option.dest+'" aria-pressed="'+active+'" class="simpleRoute'+(active?' chosen':'')+'">'+
+    '<b>'+town(w,option)+'</b><small>'+option.legs+'개월 · 식량 '+option.food+'</small><small>'+
+    (blocked?'공성 중':support?'귀환 보고서 · +'+ReturnLoop.pay+'냥':request)+'</small></button>'
+  }).join('')
+  const crew=team.map(id=>esc(pool.find(p=>p.id===id)?.name??'')).join(' · ')
+  return '<section class="travelBasics" aria-label="여행 준비">'+
+   '<div class="travelStep"><h3>목적지</h3><small>마을 식량 '+Math.floor(h.food)+' · 운영금 '+Travel.cash(w)+'냥</small></div>'+
+   (routesHTML?'<div class="simpleRoutes">'+routesHTML+'</div>':'<p>다른 마을로 가는 길이 없습니다.</p>')+
+   (selected?'<small class="simpleIntent">선택한 일 · '+selected+'</small>':'')+
+   ((missing||closed||!r)?'<div class="simpleNotice">'+(missing?'<small>출발 식량 '+missing+' 부족</small>':'')+
+    (closed?'<small>'+town(w,r)+' 장터 공성 중 · '+fmt(w.tick)+'</small>':'')+
+    (missing&&ReturnLoop.canProvision(w)?'<button data-do="tripProvisions">밀가루 1로 식량 마련</button>':'')+
+    '<button data-do="waitRoute">본거지에서 1개월 대기</button></div>':'')+
+   '<div class="simpleCrew"><div class="travelStep"><h3>동행 대원</h3><small>'+team.length+'명 선택</small></div>'+
+   (team.length?'<p>'+crew+'</p>':'')+
+   (companion?'<button data-do="pick:'+s.who+'" '+(team.length>=3?'disabled':'')+'>'+esc(s.name)+' 동행에 추가</button>':'')+
+   (team.length<2?'<button class="primary" data-do="rotate" '+(pool.length<2?'disabled':'')+'>추천 대원 2명 선택</button>':'')+
+   '<details id="tripCrew"'+($('#tripCrew')?.open?' open':'')+'><summary>'+ (team.length?'대원 바꾸기':'직접 대원 고르기')+
+   '</summary>'+crewButtons+'</details></div></section>'
+ }
  function summary(r,team,pool,crewButtons,routes,purpose){
   const h=w.cities[0],needed=r?r.food+5:0,missing=r?Math.ceil(needed-h.food):0
   const follow=w.guild.firstJourney
@@ -8828,7 +8978,7 @@ const ReturnLoopUI=(()=>{
  function purposeLabel(purpose,follow){
   return purpose==='follow'&&follow&&!follow.done?followLabel(follow):purpose==='trade'?'추천 교역':purpose==='recovery'?'재기 의뢰 · 귀환 보고서':''
  }
- function returned(t,btn){
+ function returned(t,btn,simple=false){
   const state=ReturnLoop.afterHome(w,t),routes=Travel.routes(state).map(r=>TradeSeason.withCrossing(state,r))
   const s=state.guild.firstJourney,follow=s&&!s.done&&routes.find(r=>r.dest===s.dest)
   const quotes=routes.map(r=>({r,q:TradePlan.estimate(state,r)})).filter(x=>x.q?.net>0)
@@ -8836,10 +8986,11 @@ const ReturnLoopUI=(()=>{
   const trade=quotes[0]
   const order=ReturnLoop.pending(state)
   const recovery=order&&routes.filter(r=>ReturnLoop.offer(state,r,routes)).sort((a,b)=>a.legs-b.legs||a.dest-b.dest)[0]
-  const next=(r,text,goal,off=false)=>btn(248,text,off,r.dest+2,false,goal)
+  const next=(r,text,goal,off=false)=>btn(248,text,off,r.dest+2,simple&&goal===priority,goal)
   const item=s?.kind===0?2:0
   const followStock=Travel.bag(state)[item]>SupplyTrade.locked(null,item,state)
   const followReady=follow&&state.cities[0].food>=follow.food+5&&!Adventure.siege(state,follow.dest)
+  const priority=followReady?'follow':recovery&&(!trade||Travel.cash(state)<12)?'recovery':trade?'trade':null
   const net=t.sales+t.pay-t.spent
   return '<section class="tripOverview" aria-label="다음 여행"><b>이번 여정 '+(net>=0?'+':'')+net+'냥</b>'+
    '<small>매입·보급·통행 −'+t.spent+'냥 · 판매·보수 +'+(t.sales+t.pay)+'냥</small><b>다음 여행</b><div class="tripNext">'+
@@ -8863,7 +9014,7 @@ const ReturnLoopUI=(()=>{
   const needed=Math.max(t.request?.amount||0,follow&&!follow.done&&follow.dest===t.dest&&follow.kind===1?1:0)
   return needed>Math.max(0,g.cargo[0]-SupplyTrade.locked(t,0,w))&&m.goods[0]===0
  }
- function packed(t,btn,crew,purpose){
+ function packed(t,btn,crew,purpose,simple=false){
   const g=w.guild,h=w.cities[0],a=w.cities[t.dest]
   const quoteState={...w,cities:w.cities.map(c=>c.id===0?{...c,food:c.food+t.food}:c===a?
    {...c,market:{...c.market,treasury:c.market.treasury+(t.request?.amount||0)*(t.request?.unit||0)}}:c)}
@@ -8871,22 +9022,23 @@ const ReturnLoopUI=(()=>{
   const needs=new Map()
   if(t.request)needs.set(0,t.request.amount)
   if(s&&!s.done&&s.dest===t.dest)needs.set(s.kind===0?2:0,Math.max(needs.get(s.kind===0?2:0)||0,1))
-  if(quote?.net>0&&!TradePlan.completesHome(quote))needs.set(quote.i,Math.max(needs.get(quote.i)||0,quote.n))
+  if(quote?.net>0&&!TradePlan.completesHome(quote)&&(!simple||!t.request||purpose==='trade'))needs.set(quote.i,Math.max(needs.get(quote.i)||0,quote.n))
   const selected=purposeLabel(purpose,s)
   let remarks=selected?'<small>선택한 일 · '+selected+'</small>':''
   if(s&&!s.done&&s.dest===t.dest)remarks+='<small>'+followLabel(s)+' · '+esc(s.name)+(t.ids.includes(s.who)?' 동행 중':' 동행 필요 · 대원 재편성')+'</small>'
-  if(quote?.net>0)remarks+='<small>'+lotLabel(quote)+' · '+Lives.goods[quote.i]+' '+quote.n+'개 · 현재 예상 +'+quote.net+'냥</small>'
+  if(quote?.net>0&&(!simple||!t.request||purpose==='trade'))remarks+='<small>'+lotLabel(quote)+' · '+Lives.goods[quote.i]+' '+quote.n+'개 · 현재 예상 +'+quote.net+'냥</small>'
   return '<section class="tripOverview" aria-label="출발 전 짐 준비"><b>'+town(w,t)+' 출발 준비</b>'+
    '<small>대원 '+crew+' · 원정 식량 '+t.food+' 확보</small>'+
    '<small>'+cargo(w)+' · '+g.coins+'냥</small>'+remarks+
+   (simple&&t.request?'<small class="simpleIntent">'+town(w,t)+'에 밀가루 '+t.request.amount+'개 배달 · 보수 '+t.request.amount*t.request.unit+'냥</small>':'')+
    (t.returnDestination===t.dest?'<small>귀환 보고서 소지 · 현지 전달 보수 '+ReturnLoop.pay+'냥 · '+fmt(g.returnOrder.at+ReturnLoop.months)+'까지</small>':'')+
    [...needs].map(([i,n])=>{
     const held=Math.max(0,g.cargo[i]-SupplyTrade.locked(t,i,w)),m=h.market,full=Travel.count(g.cargo)>=Travel.room(w)
     const buy=held<n&&m.goods[i]>0&&g.coins>=m.prices[i]&&!full
     return '<div class="tripPacking"><small>'+Lives.goods[i]+' '+held+'/'+n+
      (held<n?' · '+(full?'짐칸 가득 참':!m.goods[i]?(i===0&&needsMilling(t)&&h.food<7?'제분용 식량 부족':'시장 재고 없음'):g.coins<m.prices[i]?'운영금 부족':'준비 '+(n-held)+'개 필요'):' · 준비 완료')+
-     '</small>'+(buy?btn(241,Lives.goods[i]+' 구매 · '+m.prices[i]+'냥',false,i):i===0&&needsMilling(t)?
-     btn(243,'밀가루 1개 제분 · 식량 −2',h.food<7):'')+'</div>'
+     '</small>'+(buy?btn(241,Lives.goods[i]+' 구매 · '+m.prices[i]+'냥',false,i,simple):i===0&&needsMilling(t)?
+     btn(243,simple?'밀가루 만들기 · 식량 2':'밀가루 1개 제분 · 식량 −2',h.food<7,0,simple):'')+'</div>'
    }).join('')+btn(248,'경로·대원 바꾸기',false,1)+'</section>'
  }
  function market(t,btn){
@@ -8896,7 +9048,7 @@ const ReturnLoopUI=(()=>{
   return '<div class="contract"><b>재기 의뢰 · 귀환 보고서</b><br>'+btn(404,'보고서 전달 · +'+ReturnLoop.pay+'냥',!ready)+
    (ready?'':'<small>'+note+'</small>')+'</div>'
  }
- return {summary,returned,packed,needsMilling,market}
+ return {summary,simplePlan,returned,packed,needsMilling,market}
 })()
 
 ;
@@ -9004,7 +9156,7 @@ const Continuity=(()=>{
  async function start(){
   $('main').inert=true
   try{
-   await navigator.locks.request(new URLSearchParams(location.search).get('playtest')==='1'?'vivarium-2d-public-playtest-session':'vivarium-2d-public-session',{ifAvailable:true},async lock=>{
+   await navigator.locks.request(webSave+'-session',{ifAvailable:true},async lock=>{
     if(!lock)return stop('이미 다른 창에서 비바리움 2D가 실행 중입니다. 기존 창에서 이어가세요.')
     await boot()
     River.enter()
