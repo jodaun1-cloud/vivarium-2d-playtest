@@ -231,10 +231,90 @@ main footer{color:#bdcabe;gap:8px}
 #guildDesk .officeBalance{background:#203732;border-color:#62796a;text-align:left;padding:10px 12px}
 #guildDesk .officeBalance b{font-size:18px}
 @media(max-width:460px){#guildDesk:not(.simple-trip) .head h2{font-size:18px}#river #guildDesk:not(.simple-trip) .head button{padding:6px 8px;font-size:12px}#guildDesk:not(.simple-trip) .head{padding:10px 12px}#guildDesk:not(.simple-trip) #guildRoster{padding:9px 12px}#river #guildDesk:not(.simple-trip) #guildTabs{margin:0 10px}#river #guildDesk:not(.simple-trip) #guildTabs button{font-size:12px;padding:5px 2px}}
+#battleHud{display:none}
+#battleHud .battleHeading,#battleHud .battleMeterLabel{display:flex;align-items:baseline;justify-content:space-between;gap:7px}
+#battleHud .battleHeading b{font:700 20px/1.2 Batang,serif;color:#f8e6c7}
+#battleHud .battleHeading small{white-space:nowrap;color:#c1d0c3}
+#battleHud .battleMeters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
+#battleHud .battleMeter{min-width:0;padding:5px 7px 6px;background:#132821;border:1px solid #4b685a;border-radius:8px}
+#battleHud .battleMeter.foe{background:#30251f;border-color:#74554b}
+#battleHud .battleMeterLabel span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f0e4d2;font-size:11px}
+#battleHud .battleMeterLabel b{color:#e9f6e6;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+#battleHud .foe b{color:#ffccbc}
+#battleHud progress{display:block;width:100%;height:6px;margin-top:3px;border:0;overflow:hidden;background:#32453c;border-radius:8px;accent-color:#85cfad}
+#battleHud .foe progress{background:#5a3731;accent-color:#f39e88}
+#battleHud progress::-webkit-progress-bar{background:#32453c}
+#battleHud .foe progress::-webkit-progress-bar{background:#5a3731}
+#battleHud progress::-webkit-progress-value{background:#85cfad}
+#battleHud .foe progress::-webkit-progress-value{background:#f39e88}
+#battleHud progress::-moz-progress-bar{background:#85cfad}
+#battleHud .foe progress::-moz-progress-bar{background:#f39e88}
+#guildOrders button{display:grid;place-content:center;line-height:1.2}
+#guildOrders button small{font-size:11px;line-height:1.25}
+#guildOrders button.primary small{color:#443820}
+#river #guildOrders button[disabled]{opacity:.66}
+#battleTurn,#battleDetail{display:block}
+#battleDetail{color:#d2dfd0}
+#river #guildDesk.result-desk .head{justify-content:space-between}
+#guildDesk.result-desk #guildStock{display:none}
+#guildDesk.result-desk #guildRoster{padding-bottom:14px}
+.expeditionResult{display:grid;gap:12px}
+.resultHero{padding:14px 15px;background:#20372e;border:1px solid #5a7464;border-radius:13px}
+.resultHero[data-outcome="loss"]{background:#352824;border-color:#8a6758}
+.resultHero[data-outcome="return"]{background:#27362f}
+#guildDesk .resultHero h3{margin:2px 0;color:#ffe1a1;font:700 30px/1.2 Batang,serif}
+#guildDesk .resultHero[data-outcome="loss"] h3{color:#ffc0a7}
+#guildDesk .resultHero small{margin:0;color:#c7d5c8}
+.resultRewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+.resultRewards>div{padding:9px 10px;background:#1a3027;border:1px solid #4b6558;border-radius:9px}
+.resultRewards dt{font-size:12px;color:#c6d5c7}.resultRewards dd{margin:0;font-size:19px;font-weight:800;color:#f8dda8}
+.resultGear,.resultCrew{padding:9px 11px;background:#192d26;border:1px solid #4d6659;border-radius:9px}
+.resultCrew ul{display:flex;gap:4px 13px;flex-wrap:wrap;list-style:none;padding:0;margin:4px 0 0;color:#e9ecdf}
+.resultActions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+#river #guildDesk .resultActions button{min-height:44px}
+@media(max-aspect-ratio:4/5){
+ #river.encounter{--stage-top:147px;--stage-bottom:158px}
+ #river.encounter.command-battle{--stage-bottom:206px}
+ #river.encounter:not(.quiet) #battleHud{display:block;position:absolute;z-index:2;inset:55px 7px auto;padding:6px 8px;background:#102622f2;border:1px solid #688074;border-radius:11px}
+ #river.encounter #rHead{display:none}
+ #river.encounter #rEnd{left:7px;right:89px;top:6px;gap:4px;max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow:auto;max-height:45px;scrollbar-width:none}
+ #river.encounter #rEnd button{flex:none;min-height:42px;padding:5px 6px;font-size:11px;white-space:nowrap}
+ #river.encounter #guildEntry{inset:6px 7px auto auto;z-index:4}
+ #river.encounter #guildOpen{min-height:42px;padding:5px 6px;background:#263e34;color:#f6e6c7;font-size:11px;font-weight:700}
+ #river.encounter #rFoot{bottom:max(4px,env(safe-area-inset-bottom));min-height:31px;justify-content:flex-end}
+ #river.encounter #rFoot #rNews{display:none}
+ #river.encounter #rHide{min-height:31px;padding:4px 8px;font-size:11px}
+ #river.encounter:not(.quiet) #gMobile{position:absolute;display:block;z-index:2;left:7px;right:7px;width:auto;bottom:max(101px,calc(env(safe-area-inset-bottom) + 97px));padding:4px 8px;background:#152b25eb;border:1px solid #526e60;border-radius:9px;white-space:normal;text-align:left;font-size:12px;line-height:1.34;min-height:43px}
+ #river.encounter.command-battle:not(.quiet) #gMobile{bottom:max(151px,calc(env(safe-area-inset-bottom) + 147px))}
+ #river.encounter #battleTurn{font-size:13px;color:#ffe1a5}
+ #river.encounter #gActions{bottom:max(44px,calc(env(safe-area-inset-bottom) + 40px))}
+ #river.encounter #gActions button{min-height:44px}
+ #river.encounter #guildOrders{bottom:max(44px,calc(env(safe-area-inset-bottom) + 40px));width:calc(100% - 14px);gap:5px}
+ #river.encounter #guildOrders:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #river.encounter #guildOrders button{grid-column:span 2;min-height:46px;padding:3px 5px;border-radius:8px;white-space:normal;font-size:13px}
+ #river.encounter #guildOrders button:nth-child(n+4){grid-column:span 3}
+ #river.encounter #guildOrders button:not(.primary){background:#253c34;border-color:#7c8d7e}
+ #river.encounter #guildOrders button.chosen{border-color:#ffd596}
+ #river.encounter #gBox{top:53px;max-height:calc(100% - 105px);z-index:6}
+ #river.encounter.quiet :is(#rEnd,#guildEntry,#guildOrders,#gActions,#gMobile){display:none}
+}
+@media(max-height:650px) and (max-aspect-ratio:4/5){
+ #river.encounter{--stage-top:139px;--stage-bottom:151px}
+ #river.encounter.command-battle{--stage-bottom:201px}
+ #battleHud .battleHeading b{font-size:17px}
+ #battleHud .battleMeters{margin-top:5px}
+}
+@media(orientation:landscape) and (max-height:520px){#river.encounter #guildOrders button{min-height:44px}}
+@media(max-width:350px) and (max-aspect-ratio:4/5){
+ #river.encounter #rEnd{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;overflow:visible}
+ #river.encounter #rEnd button{min-width:0;padding:2px 3px;white-space:normal;font-size:10px;line-height:1.15}
+ #river.encounter.quiet #rEnd{display:none}
+}
+#battleDetail.heavy-turn{color:#ffcd92;font-weight:700}
 </style>
 <section id="river" hidden>
 <div id="guildEntry"><div id="villageIdentity"><b>비바리움 2D</b></div><button id="guildOpen">길드 · 원정</button><button id="travelOpen" hidden>교역 여행</button></div>
-<div id="guildOrders" hidden></div>
+<div id="guildOrders" role="group" aria-label="전투 행동" hidden></div>
 <dialog id="guildDesk" aria-labelledby="guildHeading">
  <div class="head"><h2 id="guildHeading">모험가 길드</h2><button id="guildMode">자동 관전으로</button><button id="guildView" hidden>상세 보기</button><button id="guildExit">닫기</button></div>
  <div id="guildStock"></div>
@@ -249,9 +329,7 @@ main footer{color:#bdcabe;gap:8px}
 <div id="rEnd"><button id="gLog">모험 일지</button><button id="gFollow">원정 관전 중</button><button id="gSound">소리 켜기</button><button id="rOpen">숲 일지</button><button id="rPause">Ⅱ 정지</button><button id="rSpeed">1×</button><button id="rNames">이름 보기</button><button id="rBack">대륙으로 ↗</button></div>
 <div id="rCard" hidden><button id="rClose">×</button><h2 id="rWho"></h2><small id="rJob"></small><p id="rSoul"></p><p id="rWish"></p><p id="rHistory"></p><button id="rBless">✦ 별의 아이</button> <button id="rLife">생애 보기 ↗</button></div>
 <div id="rBook" hidden><button id="rShut">닫기</button><h2>✧ 강변의 숲</h2><small id="rFauna"></small><p id="rState"></p><div><button id="rBanish">늑대 쫓기　✦ 3</button> <button id="rSpring">마나 샘　✦ 3</button></div><p id="rTip"></p><div id="rEntries"></div></div><div id="rFoot"><button id="rNews" popovertarget="rRecent" title="최근 소식"></button><div id="rRecent" popover><button popovertarget="rRecent" popovertargetaction="hide">닫기</button><strong>최근 소식</strong><div id="rRecentList"></div></div><button id="rHide">풍경만 보기</button></div>
-<div id="gMobile"></div><div id="gActions" hidden><button id="gWard">수호 ✦3</button><button id="gStrike">계시 ✦2</button><button id="gEscape">귀환 ✦1</button></div>
-<div id="gBox" hidden><button id="gClose">닫기</button><h2>강변 모험가 길드</h2><div id="gContent"></div></div>
-<style>
+<section id="battleHud" aria-label="전투 상태"><div class="battleHeading"><b id="battlePlace"></b><small id="battleRound"></small></div><div class="battleMeters"><div class="battleMeter"><div class="battleMeterLabel"><span id="battleAlly"></span><b id="battleAllyValue"></b></div><progress id="battleAllyHP" aria-label="아군 체력"></progress></div><div class="battleMeter foe"><div class="battleMeterLabel"><span id="battleFoe"></span><b id="battleFoeValue"></b></div><progress id="battleFoeHP" aria-label="상대 체력"></progress></div></div><style>
 #journey{position:absolute;inset:0;z-index:12;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;background:#091221dd;backdrop-filter:blur(5px);padding:10px}
 #roadSheet{width:min(840px,100%);max-height:100%;min-height:0;overflow:auto;background:linear-gradient(145deg,#23384a,#101623 76%);border:1px solid #b8965c;border-radius:14px;box-shadow:0 14px 50px #000a;scrollbar-width:thin}
 #roadSheet header{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;gap:10px;min-height:0}
@@ -431,6 +509,8 @@ main footer{color:#bdcabe;gap:8px}
   <div id="roadBottom"><div id="roadReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="roadFoot"></div></div>
  </div>
 </div>
+</section><div id="gMobile" aria-live="polite"><strong id="battleTurn"></strong><small id="battleDetail"></small></div><div id="gActions" hidden><button id="gWard">수호 ✦3</button><button id="gStrike">계시 ✦2</button><button id="gEscape">귀환 ✦1</button></div>
+<div id="gBox" hidden><button id="gClose">닫기</button><h2>강변 모험가 길드</h2><div id="gContent"></div></div>
 </section>
 
 <main>
@@ -438,7 +518,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=776b70adb3db" defer></script><script>'use strict'
+<script src="playtest.js?v=d109c69841a8" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -7103,6 +7183,7 @@ function sync(){
  let q=w.guild.party
  battle=Boolean((follow||w.guild.manual)&&q&&['fight','end'].includes(q.stage))
  root.classList.toggle('encounter',battle)
+ root.classList.toggle('command-battle',battle&&!!w.guild.manual)
  if(battle){$('#rClose').click();$('#rBook').hidden=true}
  else if(!battle&&$('#rPan').scrollWidth>$('#rPan').clientWidth&&!$('#rPan').scrollLeft)$('#rPan').scrollLeft=($('#rPan').scrollWidth-$('#rPan').clientWidth)*.41
  $('#gActions').hidden=w.guild.manual||!q||q.stage!=='fight'||q.used
@@ -7150,13 +7231,11 @@ function fx(g,x,y,t,color){
  for(let i=0;i<23;i++){let a=i*2.4,r=(30+i*3)*t;g.fillStyle=color;g.globalAlpha=1-t;g.fillRect(x+Math.cos(a)*r,y+Math.sin(a)*r+t*t*42,5,5)}g.globalAlpha=1
 }
 const portrait=matchMedia('(max-aspect-ratio:4/5)')
-function portraitBar(g,x,width,name,hp,max,color){
- g.fillStyle='#101523eb';g.fillRect(x,24,width,112)
- g.strokeStyle='#c9a463';g.lineWidth=2;g.strokeRect(x,24,width,112)
- label(g,name,x+width/2,63,31)
- label(g,hp+' / '+max,x+width/2,99,28,color)
- g.fillStyle='#55323b';g.fillRect(x+16,112,width-32,11)
- g.fillStyle=color;g.fillRect(x+16,112,(width-32)*hp/max,11)
+function meter(key,name,hp,max){
+ const value=Math.max(0,Math.min(max,hp)),bar=$('#battle'+key+'HP')
+ set('#battle'+key,name);set('#battle'+key+'Value',value+' / '+max)
+ if(bar.max!==max)bar.max=max
+ if(bar.value!==value)bar.value=value
 }
 function draw(g,t){
  if(last!==w.tick){last=w.tick;sync()}
@@ -7165,7 +7244,7 @@ function draw(g,t){
  let q=w.guild.party,art=$(q.site?'#gMine':'#gForest'),r=q.last
  if(!art.naturalWidth||!sprites.naturalWidth)return false
  let stage=acc,u=Math.min(1,stage*2),v=Math.max(0,stage*2-1),attack=r?.role||0
- const choosing=Guild.waiting(w)&&stage>=.97
+ const choosing=Guild.waiting(w)&&(!q.round||stage>=.97)
  let hero=choosing?q.members[q.duel?0:q.round%q.members.length]:q.members.find(m=>m.id===r?.id)||q.members[0],friends=q.members.filter(m=>m!==hero)
  const tall=portrait.matches
  // Work in background pixels. Crop the scenery, then place fighters within the visible field.
@@ -7222,16 +7301,14 @@ function draw(g,t){
  const ally=q.duel?hero.name:q.name,mode=(q.duel?'일기토':'단체전')+' · '+(q.round?q.round+'합':'대치')
  const finished=q.stage==='end'&&stage>=(q.foe<=0?.4:.72)
  const outcome=q.foe<=0?'승리':'패배'
+ const place=q.road?w.cities[w.guild.trip.dest].name+' 길목':Guild.places[q.site]
  if(tall){
-  const bw=width/2-28
-  portraitBar(g,left+18,bw,ally,hp,q.max,'#68d9bd')
-  portraitBar(g,846,bw,q.enemy,foe,q.foeMax,'#ff9278')
-  label(g,q.road?w.cities[w.guild.trip.dest].name+" 길목":Guild.places[q.site],836,196,42)
-  label(g,mode,836,244,31)
+  set('#battlePlace',place);set('#battleRound',mode)
+  meter('Ally',ally,hp,q.max);meter('Foe',q.enemy,foe,q.foeMax)
  }else{
   bar(g,78,ally,hp,q.max,'#68d9bd')
   bar(g,1130,q.enemy,foe,q.foeMax,'#fa815f')
-  label(g,q.road?w.cities[w.guild.trip.dest].name+" 길목":Guild.places[q.site],835,153,34)
+  label(g,place,835,153,34)
   label(g,mode,835,199,27)
  }
  if(finished){
@@ -7240,7 +7317,12 @@ function draw(g,t){
   set('#rNews',q.name+' · '+result)
  }
  const turn=choosing&&r?(q.turns?.at(-1)||hero.name+'의 차례'):r&&u>.38?q.round+'합　'+hero.name+' '+(q.move?Guild.moveName(q.move,hero.role)+' ':r.crit?'치명타 ':'공격 ')+(q.move===233?'회복':r.dmg)+(hit&&v>.38?(r.block?' · 수호':' · 피해 '+r.hurt):''):r?hero.name+'의 차례':q.enemy+' 등장'
- set('#gMobile',q.members.map(a=>a.name+' '+Guild.roles[a.role]).join(' · ')+'\n'+turn)
+ if(tall){
+  set('#battleTurn',finished?outcome:choosing?hero.name+'의 차례':w.guild.manual?'행동 진행 중':'전투 중')
+  const heavy=choosing&&q.round%3===2
+  $('#battleDetail').classList.toggle('heavy-turn',heavy)
+  set('#battleDetail',choosing?(heavy?'적의 강한 공격 예고':'적의 일반 공격 예고')+' · 집중 '+q.focus+'/3':turn)
+ }
  g.restore()
 
  set('#rDate',fmt(w.tick))
@@ -7540,20 +7622,36 @@ const GuildDesk=(()=>{
   if(!act(w,0,k,arg))return false
   signature='';Stage.reset();update();saveSlot(0);return true
  }
+ function resultPanel(report){
+  const win=report.reason==='승리',outcome=win?'win':report.reason==='패배'?'loss':'return'
+  const place=Guild.places[report.site],round=report.round?report.round+'합':'전투 전'
+  const reward=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'
+  const gains=(win?reward(report.site?'석재':'식량',report.site?'+24':'+18'):'')+
+   (report.people.length?reward('대원당 경험치',win?'+12':'+3'):'')
+  const people=report.people.map(name=>'<li>'+esc(name)+'</li>').join('')
+  return '<div class="expeditionResult"><div class="resultHero" data-outcome="'+outcome+'"><small>'+esc(report.name)+'</small>'+
+   '<h3>'+esc(report.reason)+'</h3><small>'+esc(place)+' · '+round+'</small></div>'+
+   (gains?'<dl class="resultRewards" aria-label="원정 보상">'+gains+'</dl>':'')+
+   (report.loot?'<div class="resultGear"><b>장비</b> · '+esc(report.loot)+'</div>':'')+
+   '<div class="resultCrew"><b>귀환 대원</b>'+(people?'<ul>'+people+'</ul>':'<small>없음</small>')+'</div>'+
+   '<div class="resultActions">'+button('next','다음 원정 준비',false,'primary')+button('returnVillage','마을로')+'</div></div>'
+ }
  function render(){
   const g=w.guild,c=w.cities[0],level=g.level||1,pool=Guild.candidates(w)
-  const active=g.party||!g.manual,simple=mode==='travel'&&!active&&TravelUI.simple
+  const active=g.party||!g.manual,simple=mode==='travel'&&!active&&TravelUI.simple,result=mode==='result'&&g.report
+  desk.classList.toggle('result-desk',!!result)
   desk.classList.toggle('simple-trip',simple)
   const titles={team:'길드 원정',travel:'교역 준비',office:'길드 운영',shop:'영입과 성장',result:'원정 결과'}
-  $('#guildHeading').textContent=simple?'여행 준비':active?'모험가 길드':titles[mode]
+  $('#guildHeading').textContent=result?'원정 결과':simple?'여행 준비':active?'모험가 길드':titles[mode]
   const view=$('#guildView')
   view.hidden=mode!=='travel'||!!active
   view.textContent=simple?'상세 보기':'간단히 보기'
   $('#guildMode').textContent=g.manual?'자동 관전으로':'직접 지휘하기'
   $('#guildMode').disabled=!!g.party?.order
+  $('#guildMode').hidden=!!result
   $('#guildStock').textContent='길드 Lv.'+level+'　 식량 '+Math.floor(c.food)+'　 석재 '+Math.floor(c.stone)+'　 '+g.wins+'승'
   $('#guildFoot').hidden=!!active||mode!=='team'
-  $('#guildTabs').hidden=!!active
+  $('#guildTabs').hidden=!!active||!!result
   $('#guildTeam').classList.toggle('chosen',mode==='team')
   $('#guildShop').classList.toggle('chosen',mode==='shop')
   $('#guildTravel').classList.toggle('chosen',mode==='travel')
@@ -7561,14 +7659,10 @@ const GuildDesk=(()=>{
   if(mode==='office'&&!active){OfficeUI.render(pool);return}
   if(mode==='travel')team=team.filter(id=>pool.some(p=>p.id===id))
   if(mode==='travel'&&!active){$('#guildFoot').hidden=false;TravelUI.plan(team,pool);return}
-  const report=g.report
-  const result=report?'<div class="missionResult"><b>'+esc(report.name)+' · '+report.reason+'　'+report.round+'합</b><br>'+esc(report.people.join(' · '))+'<br>'+(report.reason==='승리'?(report.site?'석재 +24':'식량 +18')+'　경험 +12<br>'+esc(report.loot):'경험 +3')+'</div>':''
+  if(result){list.innerHTML=resultPanel(result);return}
+  const lastResult=g.report?button('lastResult','지난 원정 결과 보기',false,'wide'):''
   if(active){
-   list.innerHTML='<h3>'+(g.party?esc(g.party.name)+' · '+Guild.places[g.party.site]:'자동 관전 중')+'</h3>'+result+'<p>원정 '+g.count+'회　승리 '+g.wins+'　패배 '+g.losses+'</p>'
-   return
-  }
-  if(mode==='result'){
-   list.innerHTML=result+button('next','다음 원정 준비',false,'primary wide')
+   list.innerHTML='<h3>'+(g.party?esc(g.party.name)+' · '+Guild.places[g.party.site]:'자동 관전 중')+'</h3>'+lastResult+'<p>원정 '+g.count+'회　승리 '+g.wins+'　패배 '+g.losses+'</p>'
    return
   }
   team=team.filter(id=>pool.some(p=>p.id===id))
@@ -7588,7 +7682,7 @@ const GuildDesk=(()=>{
    if(mode==='team')return button('pick:'+p.id,'<span>'+(idx<0?'＋':idx+1)+'</span>'+text,idx<0&&team.length===3,'member'+(idx>=0?' chosen':''))
    return '<div class="member">'+text+'<div>'+(a?button('train:'+p.id,'훈련 · 식량 6',a.xp>=160||c.food<13)+button('gear:'+p.id,'강화 · 석재 6',a.gear>=9||c.stone<6):button('hire:'+p.id,'영입'))+'</div></div>'
   })
-  list.innerHTML=head+'<h3>출전 가능　'+pool.length+'명</h3>'+rows.join('')+(pool.length<2?'<p>마을에서 대원들의 회복을 기다립니다.</p>':'')+result
+  list.innerHTML=head+'<h3>출전 가능　'+pool.length+'명</h3>'+rows.join('')+(pool.length<2?'<p>마을에서 대원들의 회복을 기다립니다.</p>':'')+lastResult
  }
  function open(page,previousTeam){
   if(owner!==w){team=[];site=0;owner=w}
@@ -7630,6 +7724,8 @@ const GuildDesk=(()=>{
   else if(action==='inheritance')run(266,[+$('#legacyMentor').value,+$('#legacyPupil').value,$('#legacyKind').value])
   else if(action==='lesson')run(263,[+$('#mentor').value,+$('#pupil').value])
   else if(action==='next'){mode='team';list.scrollTop=0}
+  else if(action==='lastResult'&&w.guild.report){mode='result';list.scrollTop=0}
+  else if(action==='returnVillage'){desk.close();return}
   else if(action==='invest')run(286,[id,Number(b.dataset.kind)])
   else if(action==='crewGoal')run(360,[id,Number(b.dataset.kind)])
   else if(action==='closeGoal')run(361,id)
@@ -7718,7 +7814,9 @@ const GuildDesk=(()=>{
   const actor=q.members[q.duel?0:q.round%q.members.length]
   const heavy=q.round%3===2
   $('#rNews').textContent=actor.name+' 차례 · 집중 '+q.focus+'/3 · '+(heavy?'적 강공 예고':'적 일반 공격')+(q.focus>=2?' · '+['적 체력 절반 이하 피해 증가','두 발 사격','반격 피해 감소'][actor.role]:'')
-  orders.innerHTML=button(230,'공격',false,'primary')+button(231,'방어',false,heavy?'chosen':'')+button(232,Guild.moveName(232,actor.role)+' ②',q.focus<2)+button(233,'물약 '+q.potions,!q.potions||q.hp>=q.max)+button(234,'도주')
+  orders.innerHTML=button(230,'공격',false,'primary')+button(231,'방어',false,heavy?'chosen':'')+
+   button(232,Guild.moveName(232,actor.role)+'<small>집중 2</small>',q.focus<2)+
+   button(233,'물약 <small>'+q.potions+'개</small>',!q.potions||q.hp>=q.max)+button(234,'귀환')
  }
  return {refresh,travel(ids){open('travel',ids)},summary(){if(w.guild.report)open('result')},get open(){return desk.open}}
 })()

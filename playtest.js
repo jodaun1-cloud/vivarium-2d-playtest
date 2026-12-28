@@ -1,7 +1,7 @@
 
 (() => {
  if(new URLSearchParams(location.search).get('playtest')!=='1')return
- const canonicalBuild='776b70adb3db38c5bede30935302180efa03aba18cfae7a60434863898e4b506'
+ const canonicalBuild='d109c69841a8892be3dd0851c16796b41c56841f00e296384296d02852facb9f'
  const milestones={}, actions=[]
  let started,startedAt,startsFromNewWorld,home=null,latest=null
  const elapsed=()=>Math.round(performance.now()-started)
