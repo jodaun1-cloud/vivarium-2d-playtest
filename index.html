@@ -387,7 +387,6 @@ main footer{color:#bdcabe;gap:8px}
 #river.village-command:not(.encounter) #villageBrief{display:grid;grid-column:1/-1;gap:3px}
 #villageBrief>small{color:#cebf9d}
 #villageJobTitle{color:#fff0cb;font:700 clamp(18px,4.5vw,24px)/1.2 Batang,serif}
-#villageJobInfo{color:#e1e9d9;font-size:13px;overflow-wrap:anywhere}
 #river.village-command:not(.encounter) #travelOpen{grid-column:1;grid-row:2;min-width:0;min-height:44px;padding:7px 8px;background:#eac785;color:#2c281b;box-shadow:none}
 #river.village-command:not(.encounter) #guildOpen{grid-column:2;grid-row:2;min-width:44px;min-height:44px;padding:7px 9px}
 #river.village-command:not(.encounter) #inventoryOpen{grid-column:3;grid-row:2;min-height:44px}
@@ -410,9 +409,38 @@ main footer{color:#bdcabe;gap:8px}
 #villageMenu .scenery{grid-column:1/-1}
 #river.quiet #rHide,#river.village-command :is(#rShut,#gClose){min-height:44px}
 @media(max-width:600px) and (orientation:portrait){#river #villageMenu{inset:auto 0 max(10px,env(safe-area-inset-bottom));margin:auto auto 0}}
+#bootScreen{position:fixed;inset:0;z-index:30;display:grid;place-items:end center;padding:clamp(18px,5vh,48px);border:0;text-align:center;background:linear-gradient(180deg,#11252226 10%,#101f19ee 82%),url('river.png') center / cover #14251d}
+.bootIdentity{padding:18px 28px;border:1px solid #c6b281a3;border-radius:15px;background:#10221be8;box-shadow:0 16px 48px #06120dd1}
+.bootIdentity h1{font-size:clamp(27px,6vw,44px);color:#ffecc5}
+.bootIdentity p{font-size:14px;color:#e1e7d7;margin-top:5px}
+#villageTop{display:contents}
+#villageBrand{display:none}
+#river.village-command:not(.quiet) #villageTop{position:absolute;z-index:4;top:max(8px,env(safe-area-inset-top));left:8px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:center;width:min(545px,calc(100% - 16px));padding:8px 9px;border:1px solid #9a9e7c;background:#142b24f5;border-radius:13px;box-shadow:0 7px 26px #071713a8}
+#river.village-command:not(.quiet) #rHead{display:contents}
+#river.village-command #rIdentity{grid-column:1;grid-row:1;min-width:0}
+#river.village-command #villageBrand{display:block;font-size:10px;line-height:1.35;color:#d7c8a7}
+#river.village-command #rTitle{display:block;margin-top:2px;color:#fff0c9;font-size:clamp(15px,4vw,21px);line-height:1.14;overflow-wrap:anywhere}
+#river.village-command #rDate,#river.village-command #rPop{grid-row:2;color:#cad8c6;font-size:11px;line-height:1.35}
+#river.village-command #rDate{grid-column:1/3}
+#river.village-command #rPop{grid-column:3;text-align:right;white-space:nowrap}
+#river.village-command #rEnd,#river.village-command #villageTools{position:static;min-width:0;white-space:nowrap}
+#river.village-command #rEnd{grid-column:2;grid-row:1}
+#river.village-command #villageTools{grid-column:3;grid-row:1}
+#river.village-command #rEnd #rBack,#river.village-command #villageTools{padding-inline:8px}
+.villageJobFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 0 0}
+.villageJobFacts div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 6px;min-width:0;padding:5px 8px;border:1px solid #657a69;border-radius:7px;background:#12271fe8}
+.villageJobFacts dt,.villageJobCompanion{color:#d2dfcd;font-size:11px}
+.villageJobFacts dd{margin:0;color:#ffdfa1;font-weight:700;font-size:13px}
+#river.village-command.journey-entry #guildEntry{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#river.village-command.journey-entry #travelOpen{grid-column:1/-1;grid-row:2;min-height:48px;font-size:15px}
+#river.village-command.journey-entry #guildOpen,#river.village-command.journey-entry #inventoryOpen{grid-row:3;min-height:44px}
+#river.village-command.journey-entry #guildOpen{grid-column:1}
+#river.village-command.journey-entry #inventoryOpen{grid-column:2}
+@media(max-height:510px){#river.village-command :is(#rDate,#rPop){display:none}}
 </style>
+<section id="bootScreen" aria-label="비바리움 2D 불러오기"><div class="bootIdentity"><h1>비바리움 2D</h1><p role="status">세계 기록 확인 중</p></div></section>
 <section id="river" hidden>
-<div id="guildEntry"><div id="villageBrief"><small>마을 의뢰소</small><b id="villageJobTitle"></b><span id="villageJobInfo"></span></div><button id="travelOpen" aria-describedby="villageJobInfo" hidden>의뢰 준비</button><button id="guildOpen">전투 원정</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
+<div id="guildEntry"><div id="villageBrief"><small id="villageJobStage"></small><h2 id="villageJobTitle"></h2><dl class="villageJobFacts" id="villageJobFacts" hidden><div><dt>요청 물품</dt><dd id="villageJobTask"></dd></div><div><dt>보수</dt><dd id="villageJobPay"></dd></div></dl><span id="villageJobCompanion" class="villageJobCompanion" hidden></span></div><button id="travelOpen" aria-describedby="villageJobTitle" hidden>의뢰 준비</button><button id="guildOpen">전투 원정</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
 <div id="guildOrders" role="group" aria-label="전투 행동" hidden></div>
 <dialog id="guildDesk" aria-labelledby="guildHeading">
  <div class="head"><h2 id="guildHeading">모험가 길드</h2><button id="guildMode">자동 관전으로</button><button id="guildView" hidden>상세 보기</button><button id="guildExit">닫기</button></div>
@@ -432,8 +460,9 @@ main footer{color:#bdcabe;gap:8px}
 <img id="summer" src="summer.png" alt=""><img id="autumn" src="autumn.png" alt=""><img id="winter" src="winter.png" alt=""><img id="fauna" src="fauna.png" alt=""><img src="river.png" id="plate" alt=""><img src="people.png" id="castSheet" alt="">
 <img id="gForest" src="forest.png" alt=""><img id="gMine" src="mine.png" alt=""><img id="gActors" src="heroes.png" alt="">
 <div id="rPan"><canvas width="1672" height="941" id="rCanvas" aria-label="강변 광장 · 주민을 누르면 생애와 소망을 봅니다"></canvas></div>
-<div id="rHead"><strong id="rTitle"></strong><span id="rDate"></span><span id="rPop"></span></div><button id="villageTools" aria-controls="villageMenu" aria-haspopup="dialog">마을 메뉴</button>
+<div id="villageTop"><div id="rHead"><div id="rIdentity"><small id="villageBrand">비바리움 2D</small><strong id="rTitle"></strong></div><span id="rDate"></span><span id="rPop"></span></div><button id="villageTools" aria-controls="villageMenu" aria-haspopup="dialog">마을 메뉴</button>
 <div id="rEnd"><button id="gLog">모험 일지</button><button id="gFollow">원정 관전 중</button><button id="gSound">소리 켜기</button><button id="rOpen">숲 일지</button><button id="rPause">Ⅱ 정지</button><button id="rSpeed">1×</button><button id="rNames">이름 보기</button><button id="rBack">대륙 지도 ↗</button></div>
+</div>
 <dialog id="villageMenu" aria-labelledby="villageMenuTitle">
  <div class="villageMenuHead"><h2 id="villageMenuTitle">마을 메뉴</h2><button type="button" id="villageMenuClose" autofocus>닫기</button></div>
  <div id="villageMenuBody">
@@ -653,7 +682,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=78d29b0383aa" defer></script><script>'use strict'
+<script src="playtest.js?v=7902b2b4ac7c" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -7633,7 +7662,7 @@ window.addEventListener("resize",frameVillage)
 function enter(){Stage.reset();book.hidden=true;root.classList.remove('quiet')
  if(!ready||play)return toast('재현이 끝난 후 방문할 수 있어요.')
  prevDirect=directing;direct(false);pick(0,false);tick=-1;actors=[];selected=0
- $('main').inert=true;root.hidden=false;frameVillage();lastTime=performance.now();refresh();controls()
+ $('main').inert=true;root.hidden=false;frameVillage();lastTime=performance.now();refresh();GuildDesk.refresh();controls()
 }
 function leave(id){
  if(villageMenu.open)villageMenu.close()
@@ -7853,7 +7882,7 @@ const CrewUI=(()=>{
 const GuildDesk=(()=>{
  const desk=$('#guildDesk'),list=$('#guildRoster'),orders=$('#guildOrders'),entry=$('#guildOpen')
  const travelEntry=$('#travelOpen'),village=$('#river')
- const jobTitle=$('#villageJobTitle'),jobInfo=$('#villageJobInfo')
+ const jobTitle=$('#villageJobTitle'),jobFacts=$('#villageJobFacts')
  let villageLead=null
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const button=(action,text,off=false,cls='')=>'<button type="button" data-do="'+action+'" class="'+cls+'" '+(off?'disabled':'')+'>'+text+'</button>'
@@ -8125,9 +8154,15 @@ const GuildDesk=(()=>{
   entry.textContent=manual?(q?'지휘 설정':'전투 원정'):'직접 지휘'
   if(available){
    villageLead=TravelUI.villageJob()
+   $('#villageJobStage').textContent=first?'첫 여행':'마을 의뢰소'
    jobTitle.textContent=villageLead?.title||'교역로 살펴보기'
-   jobInfo.textContent=villageLead?.details||'목적지와 장터 사정 확인'
-   travelEntry.textContent=villageLead?'의뢰 준비':'교역 여행'
+   jobFacts.hidden=!villageLead
+   $('#villageJobTask').textContent=villageLead?.task||''
+   $('#villageJobPay').textContent=villageLead?villageLead.reward+'냥':''
+   const companion=$('#villageJobCompanion')
+   companion.hidden=!villageLead?.companion
+   companion.textContent=villageLead?.companion?villageLead.companion+' 동행':''
+   travelEntry.textContent=villageLead?(first?'첫 여행 준비하기':'의뢰 준비'):'교역 여행'
   }else villageLead=null
   orders.hidden=!ready
   if(!ready)return
@@ -8210,12 +8245,12 @@ const TravelUI=(()=>{
   const route=follow&&!follow.done&&Guild.candidates(w).some(p=>p.id===follow.who)&&open.find(r=>r.dest===follow.dest&&ready(r))
   if(route){
    const task=follow.kind===0?'철괴 1개 전달':'밀가루 1개 전달'
-   return {dest:route.dest,purpose:'follow',title:w.cities[route.dest].name+' 후속 의뢰',details:task+' · '+follow.name+' 동행 · 보수 8냥'}
+   return {dest:route.dest,purpose:'follow',title:w.cities[route.dest].name+' 후속 의뢰',task,reward:8,companion:follow.name}
   }
   const contract=open.find(r=>r.request&&ready(r))
   if(!contract)return null
   const {amount,unit}=contract.request
-  return {dest:contract.dest,purpose:'',title:w.cities[contract.dest].name+' 납품 의뢰',details:'밀가루 '+amount+'개 · 보수 '+amount*unit+'냥'}
+  return {dest:contract.dest,purpose:'',title:w.cities[contract.dest].name+' 납품 의뢰',task:'밀가루 '+amount+'개',reward:amount*unit}
  }
  function chart(canvas,plans,selected,progress=0){
   const width=canvas.clientWidth,height=canvas.clientHeight
@@ -9792,6 +9827,7 @@ const Continuity=(()=>{
     if(!lock)return stop('이미 다른 창에서 비바리움 2D가 실행 중입니다. 기존 창에서 이어가세요.')
     await boot()
     River.enter()
+    $('#bootScreen').hidden=true
     $('#rNews').textContent=message+'　·　'+fmt(w.tick)+'　·　'+w.people.length+'명'
     if(shut)openBox('이전 기록','<p>이전 기록을 열 수 없어 새 세계를 시작했습니다. 이전 기록은 지우지 않고 그대로 두었습니다.</p>')
     await new Promise(()=>{})
