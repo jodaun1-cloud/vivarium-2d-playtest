@@ -134,7 +134,7 @@ main footer{color:#bdcabe;gap:8px}
 @media(max-width:640px){#river #rNews{font-size:12px;padding:6px;max-width:calc(100% - 94px)}#rCard{bottom:76px}}
 #river #guildOpen,#river .primary{background:linear-gradient(#ffdf9f,#dbab5f);color:#292010;font-weight:bold;border-color:#fff1bd}
 #guildEntry{position:absolute;left:18px;bottom:78px;display:flex;gap:6px}
-#villageIdentity,#river #villageTools{display:none}
+#villageBrief,#river #villageTools{display:none}
 #river.journey-entry #villageTools{display:block;position:absolute;z-index:3;top:68px;right:16px;min-height:42px;padding:7px 14px;border-color:#c8b78c;background:#0d2020e8}
 #river.journey-entry.quiet #villageTools{display:none}
 #river.journey-entry #rEnd{top:116px;right:16px;z-index:3;flex-wrap:wrap;max-width:min(356px,94vw);padding:8px;background:#0b201ff7;border:1px solid #756f59;border-radius:12px}
@@ -147,12 +147,11 @@ main footer{color:#bdcabe;gap:8px}
 #river.journey-entry #rHead{border-color:#bdaf805e;background:#0b1b1ae6;box-shadow:0 6px 24px #060c13a0}
 #river.journey-entry #guildEntry{left:18px;right:auto;bottom:24px;width:min(420px,calc(100vw - 36px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:18px;border:1px solid #d9c59572;border-radius:18px;background:linear-gradient(135deg,#192d29f7,#102121f5);box-shadow:0 16px 50px #070e15d9;align-items:center}
 #river.journey-entry.controls-open #guildEntry{bottom:72px}
-#river.journey-entry #villageIdentity{display:block;grid-column:1/-1;color:#f9eed6;font:700 25px/1.2 Batang,serif}
 #river.journey-entry #travelOpen{grid-column:1;grid-row:2;min-height:52px;padding:10px 12px;border-color:#f7e4ad;background:#eac785;color:#292316;box-shadow:none;font-size:15px;font-weight:800}
 #river.journey-entry #guildOpen{grid-column:2;grid-row:2;min-height:52px;padding:8px 12px;background:#243935;color:#f4e7c9;border-color:#ac9e785f;box-shadow:none;font-weight:600}
 #river.journey-entry #travelOpen:hover,#river.journey-entry #travelOpen:focus-visible{background:#f7dba2}
 @media(max-width:990px){#river.journey-entry #villageTools{top:54px;right:8px}#river.journey-entry #rEnd{top:103px;right:8px}}
-@media(max-width:600px){#river.journey-entry #guildEntry{left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:14px 15px}#river.journey-entry.controls-open #guildEntry{bottom:63px}#river.journey-entry #villageIdentity{font-size:23px}}
+@media(max-width:600px){#river.journey-entry #guildEntry{left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:14px 15px}#river.journey-entry.controls-open #guildEntry{bottom:63px}}
 @media(max-height:510px){#river.journey-entry #villageTools{top:8px}#river.journey-entry #rEnd{top:58px}}
 #river.journey-entry.quiet #guildEntry,#river.journey-entry:has(#rCard:not([hidden])) #guildEntry{display:none}
 #river #travelOpen{min-height:44px;color:#ffdf9f;border-color:#d7b475}
@@ -397,15 +396,26 @@ main footer{color:#bdcabe;gap:8px}
  #guildDesk.crew-plan #guildPicked .crewFood{display:block}
  #river #guildDesk .crewRow .crewPick{padding-block:5px}
 }
+#river.village-command:not(.encounter) #guildEntry{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;row-gap:10px;width:min(420px,calc(100vw - 18px));padding:12px;border-color:#c2b48a9c;background:linear-gradient(135deg,#21372ef8,#142924fa);border-radius:14px}
+#river.village-command:not(.encounter) #villageBrief{display:grid;grid-column:1/-1;gap:3px}
+#villageBrief>small{color:#cebf9d}
+#villageJobTitle{color:#fff0cb;font:700 clamp(18px,4.5vw,24px)/1.2 Batang,serif}
+#villageJobInfo{color:#e1e9d9;font-size:13px;overflow-wrap:anywhere}
+#river.village-command:not(.encounter) #travelOpen{grid-column:1;grid-row:2;min-width:0;min-height:44px;padding:7px 8px;background:#eac785;color:#2c281b;box-shadow:none}
+#river.village-command:not(.encounter) #guildOpen{grid-column:2;grid-row:2;min-width:44px;min-height:44px;padding:7px 9px}
+#river.village-command:not(.encounter) #inventoryOpen{grid-column:3;grid-row:2;min-height:44px}
+#river.village-command:not(.encounter):is(.quiet,:has(#rCard:not([hidden]))) #guildEntry{display:none}
+@media(max-width:600px){#river.village-command:not(.encounter) #guildEntry{right:9px;width:auto}}
 </style>
 <section id="river" hidden>
-<div id="guildEntry"><div id="villageIdentity"><b>비바리움 2D</b></div><button id="guildOpen">길드 · 원정</button><button id="travelOpen" hidden>교역 여행</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
+<div id="guildEntry"><div id="villageBrief"><small>마을 의뢰소</small><b id="villageJobTitle"></b><span id="villageJobInfo"></span></div><button id="travelOpen" aria-describedby="villageJobInfo" hidden>의뢰 준비</button><button id="guildOpen">전투 원정</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
 <div id="guildOrders" role="group" aria-label="전투 행동" hidden></div>
 <dialog id="guildDesk" aria-labelledby="guildHeading">
  <div class="head"><h2 id="guildHeading">모험가 길드</h2><button id="guildMode">자동 관전으로</button><button id="guildView" hidden>상세 보기</button><button id="guildExit">닫기</button></div>
  <div id="guildStock"></div>
  <div id="guildTabs"><button id="guildTeam">원정 편성</button><button id="guildTravel">교역 여행</button><button id="guildShop">영입 · 성장</button><button id="guildOffice">경영</button></div>
  <div id="inventoryNav" role="group" aria-label="가방 보기" hidden><button type="button" data-pane="bag" aria-pressed="true">보유 물품</button><button type="button" data-pane="gear" aria-pressed="false">장착 장비</button></div>
+ <ol id="guildTravelSteps" class="tripSteps" aria-label="여행 진행"></ol>
  <div id="guildRoster"></div>
  <div id="inventoryNote" role="status" aria-atomic="true"></div>
  <div id="guildFoot"><div id="guildPicked"></div><button id="guildGo" class="primary">출발</button></div>
@@ -597,10 +607,17 @@ main footer{color:#bdcabe;gap:8px}
 @media(max-height:650px){#roadSheet.simple-route #roadMap{height:clamp(119px,23vh,159px)}}
 #roadSheet #roadTitle{margin-right:auto;overflow-wrap:anywhere}
 #river #journey #roadInventory{min-width:44px;min-height:44px;flex:none}
+#guildDesk:not(.simple-trip) #guildTravelSteps{display:none}
+.tripSteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:7px 10px;background:#10241f;border-bottom:1px solid #4a6657}
+#guildTravelSteps{flex:none}
+.tripSteps li{padding:5px 2px;border:1px solid #496358;border-radius:6px;background:#1a3029;color:#c5d4ca;text-align:center;font-size:12px;line-height:1.3}
+.tripSteps .passed{color:#c4d7b4;border-color:#658071;background:#294337}
+.tripSteps [aria-current=step]{background:#e6c481;color:#2d281b;font-weight:800;border-color:#f0d392}
 </style>
 <div id="journey" hidden>
  <div id="roadSheet" role="dialog" aria-labelledby="roadTitle">
   <header><b id="roadTitle"></b><small id="roadClock"></small><button type="button" id="roadInventory">가방</button></header>
+  <ol id="roadTravelSteps" class="tripSteps" aria-label="여행 진행" hidden></ol>
   <canvas id="roadMap" aria-label="대륙 교역로"></canvas>
   <div id="roadBody"></div>
   <div id="roadBottom"><div id="roadReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="roadFoot"></div></div>
@@ -613,7 +630,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=fa625e3e9487" defer></script><script>'use strict'
+<script src="playtest.js?v=59083279f271" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -7770,6 +7787,8 @@ const CrewUI=(()=>{
 const GuildDesk=(()=>{
  const desk=$('#guildDesk'),list=$('#guildRoster'),orders=$('#guildOrders'),entry=$('#guildOpen')
  const travelEntry=$('#travelOpen'),village=$('#river'),villageTools=$('#villageTools')
+ const jobTitle=$('#villageJobTitle'),jobInfo=$('#villageJobInfo')
+ let villageLead=null
  villageTools.onclick=()=>{
   const open=village.classList.toggle('controls-open')
   villageTools.setAttribute('aria-expanded',String(open))
@@ -7876,7 +7895,11 @@ const GuildDesk=(()=>{
   else packNav.querySelector('[aria-pressed="true"]').focus({preventScroll:true})
  }
  entry.onclick=()=>{TravelUI.useSimple(false);open('team')}
- travelEntry.onclick=()=>{TravelUI.useSimple(true);open('travel')}
+ travelEntry.onclick=()=>{
+  TravelUI.useSimple(true)
+  if(villageLead)TravelUI.select(villageLead.dest,villageLead.purpose)
+  open('travel')
+ }
  $('#inventoryOpen').onclick=$('#roadInventory').onclick=()=>showInventory()
  close.onclick=()=>{
   if(mode==='inventory'&&inventoryFrom){mode=inventoryFrom;render();list.scrollTop=0;return}
@@ -8039,8 +8062,13 @@ const GuildDesk=(()=>{
   if(!available&&village.classList.contains('controls-open')){
    village.classList.remove('controls-open');villageTools.setAttribute('aria-expanded','false')
   }
-  travelEntry.textContent=first?'첫 여행 준비':'교역 여행'
-  entry.textContent=manual?(q?'지휘 설정':first?'길드 보기':'길드 · 원정'):'직접 지휘'
+  entry.textContent=manual?(q?'지휘 설정':'전투 원정'):'직접 지휘'
+  if(available){
+   villageLead=TravelUI.villageJob()
+   jobTitle.textContent=villageLead?.title||'교역로 살펴보기'
+   jobInfo.textContent=villageLead?.details||'목적지와 장터 사정 확인'
+   travelEntry.textContent=villageLead?'의뢰 준비':'교역 여행'
+  }else villageLead=null
   orders.hidden=!ready
   if(!ready)return
   const actor=q.members[q.duel?0:q.round%q.members.length]
@@ -8108,6 +8136,27 @@ const TravelUI=(()=>{
  }
  const point=n=>[n%96+.5,Math.floor(n/96)+.5]
  let dest=0,purpose='',useAlternate=false,showRisk=false,planWorld,stamp='',world,previous='',lastPaint=0
+ const journeySteps=['편성','짐 준비','이동','장터','귀환']
+ const planSteps=$('#guildTravelSteps'),roadSteps=$('#roadTravelSteps')
+ function markStep(nav,index){
+  nav.innerHTML=journeySteps.map((label,i)=>'<li'+(i===index?' aria-current="step"':i<index?' class="passed"':'')+'>'+label+'</li>').join('')
+ }
+ markStep(planSteps,0)
+ function villageJob(){
+  const open=Travel.routes(w).filter(r=>!Adventure.siege(w,r.dest))
+  const food=w.cities[0].food
+  const ready=r=>food>=TradeSeason.withCrossing(w,r).food+5
+  const follow=w.guild.firstJourney
+  const route=follow&&!follow.done&&Guild.candidates(w).some(p=>p.id===follow.who)&&open.find(r=>r.dest===follow.dest&&ready(r))
+  if(route){
+   const task=follow.kind===0?'철괴 1개 전달':'밀가루 1개 전달'
+   return {dest:route.dest,purpose:'follow',title:w.cities[route.dest].name+' 후속 의뢰',details:task+' · '+follow.name+' 동행 · 보수 8냥'}
+  }
+  const contract=open.find(r=>r.request&&ready(r))
+  if(!contract)return null
+  const {amount,unit}=contract.request
+  return {dest:contract.dest,purpose:'',title:w.cities[contract.dest].name+' 납품 의뢰',details:'밀가루 '+amount+'개 · 보수 '+amount*unit+'냥'}
+ }
  function chart(canvas,plans,selected,progress=0){
   const width=canvas.clientWidth,height=canvas.clientHeight
   if(!width||!height)return
@@ -8334,6 +8383,8 @@ const TravelUI=(()=>{
   const total=t.pay+t.sales-t.spent
   const focus=simple&&t.returnLoop&&(prep||away||home)
   const routeFocus=simple&&t.returnLoop&&['out','return','risk','border','marketClosed','outsideWait'].includes(t.phase)
+  roadSteps.hidden=!(focus||routeFocus)
+  if(!roadSteps.hidden)markStep(roadSteps,prep?1:home||t.phase==='return'?4:away||t.phase==='marketClosed'||t.phase==='outsideWait'?3:2)
   sheet.classList.toggle('simple-road',!!(focus||routeFocus))
   sheet.classList.toggle('simple-route',!!routeFocus)
   let main=''
@@ -8582,7 +8633,7 @@ const TravelUI=(()=>{
    }else chart(map,[t],t,t.pos+(t.phase==='return'?-Travel.returnStep(t):t.phase==='out'&&!t.detour&&!Travel.crossingWait(t)?Math.min(t.pace,t.path.length-1-t.pos):0)*acc)
   }
  }
- return {refresh,plan,useSimple,get simple(){return simple},toggleRisk(){showRisk=!showRisk},select,toggle(){useAlternate=!useAlternate},get alternate(){return useAlternate&&!!Travel.alternate(w,Travel.routes(w).find(r=>r.dest===dest))},get destination(){return dest}}
+ return {refresh,plan,useSimple,villageJob,get simple(){return simple},toggleRisk(){showRisk=!showRisk},select,toggle(){useAlternate=!useAlternate},get alternate(){return useAlternate&&!!Travel.alternate(w,Travel.routes(w).find(r=>r.dest===dest))},get destination(){return dest}}
 })()
 
 ;
