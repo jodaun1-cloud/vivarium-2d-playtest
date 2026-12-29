@@ -433,16 +433,23 @@ main footer{color:#bdcabe;gap:8px}
 .villageJobFacts div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 6px;min-width:0;padding:5px 8px;border:1px solid #657a69;border-radius:7px;background:#12271fe8}
 .villageJobFacts dt,.villageJobCompanion{color:#d2dfcd;font-size:11px}
 .villageJobFacts dd{margin:0;color:#ffdfa1;font-weight:700;font-size:13px}
+#villageJobNext{font-size:12px;color:#d5dfd2;line-height:1.4}
 #river.village-command.journey-entry #guildEntry{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #river.village-command.journey-entry #travelOpen{grid-column:1/-1;grid-row:2;min-height:48px;font-size:15px}
 #river.village-command.journey-entry #guildOpen,#river.village-command.journey-entry #inventoryOpen{grid-row:3;min-height:44px}
 #river.village-command.journey-entry #guildOpen{grid-column:1}
 #river.village-command.journey-entry #inventoryOpen{grid-column:2}
 @media(max-height:510px){#river.village-command :is(#rDate,#rPop){display:none}}
+#river #rClose{min-width:44px;min-height:44px;line-height:1.15}
+@media(max-width:650px) and (orientation:portrait){
+ #river.village-command:not(.quiet){background:linear-gradient(#101f17bd,#15281a8c),var(--village-plate,url('river.png')) 53% center / cover}
+ #river.village-command:not(.quiet) #rPan{align-items:flex-start;overflow-y:hidden;padding-top:clamp(68px,14dvh,132px);overscroll-behavior-x:contain}
+ #river.village-command:not(.quiet) #rCanvas{height:clamp(245px,50dvh,465px);width:calc(clamp(245px,50dvh,465px) * 1.7768);margin:0 auto;touch-action:pan-x;mask-image:linear-gradient(to bottom,transparent 0%,#000 10%,#000 91%,transparent 100%)}
+}
 </style>
 <section id="bootScreen" aria-label="비바리움 2D 불러오기"><div class="bootIdentity"><h1>비바리움 2D</h1><p role="status">세계 기록 확인 중</p></div></section>
 <section id="river" hidden>
-<div id="guildEntry"><div id="villageBrief"><small id="villageJobStage"></small><h2 id="villageJobTitle"></h2><dl class="villageJobFacts" id="villageJobFacts" hidden><div><dt>요청 물품</dt><dd id="villageJobTask"></dd></div><div><dt>보수</dt><dd id="villageJobPay"></dd></div></dl><span id="villageJobCompanion" class="villageJobCompanion" hidden></span></div><button id="travelOpen" aria-describedby="villageJobTitle" hidden>의뢰 준비</button><button id="guildOpen">전투 원정</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
+<div id="guildEntry"><div id="villageBrief"><small id="villageJobStage"></small><h2 id="villageJobTitle"></h2><dl class="villageJobFacts" id="villageJobFacts" hidden><div><dt>요청 물품</dt><dd id="villageJobTask"></dd></div><div><dt>보수</dt><dd id="villageJobPay"></dd></div></dl><span id="villageJobCompanion" class="villageJobCompanion" hidden></span><p id="villageJobNext" hidden></p></div><button id="travelOpen" aria-describedby="villageJobTitle villageJobNext" hidden>의뢰 준비</button><button id="guildOpen">전투 원정</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
 <div id="guildOrders" role="group" aria-label="전투 행동" hidden></div>
 <dialog id="guildDesk" aria-labelledby="guildHeading">
  <div class="head"><h2 id="guildHeading">모험가 길드</h2><button id="guildMode">자동 관전으로</button><button id="guildView" hidden>상세 보기</button><button id="guildExit">닫기</button></div>
@@ -484,7 +491,7 @@ main footer{color:#bdcabe;gap:8px}
   </div></div>
  </div>
 </dialog>
-<div id="rCard" hidden><button id="rClose">×</button><h2 id="rWho"></h2><small id="rJob"></small><p id="rActivity"></p><p id="rSoul"></p><p id="rWish"></p><p id="rHistory"></p><button id="rBless">✦ 별의 아이</button> <button id="rLife">생애 보기 ↗</button></div>
+<div id="rCard" hidden><button id="rClose" type="button">닫기</button><h2 id="rWho"></h2><small id="rJob"></small><p id="rActivity"></p><p id="rSoul"></p><p id="rWish"></p><p id="rHistory"></p><button id="rBless">✦ 별의 아이</button> <button id="rLife">생애 보기 ↗</button></div>
 <div id="rBook" hidden><button id="rShut">닫기</button><h2>✧ 강변의 숲</h2><small id="rFauna"></small><p id="rState"></p><div><button id="rBanish">늑대 쫓기　✦ 3</button> <button id="rSpring">마나 샘　✦ 3</button></div><p id="rTip"></p><div id="rEntries"></div></div><div id="rFoot"><button id="rNews" popovertarget="rRecent" title="최근 소식"></button><button id="rHide">풍경만 보기</button></div><div id="rRecent" popover><button popovertarget="rRecent" popovertargetaction="hide">닫기</button><strong>최근 소식</strong><div id="rRecentList"></div></div>
 <section id="battleHud" aria-label="전투 상태"><div class="battleHeading"><b id="battlePlace"></b><small id="battleRound"></small></div><div class="battleMeters"><div class="battleMeter"><div class="battleMeterLabel"><span id="battleAlly"></span><b id="battleAllyValue"></b></div><progress id="battleAllyHP" aria-label="아군 체력"></progress></div><div class="battleMeter foe"><div class="battleMeterLabel"><span id="battleFoe"></span><b id="battleFoeValue"></b></div><progress id="battleFoeHP" aria-label="상대 체력"></progress></div></div></section><div id="gMobile" aria-live="polite"><strong id="battleTurn"></strong><small id="battleDetail"></small></div><div id="gActions" hidden><button id="gWard">수호 ✦3</button><button id="gStrike">계시 ✦2</button><button id="gEscape">귀환 ✦1</button></div>
 <div id="gBox" hidden><button id="gClose">닫기</button><h2>강변 모험가 길드</h2><div id="gContent"></div></div>
@@ -667,11 +674,16 @@ main footer{color:#bdcabe;gap:8px}
 .tripSteps li{padding:5px 2px;border:1px solid #496358;border-radius:6px;background:#1a3029;color:#c5d4ca;text-align:center;font-size:12px;line-height:1.3}
 .tripSteps .passed{color:#c4d7b4;border-color:#658071;background:#294337}
 .tripSteps [aria-current=step]{background:#e6c481;color:#2d281b;font-weight:800;border-color:#f0d392}
+#roadPurpose{display:grid;gap:2px;padding:8px 12px;background:#1a342a;border-bottom:1px solid #506e5f;line-height:1.35}
+#roadPurpose b{color:#ffe3a9;font-size:14px}
+#roadSheet #roadPurpose small{color:#e2e9d9;font-size:12px}
+@media(max-width:500px) and (max-height:650px){#roadSheet.simple-road #roadMap{max-height:105px}}
 </style>
 <div id="journey" hidden>
  <div id="roadSheet" role="dialog" aria-labelledby="roadTitle">
   <header><b id="roadTitle"></b><small id="roadClock"></small><button type="button" id="roadInventory">가방</button></header>
   <ol id="roadTravelSteps" class="tripSteps" aria-label="여행 진행" hidden></ol>
+  <div id="roadPurpose" aria-label="현재 할 일" hidden><b id="roadPurposeTitle"></b><small id="roadPurposeNext"></small></div>
   <canvas id="roadMap" aria-label="대륙 교역로"></canvas>
   <div id="roadBody"></div>
   <div id="roadBottom"><div id="roadReceipt" role="status" aria-live="polite" aria-atomic="true" hidden></div><div id="roadFoot"></div></div>
@@ -684,7 +696,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=ca7ac8935334" defer></script><script>'use strict'
+<script src="playtest.js?v=ecd8ed2ea64b" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -7506,12 +7518,14 @@ const VillageMotion=(()=>{
   gateRoad:[768,530],gate:[671,434],study:[695,453],square:[964,657],
   meetWest:[878,603],meetEast:[937,612],well:[1030,607],
   shopRoad:[1229,665],store:[1346,616],porch:[1330,492],
-  bank:[899,749],fieldEdge:[932,832],fieldRoad:[1002,685],field:[1172,683]
+  bank:[899,749],fishing:[806,722],fieldEdge:[932,832],fieldRoad:[1002,685],field:[1172,683],
+  millRoad:[208,776],mill:[177,720],herbs:[996,743]
  }
  const lanes=[
   ['bridgeWest','bridge','bridgeEast','crossing','square','shopRoad','store','porch'],
   ['crossing','gateRoad','gate','study'],['crossing','meetWest','meetEast','square'],
-  ['square','well'],['bridgeEast','bank','fieldEdge'],['square','fieldRoad','field']
+  ['square','well'],['bridgeEast','bank','fieldEdge'],['bank','fishing'],
+  ['bridgeWest','millRoad','mill'],['square','fieldRoad','field'],['fieldRoad','herbs']
  ]
  const links=Object.fromEntries(Object.keys(places).map(id=>[id,[]]))
  for(const lane of lanes)for(let i=1;i<lane.length;i++){
@@ -7527,31 +7541,53 @@ const VillageMotion=(()=>{
   }
   return [places[to]]
  }
- const posture=(to,go,stop,prop='')=>({to,go,stop,prop})
- const rest=posture('porch','처마 쪽으로 가는 중','처마 아래에서 쉬는 중')
- const patrol=posture('gate','성문으로 순찰하러 가는 중','성문 앞을 살피는 중')
- const study=posture('study','성문 옆에서 공부하러 가는 중','기록을 읽는 중','book')
- const fields=posture('field','밭으로 일하러 가는 중','밭가에서 곡식을 손질하는 중','crop')
- const supplies=[
-  posture('store','곡식을 들고 장터로 가는 중','장터에 곡식을 내려놓는 중','sack'),
-  posture('store','목재를 들고 장터로 가는 중','장터에 목재를 내려놓는 중','wood'),
-  posture('store','석재를 들고 장터로 가는 중','장터에 석재를 내려놓는 중','sack')
+ const posture=(to,go,stop,prop='',tag='',workTag=tag)=>({to,go,stop,prop,tag,workTag})
+ const rest=posture('porch','처마 쪽으로 가는 중','처마 아래에서 쉬는 중','','쉬러 가는 중','처마에서 휴식')
+ const patrol=posture('gate','성문으로 순찰하러 가는 중','성문 앞을 살피는 중','','성문 순찰','성문을 지켜요')
+ const study=posture('study','성문 옆에서 공부하러 가는 중','기록을 읽는 중','book','공부하러 가는 중','기록 읽기')
+ const fields=posture('field','밭으로 일하러 가는 중','밭가에서 곡식을 손질하는 중','crop','밭일하러 가는 중','곡식 손질')
+ const fisher=posture('fishing','그물을 들고 강가로 가는 중','강가에서 그물을 손질하는 중','net','그물 들고 강가로','그물 손질')
+ const miller=posture('mill','곡식을 빻으러 방앗간으로 가는 중','방앗간에서 곡식을 빻는 중','flour','방앗간으로','곡식을 빻아요')
+ const jobs=[
+  fields,posture('fieldEdge','가축을 보러 풀밭으로 가는 중','풀밭에서 가축을 돌보는 중','','가축을 보러 가요'),fisher,
+  posture('porch','누에를 돌보러 가는 중','처마 아래에서 누에를 돌보는 중','','누에 돌보기'),
+  posture('herbs','약초를 찾으러 풀밭으로 가는 중','풀밭에서 약초를 살피는 중','crop','약초를 찾아요'),miller,
+  posture('bridgeWest','다리 건너 나무를 살피러 가는 중','길가에서 나무를 손질하는 중','wood','나무 손질'),
+  posture('porch','목재를 가지고 작업하러 가는 중','처마 아래에서 목재를 다듬는 중','wood','목재를 다듬어요'),
+  posture('porch','종이를 널러 가는 중','처마 아래에서 종이를 살피는 중','book','종이 작업'),
+  posture('fishing','배를 손보러 강가로 가는 중','강가에서 선박 부품을 다듬는 중','wood','배를 손봐요'),
+  posture('bridgeWest','숯을 살피러 가는 중','길가에서 숯을 고르는 중','','숯 작업'),
+  posture('store','천을 손질하러 장터로 가는 중','장터에서 천을 접는 중','book','천을 손질해요'),
+  posture('fieldEdge','돌을 고르러 강변으로 가는 중','강변에서 돌을 고르는 중','','강변에서 돌을 골라요'),
+  posture('fieldEdge','광석을 살피러 강변으로 가는 중','돌 틈의 광석을 살피는 중','','광석을 살펴요'),
+  posture('porch','금속을 다듬으러 가는 중','처마 아래에서 금속을 살피는 중','','금속 작업'),
+  posture('porch','그릇을 손보러 가는 중','처마 아래에서 그릇을 살피는 중','','그릇 작업'),
+  posture('fieldEdge','돌을 다듬으러 강변으로 가는 중','강변에서 돌을 다듬는 중','','돌을 다듬어요'),
+  posture('store','장신구를 손질하러 가는 중','장터에서 장신구를 고르는 중','','장신구 작업'),
+  study,posture('porch','약재를 다루러 가는 중','처마 아래에서 약재를 고르는 중','','약재 준비'),
+  posture('store','물품을 살피러 장터로 가는 중','장터에서 물품을 살피는 중','','장터를 살펴요'),
+  posture('study','그림을 그리러 가는 중','성문 옆에서 그림을 그리는 중','book','그림 그리기'),
+  posture('square','광장으로 연주하러 가는 중','광장에서 연주하는 중','','광장 연주'),
+  posture('study','아이들을 가르치러 가는 중','성문 옆에서 아이들을 가르치는 중','book','가르치러 가요')
+ ]
+ const carry=(thing,kind='sack')=>posture('store',thing+' 들고 장터로 가는 중','장터에 짐을 내려놓는 중',kind,thing+' 운반','장터에 짐 풀기')
+ const parcels=[
+  carry('곡식을'),carry('여물을'),carry('생선을','fish'),carry('누에고치를'),carry('약초를'),carry('밀가루를','flour'),
+  carry('목재를','wood'),carry('나무 부품을','wood'),carry('종이를','book'),carry('나무 부품을','wood'),
+  carry('숯을'),carry('천을'),carry('석재를'),carry('광석을'),carry('철물을'),carry('그릇을'),carry('석재를'),carry('장신구를')
  ]
  function intention(w,p,night,other){
-  if(w.grove.pupil===p.id&&w.grove.visit>=w.tick)return posture('study','마법사를 만나러 가는 중','마법사에게 주문을 배우는 중','lesson')
+  if(w.grove.pupil===p.id&&w.grove.visit>=w.tick)return posture('study','마법사를 만나러 가는 중','마법사에게 주문을 배우는 중','lesson','마법사를 만나러','주문을 배워요')
   if(other&&other.company===p.id){
-   const base=posture(p.id<other.id?'meetWest':'meetEast',other.name+'에게 가는 중','가족과 이야기하는 중','talk')
+   const base=posture(p.id<other.id?'meetWest':'meetEast',other.name+'에게 가는 중','가족과 이야기하는 중','talk','가족을 만나러','가족과 대화')
    return {...base,partner:other.id,waiting:'가족을 기다리는 중'}
   }
   if(p.job===4)return patrol
-  if(night||p.hp<50||w.weather===1&&p.job!==0||w.tick%12>=9&&p.job===0)return rest
-  if(p.load&&supplies[p.job])return supplies[p.job]
-  if(p.job===0)return fields
-  if(p.job===5)return posture('well','우물가로 가는 중','우물가에서 노는 중')
-  if(p.job===6)return posture('square','광장으로 가는 중','광장에서 쉬는 중')
-  if(p.job===3)return study
-  if(p.job===1)return posture('bridgeWest','다리 건너 목재를 살피러 가는 중','길가에서 목재를 살피는 중')
-  return posture('fieldEdge','강변의 돌을 살피러 가는 중','강변에서 돌을 고르는 중')
+  if(night||p.hp<50||w.weather===1&&p.job!==0||w.tick%12>=9&&p.profession===0)return rest
+  if(p.job===5)return posture('well','우물가로 가는 중','우물가에서 노는 중','','우물가로 놀러','우물가에서 놀이')
+  if(p.job===6)return posture('square','광장으로 가는 중','광장에서 쉬는 중','','광장으로 산책','광장에서 휴식')
+  if(p.load&&parcels[p.profession])return parcels[p.profession]
+  return jobs[p.profession]||[fields,jobs[6],jobs[12],study][p.job]||rest
  }
  const origins=['bridge','gateRoad','shopRoad','square','bridgeEast','crossing']
  const speeds=[80,66,79,73,70,66]
@@ -7590,6 +7626,10 @@ const {sin,cos,PI}=Math, tau=PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 let bg=plates[0],season=0,speed=1,t=0,lastTime=0,selected=0,labels=false,actors=[],hits=[],tick=-1,flash=-9,prevDirect=false
 const types=[0,1,2,3,0,1],tracks=new Map()
 let actorWorld,plans=[],lastNight
+const portraitVillage=matchMedia('(max-width:650px) and (orientation:portrait)')
+const pan=$('#rPan')
+const wideVillage=()=>portraitVillage.matches&&root.classList.contains('village-command')&&!root.classList.contains('quiet')
+let wasWide=false
 const txt=(id,v)=>{let el=$('#r'+id);if(el.textContent!==v)el.textContent=v}
 function ellipse(x,y,a,b,c){g.beginPath();g.ellipse(x,y,a,b,0,0,tau);g.fillStyle=c;g.fill()}
 function line(x,y,X,Y,c,s){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=c;g.lineWidth=s;g.stroke()}
@@ -7645,6 +7685,7 @@ const fits=(p,i)=>types[i]===3?p.age<16&&p.sex==='여':p.age>=16&&p.sex===(types
 function refresh(){
  if(actorWorld!==w){actorWorld=w;actors=[];hits=[];tracks.clear()}
  tick=w.tick;season=Math.floor(tick%12/3);bg=plates[season];journal()
+ root.style.setProperty('--village-plate','url("'+bg.getAttribute('src')+'")')
  const all=w.people.filter(p=>p.city===0&&p.hp>0),used=new Set(),old=actors
  actors=[]
  for(let i of [3,2,1,0,4,5]){
@@ -7714,6 +7755,7 @@ function draw(now){
  if(tick!==w.tick||actorWorld!==w)refresh()
  const inBattle=Stage.draw(g,t)
  GuildDesk.refresh()
+ if(wasWide!==wideVillage()&&!inBattle)frameVillage()
  rememberNews()
  if(inBattle)return
  if(!bg.naturalWidth||!sheet.naturalWidth)return
@@ -7748,13 +7790,37 @@ function draw(now){
  let yy=y-h-48-(p.blessed?18:0);g.font='bold 21px Malgun Gothic';g.textAlign='center'
  let width=g.measureText(p.name).width+26
  g.fillStyle='#100f21ed';g.fillRect(x-width/2,yy,width,34);g.fillStyle=p.id===selected?'#ffcf64':'#fff5d9';g.fillText(p.name,x,yy+25)}
+ if(root.classList.contains('village-command')&&!root.classList.contains('quiet')&&!selected&&!labels)activityTags()
 }
-function frameVillage(){let pan=$("#rPan");pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)*.41}
+function activityTags(){
+ const r=canvas.getBoundingClientRect(),scale=r.width/W,job=$('#guildEntry').getBoundingClientRect(),head=$('#villageTop').getBoundingClientRect()
+ if(!scale)return
+ const placed=[],seen=new Set()
+ g.save();g.font='700 '+Math.round(12/scale)+'px Malgun Gothic, sans-serif';g.textAlign='center';g.textBaseline='middle'
+ for(const a of [...hits].sort((a,b)=>Number(!!b.plan.prop)-Number(!!a.plan.prop)||Number(b.arrived)-Number(a.arrived))){
+  const label=a.arrived?(a.activity===a.plan.waiting?'가족을 기다려요':a.plan.workTag):a.plan.tag
+  if(!label||seen.has(label))continue
+  const x=r.left+a.x*scale,y=r.top+(a.y-a.h)*scale-15,half=g.measureText(label).width*scale/2+7
+  if(x-half<5||x+half>innerWidth-5||y-11<head.bottom+3||y+11>job.top-4||
+    placed.some(p=>Math.abs(p.y-y)<27&&Math.abs(p.x-x)<p.half+half+5))continue
+  const X=a.x,Y=(y-r.top)/scale
+  g.beginPath();g.roundRect(X-half/scale,Y-10/scale,2*half/scale,20/scale,5/scale)
+  g.fillStyle='#0e241df0';g.fill()
+  g.fillStyle='#fff1cc';g.fillText(label,X,Y)
+  placed.push({x,y,half});seen.add(label)
+  if(placed.length===2)break
+ }
+ g.restore()
+}
+function frameVillage(){
+ wasWide=wideVillage()
+ pan.scrollLeft=wasWide?pan.scrollWidth*915/W-pan.clientWidth/2:(pan.scrollWidth-pan.clientWidth)*.41
+}
 window.addEventListener("resize",frameVillage)
 function enter(){Stage.reset();book.hidden=true;root.classList.remove('quiet')
  if(!ready||play)return toast('재현이 끝난 후 방문할 수 있어요.')
  prevDirect=directing;direct(false);pick(0,false);tick=-1;actors=[];hits=[];tracks.clear();selected=0
- $('main').inert=true;root.hidden=false;frameVillage();lastTime=performance.now();refresh();GuildDesk.refresh();controls()
+ $('main').inert=true;root.hidden=false;lastTime=performance.now();refresh();GuildDesk.refresh();frameVillage();controls()
 }
 function leave(id){
  if(villageMenu.open)villageMenu.close()
@@ -7808,7 +7874,11 @@ $('#rPause').onclick=()=>{paused=!paused;controls();update()}
 $('#rSpeed').onclick=()=>{speed=speed===8?1:speed*2;controls()}
 $('#rNames').onclick=()=>{labels=!labels;controls()}
 $('#rHide').onclick=()=>{root.classList.toggle('quiet');controls()}
-$('#rClose').onclick=()=>{selected=0;card()}
+$('#rClose').onclick=()=>{
+ const returnToTravel=!!selected&&w.guild.manual&&!w.guild.party&&!w.guild.trip
+ selected=0;card()
+ if(returnToTravel)$('#travelOpen').focus({preventScroll:true})
+}
 $('#rLife').onclick=()=>leave(selected)
 $('#rBless').onclick=()=>{if(selected&&act(w,0,5,selected)){flash=t;update();refresh();saveSlot(0)}}
 canvas.onclick=e=>{Stage.close();book.hidden=true;if(Stage.battle)return;if(root.classList.contains("quiet"))return;
@@ -7844,6 +7914,18 @@ function task(a){
   ellipse(px,py,11,13,'#463221')
   ellipse(px-1,py-2,8,10,'#c7a477')
   line(px-4,py-11,px+3,py-11,'#f3d190',2)
+ }else if(prop==='fish'){
+  g.save();g.translate(px,py);g.rotate(.26*dir)
+  ellipse(0,0,12,5,'#cee6ed')
+  line(-8,0,-16,-5,'#91b8c9',2);line(-8,0,-16,5,'#91b8c9',2);ellipse(7,-1,1.5,1.5,'#283d47');g.restore()
+ }else if(prop==='flour'){
+  ellipse(px,py,10,13,'#eddcc5')
+  line(px-4,py-10,px+4,py-10,'#ab805a',2)
+ }else if(prop==='net'){
+  g.save();g.translate(px,py+5);g.rotate(sin(t*1.8+p.id)*.18)
+  for(let i=-2;i<=2;i++)line(i*4-6,-8,i*4+3,10,'#c0d0c4',1.3)
+  for(let i=-1;i<=1;i++)line(-12,i*6,12,i*6,'#c0d0c4',1.3)
+  line(-12,-8,12,-8,'#876a47',2.5);g.restore()
  }else if(prop==='wood'){
   for(let i=0;i<3;i++)line(px-12,py+i*5,px+10,py-9+i*5,'#ae8056',4)
  }else if(arrived&&prop==='crop'){
@@ -8262,6 +8344,9 @@ const GuildDesk=(()=>{
    jobFacts.hidden=!villageLead
    $('#villageJobTask').textContent=villageLead?.task||''
    $('#villageJobPay').textContent=villageLead?villageLead.reward+'냥':''
+   const next=$('#villageJobNext')
+   next.hidden=!first
+   next.textContent=villageLead?'대원 2명을 고르고, 배달할 짐을 준비하세요.':'갈 수 있는 장터와 동행할 대원을 고르세요.'
    const companion=$('#villageJobCompanion')
    companion.hidden=!villageLead?.companion
    companion.textContent=villageLead?.companion?villageLead.companion+' 동행':''
@@ -8575,6 +8660,40 @@ const TravelUI=(()=>{
    (!back&&total>0?'<progress max="'+total+'" value="'+done+'" aria-label="현재 구간 이동"></progress>':'')+
    '<div class="roadMeters"><small>'+(remaining?esc(city.name)+'까지 '+remaining+'칸':t.phase==='out'?'장터 도착 직전':'장터 앞 · 통과 대기')+'</small><small>원정 식량 '+Math.max(0,t.food-t.used)+'</small></div></section>'
  }
+ function showPurpose(t,a,visible,opening){
+  const box=$('#roadPurpose')
+  box.hidden=!visible
+  if(!visible)return
+  const r=t.request,left=r?Math.max(0,r.amount-r.paid):0
+  const held=Travel.bag(w)[0]-SupplyTrade.locked(t,0,w)
+  const home=w.cities[0]
+  let title=a.name+' 교역',next='장터에서 거래할 물품을 고르세요.'
+  if(t.phase==='prepare'){
+   title=r?a.name+' 납품 짐 · 밀가루 '+Math.min(r.amount,Math.max(0,held))+'/'+r.amount+'개':a.name+'로 가져갈 짐'
+   next=!r?'살 물품을 고른 뒤 출발하세요.':held>=r.amount?'밀가루를 다 실었어요. 출발하세요.':
+    Travel.count(Travel.bag(w))>=Travel.room(w)?'짐칸이 가득 찼어요. 물품을 팔아 자리를 비우세요.':
+    Travel.cash(w)<home.market.prices[0]?'밀가루를 살 돈이 부족해요. 교역품을 팔거나 준비를 마치고 돌아가세요.':
+    home.market.goods[0]>0?'밀가루를 구매해 짐칸에 실으세요.':home.food<7?'제분에 쓸 식량이 부족해요. 준비를 마치고 마을로 돌아갈 수 있어요.':'밀가루를 만들고, 장터에서 구매해 짐칸에 실으세요.'
+  }else if(t.phase==='out'){
+   title=a.name+'로 이동 중'
+   next=r?'장터에 도착하면 밀가루를 배달하세요.':'도착하면 장터에서 사고팔 수 있어요.'
+  }else if(t.phase==='risk'||t.phase==='border'||t.phase==='marketClosed'||t.phase==='outsideWait'){
+   title=t.phase==='risk'?'길에서 멈췄어요':a.name+'로 가는 길이 막혔어요'
+   next='아래 선택지에서 어떻게 이동할지 고르세요.'
+  }else if(t.phase==='market'){
+   title=left&&!r.closed&&w.tick<=Charter.due(t)?a.name+' 납품 · '+r.paid+'/'+r.amount+'개':a.name+' 장터'
+   next=opening?'맡은 납품을 먼저 하거나, 동료의 부탁을 따라가세요.':
+    left&&!r.closed&&w.tick<=Charter.due(t)?held>0?'밀가루를 한 개씩 배달하세요.':'배달할 밀가루가 모자라요. 장터에서 구하거나 돌아가세요.':
+    r&&r.paid===r.amount?'납품을 마쳤어요. 교역을 더 하거나 마을로 돌아가세요.':next
+  }else if(t.phase==='return'){
+   title=home.name+'로 돌아가는 중';next='도착하면 이번 여행의 수입과 지출을 확인해요.'
+  }else if(t.phase==='home'){
+   title=r&&r.paid===r.amount?'납품 완료 · 보수 '+r.paid*r.unit+'냥':'마을 도착'
+   next='이번 여행의 정산을 확인하고, 다음 의뢰를 고르거나 마을로 돌아가세요.'
+  }
+  $('#roadPurposeTitle').textContent=title
+  $('#roadPurposeNext').textContent=next
+ }
  function render(t){
   const g=w.guild,a=w.cities[t.dest],away=t.phase==='market',prep=t.phase==='prepare',home=t.phase==='home'
   const town=away?a:w.cities[0],m=town.market,r=t.request,load=Travel.count(g.cargo),size=Travel.room(w)
@@ -8594,7 +8713,8 @@ const TravelUI=(()=>{
   let html='<div id="roadNote">'+esc(home?'본거지 도착 · 귀환 식량 사용 '+Math.min(t.food,t.used):t.news)+'</div>'
   const packing=prep?ReturnLoopUI.packed(t,btn,TravelCrew(t),planWorld===w&&t.dest===dest?purpose:'',focus):''
   const returned=home?ReturnLoopUI.returned(t,btn,focus):''
-  const opening=away?AdventureUI.opening(t,btn):'',recovery=away?ReturnLoopUI.market(t,btn):''
+  const opening=away?AdventureUI.opening(t,btn,focus):'',recovery=away?ReturnLoopUI.market(t,btn):''
+  showPurpose(t,a,focus||routeFocus,opening)
   if(focus){
    $('#roadTitle').textContent=prep?'출발 전 짐 준비':home?'여행을 마쳤어요':a.name+' 도착'
    main=packing+returned+recovery+opening
@@ -9315,7 +9435,7 @@ const AdventureUI=(()=>{
   const s=t.opening
   return s?.choice===1&&!s.done&&t.dest===s.first?s.village:null
  }
- function opening(t,btn){
+ function opening(t,btn,simple=false){
   const s=t.opening
   if(!s||s.done||s.choice===0)return ''
   const g=w.guild,flour=g.cargo[0]-SupplyTrade.locked(t,0,w)
@@ -9339,7 +9459,7 @@ const AdventureUI=(()=>{
   const r=t.request,left=r?r.amount-r.paid:0
   const contractClosed=!!left&&(r.closed||w.tick>Charter.due(t))
   const contract=contractClosed?'납품 기한 만료':left?'남은 납품 '+left+'개 · 보수 '+left*r.unit+'냥':'납품 완료'
-  return title+'<div class="openingOptions"><div>'+btn(351,'밀가루 계약 먼저',contractClosed,0)+
+  return title+'<div class="openingOptions"><div>'+btn(351,'밀가루 계약 먼저',contractClosed,0,simple&&!contractClosed&&left>0)+
    '<small>'+contract+'</small></div><div>'+btn(351,name(s.village)+'에 들러 돕기',!route,1)+
    '<small>밀가루 1개 전달</small><small>'+tripCost+'</small></div></div></div>'
  }
@@ -9713,6 +9833,7 @@ const ReturnLoopUI=(()=>{
     (missing&&ReturnLoop.canProvision(w)?'<button data-do="tripProvisions">밀가루 1로 식량 마련</button>':'')+
     '<button data-do="waitRoute">본거지에서 1개월 대기</button></div>':'')+
    '<div class="simpleCrew"><div class="travelStep"><h3>동행 대원</h3></div>'+
+   '<p class="crewNext">'+(team.length>=2?'대원이 정해졌어요. 짐 준비로 넘어가세요.':team.length===1?'함께 갈 대원을 한 명 더 고르세요.':'두 명부터 출발할 수 있어요. 추천을 받거나 직접 고르세요.')+'</p>'+
    CrewUI.formation(pool,team,true)+
    (companion?'<button data-do="pick:'+s.who+'" '+(team.length>=3?'disabled':'')+'>'+esc(s.name)+' 동행에 추가</button>':'')+
    (team.length<2?'<button class="primary" data-do="rotate" '+(pool.length<2?'disabled':'')+'>추천 대원 2명 선택</button>':'')+
