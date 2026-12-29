@@ -64,7 +64,6 @@ main footer{color:#bdcabe;gap:8px}
 #rCard{bottom:76px;right:18px;display:block;padding:16px;width:min(310px,90vw)}
 #rCard[hidden],#river.quiet :is(#rHead,#rEnd,#rNews,#rCard){display:none}
 #river.quiet #rFoot{justify-content:flex-end}
-#river.quiet #rHide{opacity:.25}
 #rCard p{margin:8px 0;color:#f4e1ca}
 #rCard small{color:#d7bb83}
 #rCard #rClose{float:right;padding:0 8px}
@@ -130,29 +129,19 @@ main footer{color:#bdcabe;gap:8px}
 #rRecent{position:fixed;inset:auto auto 75px 8px;margin:0;width:min(400px,95vw);max-height:55vh;overflow:auto;padding:14px;background:#141d2ff7;color:#ffeac2;border:1px solid #bd9663;border-radius:9px;font-size:14px}
 #rRecent:not(:popover-open){display:none}
 #rRecent p{border-top:1px solid #a8845477;padding:10px 0 0;margin:9px 0;line-height:1.5}
-#river #rRecent button{float:right;padding:3px 8px}
+#river #rRecent button{float:right;min-height:44px;padding:3px 10px}
+#rRecentList:empty::before{content:"아직 새 소식이 없어요.";display:block;margin-top:14px;color:#c8d5cc}
 @media(max-width:640px){#river #rNews{font-size:12px;padding:6px;max-width:calc(100% - 94px)}#rCard{bottom:76px}}
 #river #guildOpen,#river .primary{background:linear-gradient(#ffdf9f,#dbab5f);color:#292010;font-weight:bold;border-color:#fff1bd}
 #guildEntry{position:absolute;left:18px;bottom:78px;display:flex;gap:6px}
 #villageBrief,#river #villageTools{display:none}
-#river.journey-entry #villageTools{display:block;position:absolute;z-index:3;top:68px;right:16px;min-height:42px;padding:7px 14px;border-color:#c8b78c;background:#0d2020e8}
-#river.journey-entry.quiet #villageTools{display:none}
-#river.journey-entry #rEnd{top:116px;right:16px;z-index:3;flex-wrap:wrap;max-width:min(356px,94vw);padding:8px;background:#0b201ff7;border:1px solid #756f59;border-radius:12px}
-#river.journey-entry:not(.controls-open) #rFoot,#river.journey-entry:not(.controls-open) #rEnd button:not(#rBack){display:none}
-#river.journey-entry:not(.controls-open) #rEnd{top:68px;right:120px;padding:0;background:none;border:0}
-#river.journey-entry:not(.controls-open) #rEnd #rBack{min-height:42px;padding:7px 12px;background:#0d2020e8;border-color:#c8b78c}
-@media(max-width:990px){#river.journey-entry:not(.controls-open) #rEnd{top:54px;right:100px}}
-@media(max-height:510px){#river.journey-entry:not(.controls-open) #rEnd{top:8px}}
-#river.journey-entry.quiet #rEnd{display:none}
+#river.journey-entry:not(.quiet) #rFoot{display:none}
 #river.journey-entry #rHead{border-color:#bdaf805e;background:#0b1b1ae6;box-shadow:0 6px 24px #060c13a0}
 #river.journey-entry #guildEntry{left:18px;right:auto;bottom:24px;width:min(420px,calc(100vw - 36px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:18px;border:1px solid #d9c59572;border-radius:18px;background:linear-gradient(135deg,#192d29f7,#102121f5);box-shadow:0 16px 50px #070e15d9;align-items:center}
-#river.journey-entry.controls-open #guildEntry{bottom:72px}
 #river.journey-entry #travelOpen{grid-column:1;grid-row:2;min-height:52px;padding:10px 12px;border-color:#f7e4ad;background:#eac785;color:#292316;box-shadow:none;font-size:15px;font-weight:800}
 #river.journey-entry #guildOpen{grid-column:2;grid-row:2;min-height:52px;padding:8px 12px;background:#243935;color:#f4e7c9;border-color:#ac9e785f;box-shadow:none;font-weight:600}
 #river.journey-entry #travelOpen:hover,#river.journey-entry #travelOpen:focus-visible{background:#f7dba2}
-@media(max-width:990px){#river.journey-entry #villageTools{top:54px;right:8px}#river.journey-entry #rEnd{top:103px;right:8px}}
-@media(max-width:600px){#river.journey-entry #guildEntry{left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:14px 15px}#river.journey-entry.controls-open #guildEntry{bottom:63px}}
-@media(max-height:510px){#river.journey-entry #villageTools{top:8px}#river.journey-entry #rEnd{top:58px}}
+@media(max-width:600px){#river.journey-entry #guildEntry{left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:14px 15px}}
 #river.journey-entry.quiet #guildEntry,#river.journey-entry:has(#rCard:not([hidden])) #guildEntry{display:none}
 #river #travelOpen{min-height:44px;color:#ffdf9f;border-color:#d7b475}
 #river:has(#rCard:not([hidden])) #guildEntry{display:none}
@@ -200,19 +189,17 @@ main footer{color:#bdcabe;gap:8px}
 #river #guildOrders button{min-height:32px}
 }
 /* The village keeps a short action bar after the first journey as well. */
-#river.village-command:not(.journey-entry) #villageTools{display:block;position:absolute;top:16px;right:16px;z-index:4;min-height:44px;padding:7px 12px;background:#18302be8;border-color:#9a9472}
-#river.village-command:not(.journey-entry) #rEnd{top:16px;right:112px;gap:5px;z-index:3}
-#river.village-command:not(.controls-open):not(.journey-entry) #rEnd button:not(:is(#rBack,#rPause,#rSpeed)){display:none}
-#river.village-command.controls-open:not(.journey-entry) #rEnd{top:69px;right:16px;max-width:min(374px,94vw);flex-wrap:wrap;padding:9px;background:#112a26f5;border:1px solid #788475;border-radius:12px}
-#river.village-command:not(.journey-entry) #rEnd button{min-height:44px;border-color:#879282;background:#162f2ae8}
-#river.village-command:not(.journey-entry) #rEnd #rBack{background:#294237}
+#river.village-command #villageTools{display:block;position:absolute;top:16px;right:16px;z-index:4;min-height:44px;min-width:88px;padding:7px 10px;background:#254035f5;border-color:#adad8a}
+#river.village-command #rEnd{top:16px;right:110px;z-index:3}
+#river.village-command #rEnd button:not(#rBack){display:none}
+#river.village-command #rEnd #rBack{min-height:44px;background:#18302de8;border-color:#8e9881}
 #river.village-command:not(.journey-entry) #guildEntry{left:18px;bottom:69px;display:flex;gap:7px;padding:7px;border:1px solid #87938196;border-radius:13px;background:#102622ee}
 #river.village-command:not(.journey-entry) #travelOpen{order:-1;background:#eac785;color:#292316;border-color:#ebcc94;font-weight:750;padding:8px 18px}
 #river.village-command:not(.journey-entry) #guildOpen{min-height:44px;background:#263f34;color:#f5ead2;border-color:#657e70;padding:8px 12px}
 #river.village-command:not(.journey-entry) #rNews{background:#122823f5;border-color:#778679}
 #river.village-command.quiet :is(#villageTools,#rEnd,#guildEntry),#river.village-command:has(#rCard:not([hidden])) #guildEntry{display:none}
-@media(max-width:1050px){#river.village-command:not(.journey-entry) #villageTools{top:52px;right:8px}#river.village-command:not(.journey-entry) #rEnd{top:52px;right:99px}#river.village-command.controls-open:not(.journey-entry) #rEnd{top:102px;right:8px}#river.village-command:not(.journey-entry) #guildEntry{left:9px;bottom:67px}}
-@media(max-height:510px){#river.village-command:not(.journey-entry) #villageTools,#river.village-command:not(.journey-entry) #rEnd{top:7px}#river.village-command.controls-open:not(.journey-entry) #rEnd{top:57px}}
+@media(max-width:1050px){#river.village-command #villageTools{top:52px;right:8px}#river.village-command #rEnd{top:52px;right:102px}#river.village-command:not(.journey-entry) #guildEntry{left:9px;bottom:67px}}
+@media(max-height:510px){#river.village-command :is(#villageTools,#rEnd){top:7px}}
 #river #guildDesk:not(.simple-trip){width:min(540px,calc(100vw - 18px));padding:0;gap:0;border:1px solid #788678;border-radius:17px;background:#132925;color:#f1e9d8}
 #guildDesk:not(.simple-trip) .head{padding:14px 15px;background:#19312b;border-bottom:1px solid #3e574a}
 #guildDesk:not(.simple-trip) .head h2{color:#f9e6c0;font-size:23px}#guildDesk:has(#guildView:not([hidden])) #guildMode{display:none}#river #guildDesk #guildView{min-height:44px;border-radius:9px;background:#243c34;color:#efe7d4;border-color:#61776b;box-shadow:none;margin-left:auto}
@@ -406,6 +393,23 @@ main footer{color:#bdcabe;gap:8px}
 #river.village-command:not(.encounter) #inventoryOpen{grid-column:3;grid-row:2;min-height:44px}
 #river.village-command:not(.encounter):is(.quiet,:has(#rCard:not([hidden]))) #guildEntry{display:none}
 @media(max-width:600px){#river.village-command:not(.encounter) #guildEntry{right:9px;width:auto}}
+#river #villageMenu{width:min(448px,calc(100vw - 20px));max-height:calc(100dvh - 22px);margin:auto;padding:0;overflow:hidden;border:1px solid #869989;border-radius:16px;background:#152e27;color:#f5ecd8;box-shadow:0 15px 55px #07120ec9}
+#villageMenu[open]{display:flex;flex-direction:column}
+#villageMenu::backdrop{background:#071612b8}
+.villageMenuHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;border-bottom:1px solid #567065;background:#203c31}
+#villageMenuTitle{margin:0;font:700 23px/1.2 Batang,serif;color:#ffe9b9}
+#villageMenuBody{display:grid;gap:13px;padding:12px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#6d897a #152e27;min-height:0}
+.villageMenuGroup h3{margin:0 0 5px;color:#d3dccb;font-size:13px;font-weight:700}
+.villageMenuActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.villageMenuActions.records{grid-template-columns:repeat(3,minmax(0,1fr))}
+#river #villageMenu button{min-width:44px;min-height:44px;padding:6px 7px;border:1px solid #617e6e;border-radius:8px;background:#213d32;color:#f5ecd8;box-shadow:none;line-height:1.3}
+#river #villageMenu .villageMenuActions button{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px}
+#river #villageMenu button:hover,#river #villageMenu button:focus-visible{outline:2px solid #e9cc96;outline-offset:1px;background:#304b3d}
+.villageMenuActions small{color:#d8e4d8;background:#132c23;border-radius:4px;padding:2px 4px;font-size:11px}
+#villageMenu button[aria-pressed=true] small{background:#e5c888;color:#302b19}
+#villageMenu .scenery{grid-column:1/-1}
+#river.quiet #rHide,#river.village-command :is(#rShut,#gClose){min-height:44px}
+@media(max-width:600px) and (orientation:portrait){#river #villageMenu{inset:auto 0 max(10px,env(safe-area-inset-bottom));margin:auto auto 0}}
 </style>
 <section id="river" hidden>
 <div id="guildEntry"><div id="villageBrief"><small>마을 의뢰소</small><b id="villageJobTitle"></b><span id="villageJobInfo"></span></div><button id="travelOpen" aria-describedby="villageJobInfo" hidden>의뢰 준비</button><button id="guildOpen">전투 원정</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
@@ -428,10 +432,29 @@ main footer{color:#bdcabe;gap:8px}
 <img id="summer" src="summer.png" alt=""><img id="autumn" src="autumn.png" alt=""><img id="winter" src="winter.png" alt=""><img id="fauna" src="fauna.png" alt=""><img src="river.png" id="plate" alt=""><img src="people.png" id="castSheet" alt="">
 <img id="gForest" src="forest.png" alt=""><img id="gMine" src="mine.png" alt=""><img id="gActors" src="heroes.png" alt="">
 <div id="rPan"><canvas width="1672" height="941" id="rCanvas" aria-label="강변 광장 · 주민을 누르면 생애와 소망을 봅니다"></canvas></div>
-<div id="rHead"><strong id="rTitle"></strong><span id="rDate"></span><span id="rPop"></span></div><button id="villageTools" aria-controls="rEnd" aria-expanded="false">마을 메뉴</button>
-<div id="rEnd"><button id="gLog">모험 일지</button><button id="gFollow">원정 관전 중</button><button id="gSound">소리 켜기</button><button id="rOpen">숲 일지</button><button id="rPause">Ⅱ 정지</button><button id="rSpeed">1×</button><button id="rNames">이름 보기</button><button id="rBack">대륙으로 ↗</button></div>
+<div id="rHead"><strong id="rTitle"></strong><span id="rDate"></span><span id="rPop"></span></div><button id="villageTools" aria-controls="villageMenu" aria-haspopup="dialog">마을 메뉴</button>
+<div id="rEnd"><button id="gLog">모험 일지</button><button id="gFollow">원정 관전 중</button><button id="gSound">소리 켜기</button><button id="rOpen">숲 일지</button><button id="rPause">Ⅱ 정지</button><button id="rSpeed">1×</button><button id="rNames">이름 보기</button><button id="rBack">대륙 지도 ↗</button></div>
+<dialog id="villageMenu" aria-labelledby="villageMenuTitle">
+ <div class="villageMenuHead"><h2 id="villageMenuTitle">마을 메뉴</h2><button type="button" id="villageMenuClose" autofocus>닫기</button></div>
+ <div id="villageMenuBody">
+  <div class="villageMenuGroup"><h3>시간</h3><div class="villageMenuActions">
+   <button type="button" id="villageMenuPause" data-village="pause"><b>일시정지</b><small></small></button>
+   <button type="button" id="villageMenuSpeed" data-village="speed"><b>진행 속도</b><small></small></button>
+  </div></div>
+  <div class="villageMenuGroup"><h3>소식과 기록</h3><div class="villageMenuActions records">
+   <button type="button" data-village="news">최근 소식</button>
+   <button type="button" data-village="adventure">모험 일지</button>
+   <button type="button" data-village="grove">숲 일지</button>
+  </div></div>
+  <div class="villageMenuGroup"><h3>화면과 소리</h3><div class="villageMenuActions">
+   <button type="button" id="villageMenuNames" data-village="names" aria-pressed="false"><b>주민 이름</b><small></small></button>
+   <button type="button" id="villageMenuSound" data-village="sound" aria-pressed="false"><b>게임 소리</b><small></small></button>
+   <button type="button" class="scenery" data-village="scenery">풍경만 보기</button>
+  </div></div>
+ </div>
+</dialog>
 <div id="rCard" hidden><button id="rClose">×</button><h2 id="rWho"></h2><small id="rJob"></small><p id="rSoul"></p><p id="rWish"></p><p id="rHistory"></p><button id="rBless">✦ 별의 아이</button> <button id="rLife">생애 보기 ↗</button></div>
-<div id="rBook" hidden><button id="rShut">닫기</button><h2>✧ 강변의 숲</h2><small id="rFauna"></small><p id="rState"></p><div><button id="rBanish">늑대 쫓기　✦ 3</button> <button id="rSpring">마나 샘　✦ 3</button></div><p id="rTip"></p><div id="rEntries"></div></div><div id="rFoot"><button id="rNews" popovertarget="rRecent" title="최근 소식"></button><div id="rRecent" popover><button popovertarget="rRecent" popovertargetaction="hide">닫기</button><strong>최근 소식</strong><div id="rRecentList"></div></div><button id="rHide">풍경만 보기</button></div>
+<div id="rBook" hidden><button id="rShut">닫기</button><h2>✧ 강변의 숲</h2><small id="rFauna"></small><p id="rState"></p><div><button id="rBanish">늑대 쫓기　✦ 3</button> <button id="rSpring">마나 샘　✦ 3</button></div><p id="rTip"></p><div id="rEntries"></div></div><div id="rFoot"><button id="rNews" popovertarget="rRecent" title="최근 소식"></button><button id="rHide">풍경만 보기</button></div><div id="rRecent" popover><button popovertarget="rRecent" popovertargetaction="hide">닫기</button><strong>최근 소식</strong><div id="rRecentList"></div></div>
 <section id="battleHud" aria-label="전투 상태"><div class="battleHeading"><b id="battlePlace"></b><small id="battleRound"></small></div><div class="battleMeters"><div class="battleMeter"><div class="battleMeterLabel"><span id="battleAlly"></span><b id="battleAllyValue"></b></div><progress id="battleAllyHP" aria-label="아군 체력"></progress></div><div class="battleMeter foe"><div class="battleMeterLabel"><span id="battleFoe"></span><b id="battleFoeValue"></b></div><progress id="battleFoeHP" aria-label="상대 체력"></progress></div></div></section><div id="gMobile" aria-live="polite"><strong id="battleTurn"></strong><small id="battleDetail"></small></div><div id="gActions" hidden><button id="gWard">수호 ✦3</button><button id="gStrike">계시 ✦2</button><button id="gEscape">귀환 ✦1</button></div>
 <div id="gBox" hidden><button id="gClose">닫기</button><h2>강변 모험가 길드</h2><div id="gContent"></div></div>
 <style>
@@ -630,7 +653,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=59083279f271" defer></script><script>'use strict'
+<script src="playtest.js?v=78d29b0383aa" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -7252,7 +7275,7 @@ function tone(freq,len,volume,shape='sine'){
  o.connect(v);v.connect(master);o.start(t);o.stop(t+len+.02)
 }
 function silence(){if(ac)ac.suspend();sound=false;set('#gSound','소리 켜기')}
-$('#gSound').onclick=async()=>{
+async function toggleSound(){
  if(sound)return silence()
  if(!ac){
   ac=new AudioContext();master=ac.createGain();master.gain.value=.42;master.connect(ac.destination)
@@ -7263,6 +7286,7 @@ $('#gSound').onclick=async()=>{
  }
  await ac.resume();sound=true;set('#gSound','소리 끄기');tone(760,.6,.1)
 }
+$('#gSound').onclick=toggleSound
 document.addEventListener('visibilitychange',()=>{if(ac&&sound){if(document.hidden)ac.suspend();else ac.resume()}})
 function journal(){
  let g=w.guild,q=g.party
@@ -7440,7 +7464,7 @@ function draw(g,t){
  set('#rDate',fmt(w.tick))
  return true
 }
-return {draw,bridge,close,silence,get battle(){return battle},reset(){last=-1;close()}}
+return {draw,bridge,close,silence,toggleSound,get sound(){return sound},get battle(){return battle},reset(){last=-1;close()}}
 })()
 
 ;
@@ -7554,7 +7578,7 @@ function sprite({x,y,h,dir,type,p,frame}){
  if(p.blessed){glow(x,y-h,39,'#ffce558c');g.fillStyle='#ffec99';g.font='bold 24px serif';g.textAlign='center';g.fillText('✦',x,y-h-5)}
  if(t-flash<3&&selected===p.id){for(let j=0;j<24;j++)glow(x+sin(j*7+t)*42,y-((j*17+(t-flash)*114)%195),8,'#fff599')}
 }
-const recent=$('#rRecentList'),news=$('#rNews')
+const recent=$('#rRecentList'),news=$('#rNews'),villageMenu=$('#villageMenu')
 let newsWorld,previousNews=''
 function rememberNews(){
  if(newsWorld!==w){
@@ -7612,10 +7636,52 @@ function enter(){Stage.reset();book.hidden=true;root.classList.remove('quiet')
  $('main').inert=true;root.hidden=false;frameVillage();lastTime=performance.now();refresh();controls()
 }
 function leave(id){
+ if(villageMenu.open)villageMenu.close()
  $('#rRecent').hidePopover?.()
  root.hidden=true;Stage.silence();$('main').inert=false;direct(id?false:prevDirect);if(id)follow(id);else pick(0)
 }
 function controls(){txt('Pause',paused?'▶ 계속':'Ⅱ 정지');txt('Speed',speed+'×');txt('Names',labels?'이름 숨기기':'이름 보기');txt('Hide',root.classList.contains('quiet')?'메뉴 보기':'풍경만 보기')}
+function menuStatus(){
+ const state=(id,label,on)=>{const button=$('#'+id);button.querySelector('small').textContent=label;button.setAttribute('aria-pressed',String(on))}
+ $('#villageMenuPause').querySelector('b').textContent=paused?'계속하기':'일시정지'
+ $('#villageMenuPause').querySelector('small').textContent=paused?'멈춤':'진행 중'
+ $('#villageMenuSpeed').querySelector('small').textContent=speed+'배'
+ state('villageMenuNames',labels?'표시 중':'숨김',labels)
+ state('villageMenuSound',Stage.sound?'켜짐':'꺼짐',Stage.sound)
+}
+$('#villageTools').onclick=()=>{
+ $('#rRecent').hidePopover?.()
+ menuStatus();villageMenu.showModal();$('#villageMenuBody').scrollTop=0
+}
+$('#villageMenuClose').onclick=()=>villageMenu.close()
+const menuControls={pause:'#rPause',speed:'#rSpeed',names:'#rNames'}
+const villageRecords={adventure:['#gBox','#gLog','#gClose'],grove:['#rBook','#rOpen','#rShut']}
+villageMenu.onclick=async e=>{
+ const action=e.target.closest('[data-village]')?.dataset.village
+ if(!action){
+  if(e.target===villageMenu){
+   const r=villageMenu.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)villageMenu.close()
+  }
+  return
+ }
+ if(menuControls[action])$(menuControls[action]).click()
+ else if(action==='sound')await Stage.toggleSound()
+ else{
+  villageMenu.close()
+  if(action==='scenery'){
+   Stage.close();book.hidden=true;$('#rClose').click()
+   $('#rHide').click();$('#rHide').focus()
+  }else if(action==='news'){
+   Stage.close();book.hidden=true;$('#rClose').click();$('#rRecent').showPopover()
+  }else{
+   const [panel,button,close]=villageRecords[action]
+   if($(panel).hidden)$(button).click()
+   $(close).focus()
+  }
+ }
+ if(villageMenu.open)menuStatus()
+}
 $('#rEnter').onclick=enter;$('#rBack').onclick=()=>leave(0)
 $('#rPause').onclick=()=>{paused=!paused;controls();update()}
 $('#rSpeed').onclick=()=>{speed=speed===8?1:speed*2;controls()}
@@ -7628,7 +7694,7 @@ canvas.onclick=e=>{Stage.close();book.hidden=true;if(Stage.battle)return;if(root
  let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height
  selected=hits.slice().reverse().find(a=>Math.abs(a.x-x)<a.h*.46&&y>a.y-a.h-15&&y<a.y+10)?.p.id||0;card()
 }
-window.addEventListener('keydown',e=>{if(root.hidden||GuildDesk.open)return
+window.addEventListener('keydown',e=>{if(root.hidden||GuildDesk.open||villageMenu.open)return
  if(w.guild.trip&&!w.guild.party){if(e.code==='Space'||e.code==='Escape')e.stopImmediatePropagation();return}
  if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();$('#rPause').click()}
  if(e.code==='Escape'){if(Stage.close())return;if(!book.hidden){book.hidden=true;return}if(root.classList.contains('quiet'))$('#rHide').click();else if(selected)$('#rClose').click();else leave(0)}
@@ -7786,13 +7852,9 @@ const CrewUI=(()=>{
 ;
 const GuildDesk=(()=>{
  const desk=$('#guildDesk'),list=$('#guildRoster'),orders=$('#guildOrders'),entry=$('#guildOpen')
- const travelEntry=$('#travelOpen'),village=$('#river'),villageTools=$('#villageTools')
+ const travelEntry=$('#travelOpen'),village=$('#river')
  const jobTitle=$('#villageJobTitle'),jobInfo=$('#villageJobInfo')
  let villageLead=null
- villageTools.onclick=()=>{
-  const open=village.classList.toggle('controls-open')
-  villageTools.setAttribute('aria-expanded',String(open))
- }
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const button=(action,text,off=false,cls='')=>'<button type="button" data-do="'+action+'" class="'+cls+'" '+(off?'disabled':'')+'>'+text+'</button>'
  let team=[],site=0,mode='team',owner,signature=''
@@ -8059,9 +8121,7 @@ const GuildDesk=(()=>{
   $('#inventoryOpen').hidden=!available
   village.classList.toggle('village-command',available)
   village.classList.toggle('journey-entry',first)
-  if(!available&&village.classList.contains('controls-open')){
-   village.classList.remove('controls-open');villageTools.setAttribute('aria-expanded','false')
-  }
+  if(!available&&$('#villageMenu').open)$('#villageMenu').close()
   entry.textContent=manual?(q?'지휘 설정':'전투 원정'):'직접 지휘'
   if(available){
    villageLead=TravelUI.villageJob()
