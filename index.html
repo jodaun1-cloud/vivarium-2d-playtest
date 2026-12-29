@@ -65,6 +65,8 @@ main footer{color:#bdcabe;gap:8px}
 #rCard[hidden],#river.quiet :is(#rHead,#rEnd,#rNews,#rCard){display:none}
 #river.quiet #rFoot{justify-content:flex-end}
 #rCard p{margin:8px 0;color:#f4e1ca}
+#rActivity:not(:empty){padding:7px 8px;border-left:2px solid #dbbd7f;border-radius:3px;background:#28483ae8;color:#ffe8b7}
+#rActivity:empty{display:none}
 #rCard small{color:#d7bb83}
 #rCard #rClose{float:right;padding:0 8px}
 #rCard button{padding:6px 10px}
@@ -482,7 +484,7 @@ main footer{color:#bdcabe;gap:8px}
   </div></div>
  </div>
 </dialog>
-<div id="rCard" hidden><button id="rClose">×</button><h2 id="rWho"></h2><small id="rJob"></small><p id="rSoul"></p><p id="rWish"></p><p id="rHistory"></p><button id="rBless">✦ 별의 아이</button> <button id="rLife">생애 보기 ↗</button></div>
+<div id="rCard" hidden><button id="rClose">×</button><h2 id="rWho"></h2><small id="rJob"></small><p id="rActivity"></p><p id="rSoul"></p><p id="rWish"></p><p id="rHistory"></p><button id="rBless">✦ 별의 아이</button> <button id="rLife">생애 보기 ↗</button></div>
 <div id="rBook" hidden><button id="rShut">닫기</button><h2>✧ 강변의 숲</h2><small id="rFauna"></small><p id="rState"></p><div><button id="rBanish">늑대 쫓기　✦ 3</button> <button id="rSpring">마나 샘　✦ 3</button></div><p id="rTip"></p><div id="rEntries"></div></div><div id="rFoot"><button id="rNews" popovertarget="rRecent" title="최근 소식"></button><button id="rHide">풍경만 보기</button></div><div id="rRecent" popover><button popovertarget="rRecent" popovertargetaction="hide">닫기</button><strong>최근 소식</strong><div id="rRecentList"></div></div>
 <section id="battleHud" aria-label="전투 상태"><div class="battleHeading"><b id="battlePlace"></b><small id="battleRound"></small></div><div class="battleMeters"><div class="battleMeter"><div class="battleMeterLabel"><span id="battleAlly"></span><b id="battleAllyValue"></b></div><progress id="battleAllyHP" aria-label="아군 체력"></progress></div><div class="battleMeter foe"><div class="battleMeterLabel"><span id="battleFoe"></span><b id="battleFoeValue"></b></div><progress id="battleFoeHP" aria-label="상대 체력"></progress></div></div></section><div id="gMobile" aria-live="polite"><strong id="battleTurn"></strong><small id="battleDetail"></small></div><div id="gActions" hidden><button id="gWard">수호 ✦3</button><button id="gStrike">계시 ✦2</button><button id="gEscape">귀환 ✦1</button></div>
 <div id="gBox" hidden><button id="gClose">닫기</button><h2>강변 모험가 길드</h2><div id="gContent"></div></div>
@@ -682,7 +684,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=7902b2b4ac7c" defer></script><script>'use strict'
+<script src="playtest.js?v=ca7ac8935334" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -7497,10 +7499,97 @@ return {draw,bridge,close,silence,toggleSound,get sound(){return sound},get batt
 })()
 
 ;
+const VillageMotion=(()=>{
+ // Walking points follow the stone paths and openings on the seasonal plates.
+ const places={
+  bridgeWest:[290,730],bridge:[492,679],bridgeEast:[775,659],crossing:[823,620],
+  gateRoad:[768,530],gate:[671,434],study:[695,453],square:[964,657],
+  meetWest:[878,603],meetEast:[937,612],well:[1030,607],
+  shopRoad:[1229,665],store:[1346,616],porch:[1330,492],
+  bank:[899,749],fieldEdge:[932,832],fieldRoad:[1002,685],field:[1172,683]
+ }
+ const lanes=[
+  ['bridgeWest','bridge','bridgeEast','crossing','square','shopRoad','store','porch'],
+  ['crossing','gateRoad','gate','study'],['crossing','meetWest','meetEast','square'],
+  ['square','well'],['bridgeEast','bank','fieldEdge'],['square','fieldRoad','field']
+ ]
+ const links=Object.fromEntries(Object.keys(places).map(id=>[id,[]]))
+ for(const lane of lanes)for(let i=1;i<lane.length;i++){
+  const from=lane[i-1],to=lane[i];links[from].push(to);links[to].push(from)
+ }
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ function path(from,to){
+  const seen=new Set([from]),queue=[[from]]
+  for(let i=0;i<queue.length;i++){
+   const route=queue[i],last=route.at(-1)
+   if(last===to)return route.map(label=>places[label])
+   for(const next of links[last])if(!seen.has(next)){seen.add(next);queue.push([...route,next])}
+  }
+  return [places[to]]
+ }
+ const posture=(to,go,stop,prop='')=>({to,go,stop,prop})
+ const rest=posture('porch','처마 쪽으로 가는 중','처마 아래에서 쉬는 중')
+ const patrol=posture('gate','성문으로 순찰하러 가는 중','성문 앞을 살피는 중')
+ const study=posture('study','성문 옆에서 공부하러 가는 중','기록을 읽는 중','book')
+ const fields=posture('field','밭으로 일하러 가는 중','밭가에서 곡식을 손질하는 중','crop')
+ const supplies=[
+  posture('store','곡식을 들고 장터로 가는 중','장터에 곡식을 내려놓는 중','sack'),
+  posture('store','목재를 들고 장터로 가는 중','장터에 목재를 내려놓는 중','wood'),
+  posture('store','석재를 들고 장터로 가는 중','장터에 석재를 내려놓는 중','sack')
+ ]
+ function intention(w,p,night,other){
+  if(w.grove.pupil===p.id&&w.grove.visit>=w.tick)return posture('study','마법사를 만나러 가는 중','마법사에게 주문을 배우는 중','lesson')
+  if(other&&other.company===p.id){
+   const base=posture(p.id<other.id?'meetWest':'meetEast',other.name+'에게 가는 중','가족과 이야기하는 중','talk')
+   return {...base,partner:other.id,waiting:'가족을 기다리는 중'}
+  }
+  if(p.job===4)return patrol
+  if(night||p.hp<50||w.weather===1&&p.job!==0||w.tick%12>=9&&p.job===0)return rest
+  if(p.load&&supplies[p.job])return supplies[p.job]
+  if(p.job===0)return fields
+  if(p.job===5)return posture('well','우물가로 가는 중','우물가에서 노는 중')
+  if(p.job===6)return posture('square','광장으로 가는 중','광장에서 쉬는 중')
+  if(p.job===3)return study
+  if(p.job===1)return posture('bridgeWest','다리 건너 목재를 살피러 가는 중','길가에서 목재를 살피는 중')
+  return posture('fieldEdge','강변의 돌을 살피러 가는 중','강변에서 돌을 고르는 중')
+ }
+ const origins=['bridge','gateRoad','shopRoad','square','bridgeEast','crossing']
+ const speeds=[80,66,79,73,70,66]
+ function advect(track,dt){
+  let step=dt*track.speed
+  while(step>0&&track.waypoints.length){
+   const next=track.waypoints[0],d=distance(track.xy,next)
+   if(d<.5||d<=step){track.metric+=d;track.xy=next;track.waypoints.shift();step-=d;continue}
+   const [x,y]=track.xy
+   if(Math.abs(next[0]-x)>2)track.dir=next[0]>x?1:-1
+   track.xy=[x+(next[0]-x)*step/d,y+(next[1]-y)*step/d]
+   track.metric+=step;break
+  }
+ }
+ function move(track,lane,plan,dt){
+  if(!track)track={xy:places[origins[lane]],waypoints:[],target:'',metric:0,dir:1,speed:speeds[lane]}
+  if(track.target!==plan.to){
+   const nearest=Object.keys(places).reduce((a,b)=>distance(track.xy,places[b])<distance(track.xy,places[a])?b:a)
+   track.waypoints=path(nearest,plan.to)
+   if(!plan.partner&&plan.prop!=='lesson'){
+    const [x,y]=places[plan.to]
+    track.waypoints.push([x+(lane%3-1)*22,y+(lane<3?-8:8)])
+   }
+   track.target=plan.to
+  }
+  advect(track,dt)
+  return track
+ }
+ return {intention,move}
+})()
+
+;
 const River=(()=>{
 const root=$('#river'),canvas=$('#rCanvas'),g=canvas.getContext('2d'),plates=[$("#plate"),$("#summer"),$("#autumn"),$("#winter")],sheet=$('#castSheet'),W=1672,H=941
 const {sin,cos,PI}=Math, tau=PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 let bg=plates[0],season=0,speed=1,t=0,lastTime=0,selected=0,labels=false,actors=[],hits=[],tick=-1,flash=-9,prevDirect=false
+const types=[0,1,2,3,0,1],tracks=new Map()
+let actorWorld,plans=[],lastNight
 const txt=(id,v)=>{let el=$('#r'+id);if(el.textContent!==v)el.textContent=v}
 function ellipse(x,y,a,b,c){g.beginPath();g.ellipse(x,y,a,b,0,0,tau);g.fillStyle=c;g.fill()}
 function line(x,y,X,Y,c,s){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=c;g.lineWidth=s;g.stroke()}
@@ -7552,24 +7641,25 @@ function ambient(){
  let u=(t*1.6+j*.23)%1
  ellipse(x+sin(7*t+j)*7,y-u*25,2.5*(1-u),7*(1-u),j%2?'#fff093':'#ffa325')}
  }}
-const routes=[
- [[172,796],[355,713],[495,672],[609,661],[840,684],[950,684],[1240,668],[1330,623]],
- [[669,429],[701,494],[873,579],[976,610],[966,676],[1250,668],[1320,551],[1340,440]],
- [[1370,648],[1190,674],[943,699],[889,752],[931,850],[1015,935]],
- [[858,684],[964,689],[1230,682],[1358,612],[1294,503],[1190,418]],
- [[681,437],[700,500],[863,564],[928,606]],
- [[1170,404],[1282,452],[1320,519],[1301,608]]
-]
+const fits=(p,i)=>types[i]===3?p.age<16&&p.sex==='여':p.age>=16&&p.sex===(types[i]===1?'여':'남')
 function refresh(){
+ if(actorWorld!==w){actorWorld=w;actors=[];hits=[];tracks.clear()}
  tick=w.tick;season=Math.floor(tick%12/3);bg=plates[season];journal()
- let all=w.people.filter(p=>p.city===0&&p.hp>0),used=new Set(),old=actors
+ const all=w.people.filter(p=>p.city===0&&p.hp>0),used=new Set(),old=actors
  actors=[]
  for(let i of [3,2,1,0,4,5]){
- let type=[0,1,2,3,0,1][i],match=p=>type===3?p.age<16&&p.sex==='여':p.age>=16&&p.sex===(type===1?'여':'남')
- let candidates=all.filter(p=>!p.away&&!used.has(p.id)&&match(p))
- let p=candidates.find(p=>p.id===selected&&old[i]?.id===selected)||candidates.find(p=>p.id===w.grove.pupil&&tick<=w.grove.visit&&p.id!==selected)||candidates.find(p=>old[i]?.id===p.id)||candidates.find(p=>type===2?p.job===0:type===0?p.job===3:true)||candidates[0]
+ const type=types[i],candidates=all.filter(p=>!p.away&&!used.has(p.id)&&fits(p,i))
+ const p=candidates.find(p=>p.id===selected&&old[i]?.id===selected)||candidates.find(p=>p.id===w.grove.pupil&&tick<=w.grove.visit&&p.id!==selected)||candidates.find(p=>old[i]?.id===p.id)||candidates.find(p=>type===2?p.job===0:type===0?p.job===3:true)||candidates[0]
  if(p){actors[i]=p;used.add(p.id)}
  }
+ const meeting=actors.find(p=>p?.company&&p.id!==w.grove.pupil)
+ const partner=meeting&&all.find(p=>p.id===meeting.company&&p.company===meeting.id&&!p.away&&p.id!==w.grove.pupil)
+ if(partner&&!used.has(partner.id)){
+  const lane=types.findIndex((_,i)=>fits(partner,i)&&![meeting.id,selected,w.grove.pupil].includes(actors[i]?.id))
+  if(lane>=0){used.delete(actors[lane]?.id);used.add(partner.id);actors[lane]=partner}
+ }
+ for(const id of tracks.keys())if(!used.has(id))tracks.delete(id)
+ plans=[]
  txt('Title','✦ '+w.cities[0].name);txt('Date',fmt(tick)+' · '+seasons[Math.floor(tick%12/3)]);txt('Pop',all.length+'명　✦ '+w.faith)
  let ev=w.grove.log.find(e=>tick-e.t<3)||w.events.find(e=>e.cityId===0&&e.t>=tick-4)
  txt('News',tick<1?'강변 산책　·　주민을 눌러 이야기를 열어 보세요':ev?.text||nation(w.cities[0]).name+'　·　식량 '+Math.floor(w.cities[0].food)+'　·　민심 '+Math.floor(w.cities[0].morale))
@@ -7582,28 +7672,23 @@ function card(){
  if(!p)return
  txt('Who',p.name+' · '+p.age+'세')
  txt('Job',Lives.professions[p.profession]+'　/　'+p.trait+'　/　'+p.house)
+ txt('Activity',hits.find(a=>a.p.id===p.id)?.activity||'')
  txt('Soul',Grove.mood(p)+' · 마력 재능 '+p.gift+(p.magic?' · 주문 '+p.magic+'단계':'')+(p.company?' · 가족과 만남 ('+(person(p.company)?.name||'가족')+')':''));txt('Wish','소망　'+p.desire)
  txt('History',p.echo&&tick-p.echoAt<12?p.echo:p.life.at(-1)||p.memory)
  txt('Bless',p.blessed?'✦ 축복받은 주민':'별의 아이　✦ '+powers[5][1])
  $('#rBless').disabled=p.blessed||w.faith<powers[5][1]
 }
-function walk(p,i){
- let path=routes[i],type=[0,1,2,3,0,1][i],v=[82,53,62,72,58,46][i]
- let work=p.job===0?0:p.job===4?1:p.job===5?2:3;path=paths[i][work];let lengths=path.slice(1).map(([x,y],j)=>Math.hypot(x-path[j][0],y-path[j][1])),total=lengths.reduce((a,b)=>a+b),end=total+v*3
- let u=(t*v+[304,55,145,2,340,203][i])%(end*2),rev=u>=end
- let d=Math.min(u%end,total),still=d===total
- if(rev)d=total-d
- let j=0;while(j<lengths.length-1&&d>lengths[j])d-=lengths[j++]
- let [a,b]=path[j],[X,Y]=path[j+1],k=d/lengths[j]
- let x=a+(X-a)*k,y=b+(Y-b)*k
- let dir=(X>a?1:-1)*(rev?-1:1)*(still?-1:1)
- let h=(type===3?96:139)*clamp(.67+(y-400)/900,.62,1.14)
- return {x,y,h,dir,type,p,work,rest:still&&!rev,frame:still?3:Math.floor(t*v/12)%4}
+function walk(p,i,dt){
+ const type=types[i],plan=plans[i],track=VillageMotion.move(tracks.get(p.id),i,plan,dt)
+ tracks.set(p.id,track)
+ const [x,y]=track.xy,arrived=!track.waypoints.length
+ const h=(type===3?96:139)*clamp(.67+(y-400)/900,.62,1.14)
+ return {x,y,h,dir:track.dir,type,p,plan,arrived,activity:arrived?plan.stop:plan.go,frame:arrived?3:Math.floor(track.metric/14)%4}
 }
-function sprite({x,y,h,dir,type,p,frame}){
+function sprite({x,y,h,dir,type,p,frame,arrived}){
  ellipse(x,y-2,h*.31,h*.065,'#160f26a8')
  let top=[8,319,632,959][type],bottom=[306,619,935,1236][type],s=h/(bottom-top)
- g.save();g.translate(x,y);g.scale(dir*s,s);g.drawImage(sheet,frame*sheet.width/4,top,sheet.width/4,bottom-top,-sheet.width/8,top-bottom,sheet.width/4,bottom-top);g.restore()
+ g.save();g.translate(x,y);g.scale(dir*s,s*(arrived?1+.009*sin(t*2+p.id):1));g.drawImage(sheet,frame*sheet.width/4,top,sheet.width/4,bottom-top,-sheet.width/8,top-bottom,sheet.width/4,bottom-top);g.restore()
  if(p.blessed){glow(x,y-h,39,'#ffce558c');g.fillStyle='#ffec99';g.font='bold 24px serif';g.textAlign='center';g.fillText('✦',x,y-h-5)}
  if(t-flash<3&&selected===p.id){for(let j=0;j<24;j++)glow(x+sin(j*7+t)*42,y-((j*17+(t-flash)*114)%195),8,'#fff599')}
 }
@@ -7624,8 +7709,9 @@ function rememberNews(){
 }
 function draw(now){
  let dt=Math.max(0,Math.min(.12,(now-lastTime)/1000));lastTime=now
- if(!paused)t+=dt*Math.sqrt(speed)
- if(tick!==w.tick)refresh()
+ const visualStep=paused?0:dt*Math.sqrt(speed)
+ t+=visualStep
+ if(tick!==w.tick||actorWorld!==w)refresh()
  const inBattle=Stage.draw(g,t)
  GuildDesk.refresh()
  rememberNews()
@@ -7633,13 +7719,19 @@ function draw(now){
  if(!bg.naturalWidth||!sheet.naturalWidth)return
  g.drawImage(bg,0,0,W,H)
  ambient()
- hits=actors.map(walk).filter(Boolean).sort((a,b)=>a.y-b.y)
+ const night=[2,3,4].includes(dayPhase())
+ if(!plans.length||lastNight!==night){
+  plans=actors.map(p=>VillageMotion.intention(w,p,night,actors.find(q=>q?.id===p.company&&q.id!==w.grove.pupil)))
+  lastNight=night
+ }
+ hits=actors.map((p,i)=>walk(p,i,visualStep)).filter(Boolean).sort((a,b)=>a.y-b.y)
  for(let a of hits){
-  let b=hits.find(b=>b.p.id===a.p.company)
-  if(b&&Math.abs(a.x-b.x)<115&&Math.abs(a.y-b.y)<68){
-   a.dir=a.x<b.x?1:-1;a.frame=3
-   if(a.x<b.x)glow((a.x+b.x)/2,Math.min(a.y-a.h,b.y-b.h)-10,20,'#ffb67bcc')
+  if(a.plan.partner&&a.arrived){
+   const b=hits.find(b=>b.p.id===a.plan.partner&&b.plan.partner===a.p.id)
+   if(b?.arrived)a.dir=a.x<b.x?1:-1
+   else a.activity=a.plan.waiting
   }
+  if(a.p.id===selected)txt('Activity',a.activity)
  }
  for(let a of hits){sprite(a);task(a)};wildlife();Stage.bridge(g)
  g.save();g.beginPath();g.moveTo(236,771);for(let [x,y] of [[308,754],[401,721],[535,688],[645,667],[706,666],[707,634],[767,634],[767,737],[266,857]])g.lineTo(x,y)
@@ -7661,7 +7753,7 @@ function frameVillage(){let pan=$("#rPan");pan.scrollLeft=(pan.scrollWidth-pan.c
 window.addEventListener("resize",frameVillage)
 function enter(){Stage.reset();book.hidden=true;root.classList.remove('quiet')
  if(!ready||play)return toast('재현이 끝난 후 방문할 수 있어요.')
- prevDirect=directing;direct(false);pick(0,false);tick=-1;actors=[];selected=0
+ prevDirect=directing;direct(false);pick(0,false);tick=-1;actors=[];hits=[];tracks.clear();selected=0
  $('main').inert=true;root.hidden=false;frameVillage();lastTime=performance.now();refresh();GuildDesk.refresh();controls()
 }
 function leave(id){
@@ -7744,29 +7836,34 @@ $('#rShut').onclick=()=>book.hidden=true
 for(let [key,k] of [['Banish',201],['Spring',202]])$('#r'+key).onclick=()=>{
  if(act(w,0,k,0)){update();refresh();txt('News',w.grove.log[0].text);saveSlot(0)}
 }
-const field=[[170,793],[369,711],[486,675],[613,660],[862,686],[1060,680],[1230,673]]
-const gate=[[1317,601],[1263,668],[960,681],[852,635],[856,569],[696,491],[672,423]]
-const market=[[657,429],[702,501],[886,581],[929,672],[1203,680],[1334,609]]
-const paths=routes.map((p,i)=>[i===0?field:i===2?[[1330,436],[1310,539],[1321,626],[1122,684]]:i===1?[[690,442],[699,504],[889,575],[945,672],[1030,700]]:p,i===0?[...field.slice(0,4),[865,647],[872,570],[694,493],[660,422]]:i===4?p:gate,p,i===0?field:i===2?market:p])
 function task(a){
- let {p,x,y,h,work,rest,dir}=a,z=w.grove
- if(rest){
-  let u=x-dir*h*.32,v=y-h*.44
-  g.save();g.translate(u,v)
-  if(work===0&&season!==3){
-   for(let j=-3;j<=3;j++){
-    let q=j*4+sin(t*4)*3;line(0,20,q,-14,'#ffbf42',2);ellipse(q,-14,2,6,'#ffde72')
-   }
-  }else if(work===1){
-   line(0,h*.38,0,-h*.5,'#6c4128',4);line(0,-h*.45,0,-h*.56,'#e8f1ff',5)
-  }else if(work===2){glow(0,-5,22,'#88f5ffef');ellipse(0,-6,4,4,'#fff9bb')}
-  else{g.fillStyle='#f7d99c';g.fillRect(-10,-9,21,14);line(-10,-9,0,0,'#945933',1.5);line(10,-9,0,0,'#945933',1.5)}
-  g.restore()
- }
- if(p.magic||p.company){
-  let px=x+h*.33,py=y-h+5+sin(t*3)*4
-  glow(px,py,15,p.magic?'#55eaff':'#ffc097')
-  g.textAlign='center';g.fillStyle=p.magic?'#bdffff':'#ffe4bb';g.font='17px serif';g.fillText(p.magic?'✧':'♥',px,py+3)
+ const {p,x,y,h,dir,arrived,plan}=a,prop=plan.prop
+ if(!prop)return
+ const px=x+dir*h*.27,py=y-h*.32+sin(t*4+p.id)*2
+ if(prop==='sack'){
+  ellipse(px,py,11,13,'#463221')
+  ellipse(px-1,py-2,8,10,'#c7a477')
+  line(px-4,py-11,px+3,py-11,'#f3d190',2)
+ }else if(prop==='wood'){
+  for(let i=0;i<3;i++)line(px-12,py+i*5,px+10,py-9+i*5,'#ae8056',4)
+ }else if(arrived&&prop==='crop'){
+  const bend=sin(t*3.5+p.id)*9
+  for(let i=-1;i<=1;i++){
+   const u=px+i*5+bend
+   line(px,y-6,u,y-31,'#dcb068',2)
+   ellipse(u,y-31,2.5,6,'#ffdea2')
+  }
+ }else if(arrived&&prop==='book'){
+  g.fillStyle='#e7c895';g.fillRect(px-10,py-7,20,12);line(px,py-7,px,py+5,'#785237',1.5)
+ }else if(arrived&&prop==='lesson'&&w.grove.pupil===p.id){
+  glow(px,py-8,22,'#79fffdbb');ellipse(px,py-8,3,4,'#dbffef')
+ }else if(arrived&&prop==='talk'&&a.activity===plan.stop&&p.id<plan.partner){
+  const b=hits.find(q=>q.p.id===plan.partner),yTalk=Math.min(y-h,b.y-b.h)-11
+  const xTalk=(x+b.x)*.5
+  if(sin(t*2)>.05){
+   ellipse(xTalk,yTalk,19,10,'#1b2d25e8')
+   for(let i=-1;i<=1;i++)ellipse(xTalk+i*7,yTalk,2,2,'#ffe4ac')
+  }
  }
 }
 const wild=$('#fauna')
@@ -7779,24 +7876,30 @@ function animal(row,frame,x,y,size,dir=1){
  g.restore()
 }
 function wildlife(){
- let z=w.grove,wave=sin(t*.29),side=cos(t*.29)>0?1:-1
- if(z.deer>0)animal(0,Math.floor(t*5)%4,1235+wave*65,420+wave*15,82,side)
- if(z.wolves>0&&t%29<12){
-  let u=(t%29)/12
-  animal(1,Math.floor(t*6)%4,904+u*84,725+u*202,103,1)
+ const z=w.grove,grazing=z.deer>=18&&z.shield<=tick&&season!==3
+ const pace=(1-cos(t*.31))*.5,side=sin(t*.31)>0?-1:1,still=Math.abs(sin(t*.31))<.32
+ const deerX=grazing?1400-115*pace:1562-75*pace,deerY=grazing?819-30*pace:914-12*pace
+ if(z.deer>0)animal(0,still?0:Math.floor(t*5)%4,deerX,deerY,82,side)
+ if(z.wolves>0&&z.deer>0&&z.hunts>0&&pace>.55){
+  g.save();g.globalAlpha=clamp((pace-.55)*6,0,1)
+  animal(1,still?0:Math.floor(t*5)%4,deerX+122,deerY+40,85,side)
+  g.restore()
  }
  if(z.slime>0)for(let i=0;i<Math.min(3,Math.ceil(z.slime/6));i++){
-  let x=855+sin(t*1.2+i)*48+i*55,y=556+i*17
-  glow(x,y-13,36,'#33ffee7f');animal(3,Math.floor(t*6+i)%4,x,y,56)
+  const x=608+i*34+sin(t*.47+i)*16,y=578+i*10-Math.max(0,sin(t*4+i))*7
+  ellipse(x,y+3,18+sin(t*3+i)*4,4,'#87e9e75c')
+  glow(x,y-13,z.mana>=55?26:16,'#33ffee6f');animal(3,Math.floor(t*5+i)%4,x,y,44)
  }
- if(z.visit>=tick&&z.pupil){
-  let u=sin(t*.23);glow(767+u*46,461,46,'#80edff9e');animal(2,Math.floor(t*5)%4,739+u*46,520+u*29,130,cos(t*.23)>0?1:-1)
+ const pupil=hits.find(a=>a.plan.prop==='lesson')
+ if(pupil){
+  glow(733,390,27,'#80edff7e');animal(2,0,735,474,108,-1)
  }
  if(z.shield>tick){
   g.strokeStyle='#75fcffb0';g.lineWidth=2;g.beginPath();g.ellipse(1368,889,357,185+sin(t*2)*6,0,PI,tau);g.stroke()
   for(let j=0;j<34;j++){let a=PI+(t*.37+j*.32)%PI;glow(1368+357*cos(a),889+185*sin(a),13,'#64fffccc')}
  }
 }
+const dayPhase=()=>Math.floor(((tick+acc)%3)*2)
 function nightLights(dark){
  for(let [x,y] of lamps)glow(x,y,58+sin(t*2)*6,'rgba(255,177,46,'+dark*1.65+')')
  if(dark>.15||season===1)for(let i=0;i<24;i++){
@@ -7804,7 +7907,7 @@ function nightLights(dark){
   glow(x,y,7+sin(t*3+i)*4,'#fff477dc')
  }
  let hours=['한낮','저녁','밤','한밤','새벽','아침']
- let phase=hours[Math.floor(((tick+acc)%3)*2)]
+ let phase=hours[dayPhase()]
  let weather=['맑음','비','가뭄','눈'][w.weather]
  txt('Date',fmt(tick)+' · '+seasons[season]+' '+phase+' · '+weather)
 }
