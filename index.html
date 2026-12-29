@@ -349,6 +349,54 @@ main footer{color:#bdcabe;gap:8px}
 .gearMethod small{overflow-wrap:anywhere}
 #inventoryNote:not(:empty){padding:9px 15px;color:#ffdfa5;background:#253e32;border-top:1px solid #567363}
 @media(max-width:460px){#inventoryNav{margin-inline:12px}.gearCompare>div{padding:8px}}
+.crewSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0;padding:0;list-style:none}
+.crewSlots li{min-width:0;padding:6px 7px;border:1px solid #84907a;border-radius:8px;background:#2b4237;overflow-wrap:anywhere}
+.crewSlots li.vacant{border-color:#556d5f;background:#142d25;color:#b9cbbd}
+#guildDesk .crewSlots small{margin:0 0 2px;color:#c6d4c8}
+.crewSlots b{display:block;font-size:13px}
+.crewRoster{display:grid;gap:6px}
+.crewRow{display:grid;grid-template-columns:minmax(0,1fr) 59px;gap:5px;align-items:stretch}
+#river #guildDesk .crewRow :is(.crewPick,.crewInspect){min-height:44px;min-width:0;margin:0;border-radius:9px;background:#243c34;color:#f3ead7;border-color:#617a6c;box-shadow:none}
+#river #guildDesk .crewRow .crewPick{display:block;padding:8px 9px;width:100%}
+#river #guildDesk .crewRow .crewPick.chosen{border-color:#d5b980;background:#344839;box-shadow:inset 0 0 0 1px #d5b98070}
+#river #guildDesk .crewRow .crewInspect{padding:5px 4px;color:#f8e7c5}
+#river #guildDesk .crewRow .crewPick:disabled{opacity:.78;color:#d9ddd4;border-color:#556b5f}
+#guildDesk .crewPick .crewPickTop{float:none;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:15px;color:inherit;overflow-wrap:anywhere}
+#guildDesk .crewPick .crewPickOrder{float:none;flex:none;border-radius:6px;padding:2px 5px;background:#142f27;color:#e8ddc3;font-size:11px;white-space:nowrap}
+#guildDesk .crewPick.chosen .crewPickOrder{background:#e9ce94;color:#2c291d}
+#guildDesk .crewPick:disabled .crewPickOrder{visibility:hidden}
+#guildDesk .crewPick small{margin-top:3px;font-size:12px;color:#c4d5c8;line-height:1.4}
+#guildDesk .crewEmpty{color:#cad4c7;padding:10px 0}
+#river #guildDesk .member button.crewInspect{min-height:44px}
+#river #crewDetails{width:min(425px,calc(100vw - 18px));max-height:92dvh;margin:auto;padding:0;overflow:hidden;border:1px solid #879587;border-radius:16px;background:#142d26;color:#f3ead7}
+#crewDetails[open]{display:flex;flex-direction:column}
+#crewDetails::backdrop{background:#080c14a8}
+.crewDetailHead{display:flex;align-items:center;gap:10px;padding:12px;background:#1e392e;border-bottom:1px solid #526a5d}
+.crewDetailHead canvas{width:48px;height:48px;flex:none;border-radius:9px;border:1px solid #8c987e}
+.crewDetailHead div{min-width:0;margin-right:auto}
+#crewDetailTitle{margin:0;color:#fff0c9;font:700 22px/1.2 Batang,serif;overflow-wrap:anywhere}
+#crewDetailRole{display:block;color:#ccdace;margin-top:3px}
+#river #crewDetails button{min-height:44px;min-width:44px;flex:none;padding:7px 11px;border-color:#798a7a;border-radius:8px;box-shadow:none}
+#crewDetailBody{min-height:0;overflow:auto;padding:11px 12px;scrollbar-color:#9a9275 #1d382d}
+.crewStats,.crewFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
+.crewStats div,.crewFacts div{min-width:0;padding:8px 9px;border:1px solid #556d5f;border-radius:8px;background:#233d32}
+.crewFacts{grid-template-columns:1fr;margin-top:8px}
+.crewFacts div{display:flex;justify-content:space-between;gap:7px}
+#crewDetails dt{color:#cad9ce;font-size:12px}
+#crewDetails dd{margin:2px 0 0;color:#ffdfa3;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.crewFacts dd{text-align:right}
+.crewFacts small{display:block;margin-top:3px;color:#cad9ce;font-weight:400}
+#crewDetailAction{padding:9px 12px;border-top:1px solid #536e60}
+#crewDetailPick{width:100%}
+#river #crewDetails button:disabled{color:#cdd9cb;opacity:.65}
+#river :is(#crewDetails button,#guildDesk .crewPick,#guildDesk .crewInspect){-webkit-tap-highlight-color:transparent}
+#river :is(#crewDetails,#guildDesk) :is(.crewInspect,.crewPick,#crewDetailBack,#crewDetailPick):focus-visible{outline:2px solid #ffe3a7;outline-offset:1px}
+#guildDesk .crewFood{display:none}
+@media(max-width:480px) and (max-height:680px),(max-height:510px){
+ #guildDesk.crew-plan #guildStock{display:none}
+ #guildDesk.crew-plan #guildPicked .crewFood{display:block}
+ #river #guildDesk .crewRow .crewPick{padding-block:5px}
+}
 </style>
 <section id="river" hidden>
 <div id="guildEntry"><div id="villageIdentity"><b>비바리움 2D</b></div><button id="guildOpen">길드 · 원정</button><button id="travelOpen" hidden>교역 여행</button><button type="button" id="inventoryOpen" hidden>가방</button></div>
@@ -361,6 +409,11 @@ main footer{color:#bdcabe;gap:8px}
  <div id="guildRoster"></div>
  <div id="inventoryNote" role="status" aria-atomic="true"></div>
  <div id="guildFoot"><div id="guildPicked"></div><button id="guildGo" class="primary">출발</button></div>
+</dialog>
+<dialog id="crewDetails" aria-labelledby="crewDetailTitle" aria-describedby="crewDetailRole">
+ <div class="crewDetailHead"><canvas id="crewDetailPortrait" width="48" height="48" aria-hidden="true"></canvas><div><h2 id="crewDetailTitle"></h2><small id="crewDetailRole"></small></div><button type="button" id="crewDetailBack">뒤로</button></div>
+ <div id="crewDetailBody"></div>
+ <div id="crewDetailAction"><button type="button" id="crewDetailPick">편성에 추가</button></div>
 </dialog>
 <img id="summer" src="summer.png" alt=""><img id="autumn" src="autumn.png" alt=""><img id="winter" src="winter.png" alt=""><img id="fauna" src="fauna.png" alt=""><img src="river.png" id="plate" alt=""><img src="people.png" id="castSheet" alt="">
 <img id="gForest" src="forest.png" alt=""><img id="gMine" src="mine.png" alt=""><img id="gActors" src="heroes.png" alt="">
@@ -560,7 +613,7 @@ main footer{color:#bdcabe;gap:8px}
 <aside id="worldPanel"><div id="title" class="spread"></div><nav id="worldTabs" aria-label="대륙 세부 정보"><button data-tab="0">마을</button><button data-tab="1">사람</button><button data-tab="2">세력</button><button data-tab="3">연대기</button></nav><div id="panel"></div></aside></div>
 <div class="strip" id="quick"></div><footer class="spread"><span id="story"></span><span id="saved"></span></footer></main>
 <dialog><div class="spread"><h2 id="heading"></h2><button id="close">닫기</button></div><div id="dialogbody"></div></dialog>
-<script src="playtest.js?v=14de17e2db6a" defer></script><script>'use strict'
+<script src="playtest.js?v=fa625e3e9487" defer></script><script>'use strict'
 function rnd(w,n){w.rng=(Math.imul(w.rng,1664525)+1013904223)>>>0;return Math.floor(w.rng/4294967296*n)}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const year=t=>1+Math.floor(t/12)
@@ -6495,7 +6548,7 @@ return {draw,portrait:face,shown,vignette}
 
 
 ;
-const $=s=>document.querySelector(s),cv=$('#field'),ctx=cv.getContext('2d'),panel=$('#panel'),dialog=$('dialog:not(#guildDesk)'),dbody=$('#dialogbody')
+const $=s=>document.querySelector(s),cv=$('#field'),ctx=cv.getContext('2d'),panel=$('#panel'),dbody=$('#dialogbody'),dialog=dbody.closest('dialog')
 let w=create(Date.now()),sel=0,pid=0,tab=0,rate=1,paused=false,cam={x:48,y:32,s:24},logKind='',lastPaint=0,acc=0,last=0,ready=false,db,toastTimer,watch=false,play=null
 const person=id=>w.people.find(p=>p.id===id)||w.dead.find(p=>p.id===id)||w.ancestors?.find(p=>p.id===id)
 const city=()=>w.cities[sel],nation=a=>w.nations[a.owner]
@@ -7650,6 +7703,70 @@ return {get active(){return !root.hidden},get speed(){return speed},get hits(){r
 
 
 ;
+const CrewUI=(()=>{
+ const desk=$('#crewDetails'),title=$('#crewDetailTitle'),content=$('#crewDetailBody'),pick=$('#crewDetailPick')
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const capacity=3
+ let source=''
+ const ability=(p,role)=>Math.round([p.power,(p.power+p.charm)/2,p.wit+p.magic*2][role])
+ const rank=p=>p.quest?Guild.grade(p.quest.wins)+'급':'신입'
+ const order=(index,travel)=>index===0&&!travel?'선봉':(index+1)+'번'
+ const hasCompanion=(p,team)=>team.some(id=>[p.friend,p.spouse,p.quest?.partner].includes(id))
+ function formation(pool,team,travel=false){
+  const slots=Array.from({length:capacity},(_,index)=>{
+   const p=pool.find(person=>person.id===team[index])
+   return '<li'+(p?'':' class="vacant"')+'><small>'+order(index,travel)+'</small><b>'+(p?esc(p.name):'빈자리')+'</b></li>'
+  }).join('')
+  return '<ol class="crewSlots" aria-label="편성 순서">'+slots+'</ol>'
+ }
+ function detailButton(p){
+  return '<button type="button" class="crewInspect" data-do="crewDetails:'+p.id+'" aria-label="'+esc(p.name).replaceAll('"','&quot;')+' 상세 정보">상세</button>'
+ }
+ function roster(pool,team,travel=false){
+  if(!pool.length)return '<p class="crewEmpty">지금 편성할 수 있는 대원이 없어요.</p>'
+  return '<div class="crewRoster">'+pool.map(p=>{
+   const role=Guild.vocation(p),fatigue=Growth.fatigue(w,p),index=team.indexOf(p.id),selected=index>=0
+   const hint=travel?'피로 '+fatigue+(fatigue>=14?' · 휴식 권장':''):'역량 '+ability(p,role)
+   return '<article class="crewRow"><button type="button" class="member crewPick'+(selected?' chosen':'')+'" data-do="pick:'+p.id+'" aria-pressed="'+selected+'"'+
+    (!selected&&team.length>=capacity?' disabled':'')+'><span class="crewPickTop"><b>'+esc(p.name)+'</b>'+
+    '<span class="crewPickOrder">'+(selected?order(index,travel):'선택')+'</span></span>'+
+    '<small>'+Guild.roles[role]+' · '+rank(p)+(travel&&hasCompanion(p,team)?' · 인연 동행':'')+'</small>'+
+    '<small>체력 '+p.hp+' / 100 · '+hint+'</small></button>'+detailButton(p)+'</article>'
+  }).join('')+'</div>'
+ }
+ function show(p,{travel,team},onPick){
+  const role=Guild.vocation(p),a=p.quest,index=team.indexOf(p.id)
+  const stat=(name,value)=>'<div><dt>'+name+'</dt><dd>'+value+'</dd></div>'
+  const fatigue=Growth.fatigue(w,p)
+  const effect=['적 체력 절반 이하에서 피해 증가','두 번 사격','반격 피해 감소'][role]
+  title.textContent=p.name
+  $('#crewDetailRole').textContent=Guild.roles[role]+' · '+rank(p)
+  content.innerHTML='<dl class="crewStats">'+stat('체력',p.hp+' / 100')+stat('전투 역량',ability(p,role))+
+   stat('여행 피로',fatigue+(fatigue>=14?' · 휴식 권장':''))+stat('성향',esc(p.trait))+'</dl>'+
+   '<dl class="crewFacts">'+stat('전투 기술',Guild.moveName(232,role)+'<small>'+effect+'</small>')+
+   (a?stat('착용 장비',Guild.gear[role]+' +'+a.gear)+stat('길드 경험치',a.xp):'')+
+   (a?.expertise!==undefined?stat('여행 특기',GuildCampaign.names[a.expertise]):'')+
+   (travel&&hasCompanion(p,team)?stat('동행','인연 있는 대원과 함께 여행'):'')+'</dl>'
+  const action=$('#crewDetailAction')
+  action.hidden=!onPick
+  pick.textContent=index>=0?order(index,travel)+' 자리에서 빼기':team.length>=capacity?'편성 3명 완료':'편성에 추가'
+  pick.disabled=index<0&&team.length>=capacity
+  pick.classList.toggle('primary',index<0)
+  pick.onclick=()=>{onPick?.(p.id);desk.close()}
+  source='crewDetails:'+p.id
+  desk.showModal()
+  content.scrollTop=0
+  $('#crewDetailBack').focus({preventScroll:true})
+  Art.portrait($('#crewDetailPortrait').getContext('2d'),p,'#335146')
+ }
+ $('#crewDetailBack').onclick=()=>desk.close()
+ desk.addEventListener('close',()=>{
+  $('#guildRoster button[data-do="'+source+'"]')?.focus({preventScroll:true})
+ })
+ return {ability,roster,formation,detailButton,show,close(){if(desk.open)desk.close()}}
+})()
+
+;
 const GuildDesk=(()=>{
  const desk=$('#guildDesk'),list=$('#guildRoster'),orders=$('#guildOrders'),entry=$('#guildOpen')
  const travelEntry=$('#travelOpen'),village=$('#river'),villageTools=$('#villageTools')
@@ -7687,6 +7804,7 @@ const GuildDesk=(()=>{
   desk.classList.toggle('result-desk',!!result)
   desk.classList.toggle('simple-trip',simple)
   desk.classList.toggle('inventory-desk',inventory)
+  desk.classList.toggle('crew-plan',mode==='team'&&!active)
   close.textContent=inventory&&inventoryFrom?'뒤로':'닫기'
   packNav.hidden=!inventory
   const titles={team:'길드 원정',travel:'교역 준비',office:'길드 운영',shop:'영입과 성장',result:'원정 결과'}
@@ -7719,21 +7837,21 @@ const GuildDesk=(()=>{
    return
   }
   team=team.filter(id=>pool.some(p=>p.id===id))
-  let head=''
   if(mode==='team'){
-   head='<div class="missions">'+g.sites.map((s,i)=>button('site:'+i,'<b>'+Guild.places[i]+'</b><br>'+(i?'석재 +24':'식량 +18')+'<br>위험 '+s.threat+((g.count+1)%3===0||s.threat>30?' · 일기토':''),false,(i?'mine':'forest')+(site===i?' chosen':''))).join('')+'</div>'
-   $('#guildPicked').textContent=team.map(id=>pool.find(p=>p.id===id).name).join(' → ')||'대원 2~3명 선택 · 첫 대원이 선봉'
-   $('#guildGo').textContent=c.food<7?'식량 7 이상 필요':team.length<2?'편성 중':'출발　식량 −'+team.length*2
+   const head='<div class="missions">'+g.sites.map((s,i)=>button('site:'+i,'<b>'+Guild.places[i]+'</b><br>'+(i?'석재 +24':'식량 +18')+'<br>위험 '+s.threat+((g.count+1)%3===0||s.threat>30?' · 일기토':''),false,(i?'mine':'forest')+(site===i?' chosen':''))).join('')+'</div>'
+   $('#guildPicked').innerHTML='대원 '+team.length+' / 3명<small class="crewFood">마을 식량 '+Math.floor(c.food)+'</small>'
+   $('#guildGo').textContent=c.food<7?'식량 7 이상 필요':team.length<2?'대원 2명 필요':'출발　식량 −'+team.length*2
    $('#guildGo').disabled=team.length<2||c.food<7
-  }else{
-   head=button('level',level===5?'길드 최고 단계':'길드 확장 · 체력 +8　석재 '+level*10+' · '+level+'승 필요',level>=5||g.wins<level||c.stone<level*10,'wide')
+   pool.sort((a,b)=>Number(!!b.quest)-Number(!!a.quest))
+   list.innerHTML=head+CrewUI.formation(pool,team)+'<h3>출전 가능 '+pool.length+'명</h3>'+CrewUI.roster(pool,team)+lastResult
+   return
   }
+  const head=button('level',level===5?'길드 최고 단계':'길드 확장 · 체력 +8　석재 '+level*10+' · '+level+'승 필요',level>=5||g.wins<level||c.stone<level*10,'wide')
   const rows=pool.sort((a,b)=>Number(!!b.quest)-Number(!!a.quest)).map(p=>{
-   const role=Guild.vocation(p),a=p.quest,idx=team.indexOf(p.id)
-   const stat=Math.round([p.power,(p.power+p.charm)/2,p.wit+p.magic*2][role])
+   const role=Guild.vocation(p),a=p.quest
+   const stat=CrewUI.ability(p,role)
    const text='<b>'+esc(p.name)+'　'+Guild.roles[role]+'</b><small>역량 '+stat+' · '+(a?Guild.grade(a.wins)+'급　경험 '+a.xp+' · '+Guild.gear[role]+' +'+a.gear:'신입 · '+esc(p.trait))+'</small>'
-   if(mode==='team')return button('pick:'+p.id,'<span>'+(idx<0?'＋':idx+1)+'</span>'+text,idx<0&&team.length===3,'member'+(idx>=0?' chosen':''))
-   return '<div class="member">'+text+'<div>'+(a?button('manageGear:'+p.id,'장비 보기')+button('train:'+p.id,'훈련 · 식량 6',a.xp>=160||c.food<13):button('hire:'+p.id,'영입'))+'</div></div>'
+   return '<div class="member">'+text+'<div>'+CrewUI.detailButton(p)+(a?button('manageGear:'+p.id,'장비 보기')+button('train:'+p.id,'훈련 · 식량 6',a.xp>=160||c.food<13):button('hire:'+p.id,'영입'))+'</div></div>'
   })
   list.innerHTML=head+'<h3>출전 가능　'+pool.length+'명</h3>'+rows.join('')+(pool.length<2?'<p>마을에서 대원들의 회복을 기다립니다.</p>':'')+lastResult
  }
@@ -7741,6 +7859,13 @@ const GuildDesk=(()=>{
   if(owner!==w){team=[];site=0;owner=w}
   if(previousTeam)team=previousTeam.slice()
   mode=page;desk.showModal();render();list.scrollTop=0
+ }
+ function pickMember(id){
+  if(team.includes(id))team=team.filter(i=>i!==id)
+  else if(team.length<3&&Guild.candidates(w).some(p=>p.id===id)&&!w.guild.party&&!w.guild.trip&&w.guild.manual)team=team.concat(id)
+ }
+ function renderAtScroll(){
+  const y=list.scrollTop;render();list.scrollTop=y
  }
  function showInventory(pane='bag',id=0){
   inventoryFrom=desk.open?mode:''
@@ -7757,6 +7882,7 @@ const GuildDesk=(()=>{
   if(mode==='inventory'&&inventoryFrom){mode=inventoryFrom;render();list.scrollTop=0;return}
   desk.close()
  }
+ desk.addEventListener('close',()=>CrewUI.close())
  packNav.onclick=e=>{
   const pane=e.target.closest('button')?.dataset.pane
   if(!pane||pane===inventoryPane)return
@@ -7797,6 +7923,12 @@ const GuildDesk=(()=>{
   }else if(action==='sendReserve')run(265,id)
   else if(action==='openBag'){showInventory();return}
   else if(action==='manageGear'){showInventory('gear',id);return}
+  else if(action==='crewDetails'){
+   const p=Guild.candidates(w).find(p=>p.id===id)
+   if(p)CrewUI.show(p,{travel:mode==='travel',team},mode==='team'||mode==='travel'?id=>{pickMember(id);renderAtScroll()}:null)
+   else renderAtScroll()
+   return
+  }
   else if(action==='inventoryRecruit'){mode='shop';render();list.scrollTop=0;return}
   else if(action==='gear'||action==='forge'){
    equipmentId=id
@@ -7865,7 +7997,11 @@ const GuildDesk=(()=>{
   else if(action==='alternate')TravelUI.toggle()
   else if(action==='route'||action==='tradeAgain')TravelUI.select(id)
   else if(action==='site')site=id
-  else if(action==='pick')team=team.includes(id)?team.filter(i=>i!==id):team.concat(id)
+  else if(action==='pick'){
+   pickMember(id);renderAtScroll()
+   list.querySelector('button.crewPick[data-do="'+b.dataset.do+'"]')?.focus({preventScroll:true})
+   return
+  }
   else run({level:225,train:226,hire:227}[action],id||0)
   const y=action==='tradeAgain'?0:list.scrollTop;render();list.scrollTop=y
  }
@@ -7885,6 +8021,7 @@ const GuildDesk=(()=>{
   if(key===signature&&owner===w)return
   signature=key
   if(owner!==w){
+   CrewUI.close()
    if(desk.open&&mode==='inventory')desk.close()
    team=[];site=0;owner=w
   }
@@ -7962,7 +8099,6 @@ const TravelUI=(()=>{
  const overlay=$('#journey'),sheet=$('#roadSheet'),body=$('#roadBody'),foot=$('#roadFoot'),map=$('#roadMap')
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const btn=(k,text,off=false,i=0,main=false,goal='')=>'<button data-trip="'+k+'" data-item="'+i+'"'+(goal?' data-goal="'+goal+'"':'')+' '+(off?'disabled':'')+' class="'+(main?'primary':'')+'">'+text+'</button>'
- const wear=p=>Growth.fatigue(w,p)
  const receipt=$('#roadReceipt'),receipts=new Set([241,242,243,245,249,252,257,281,282,291,352,353,397,404])
  let simple=false
  try{simple=sessionStorage.getItem('vivarium-travel-view')==='simple'}catch{}
@@ -8087,14 +8223,14 @@ const TravelUI=(()=>{
   const go=$('#guildGo')
   go.disabled=!chosen||team.length<2||w.cities[0].food<chosen.food+5
   go.textContent=!chosen?'교역로 없음':team.length<2?(simple?'대원 2명 필요':'편성 중'):go.disabled?'식량 부족':simple?'짐 준비로':'짐 준비 · 식량 −'+chosen.food
-  $('#guildPicked').textContent=team.map(id=>pool.find(p=>p.id===id)?.name).join(' · ')||'여행할 대원 2~3명'
+  $('#guildPicked').textContent='대원 '+team.length+' / 3명'
   const log=w.guild.lastTrip
   const choices=simple?'':all.map(route=>{
    const r=route===standard?chosen:TradeSeason.withCrossing(w,route)
    const season=seasonArrival(r)
    return '<button data-do="route:'+r.dest+'" class="'+(route===standard?'chosen':'')+'"><b>'+(w.guild.atlas?.[r.dest]?'✦ ':'')+(w.guild.favorites?.includes(r.dest)?'★ ':'')+esc(w.cities[r.dest].name)+'</b>　'+r.legs+'개월<br>'+(r.alternate?'우회로':r.known?'샛길':r.sea?'수륙':'육로')+' · '+(!r.known&&r.danger>=5||w.guild.sites[0].threat>=30&&r.danger>=3?'위험':'보통')+' · 식량 '+r.food+'<br>'+(r.request?'밀가루 '+r.request.amount+'개 · '+r.request.amount*r.request.unit+'냥':'자유 교역') + (r.flood?'<br>봄철 물길 대기 포함':'')+ (Adventure.siege(w,r.dest)?'<br>공성 중 · 장터 폐쇄':'')+(w.guild.facilities?.[r.dest]?'<br>'+Growth.facilities[w.guild.facilities[r.dest].kind].name:'')+(TownLegacy.stall(w,r.dest)?'<br>특산품 가판대':'')+season+(ReturnLoop.offer(w,r,all)?'<br>귀환 보고서 전달 · +'+ReturnLoop.pay+'냥':'')+TradePlanUI.quote(r)+'</button>'
   }).join('')
-  const crewButtons=pool.map(p=>'<button class="member '+(team.includes(p.id)?'chosen':'')+'" data-do="pick:'+p.id+'" '+(!team.includes(p.id)&&team.length>=3?'disabled':'')+'><span>'+(team.includes(p.id)?'✓':'＋')+'</span><b>'+esc(p.name)+'　'+Guild.roles[Guild.vocation(p)]+'</b><small>'+esc(p.trait)+' · 체력 '+p.hp+(p.travelFatigue?' · 피로 '+wear(p)+(wear(p)>=14?' · 휴식 권장':''):'')+(team.some(id=>[p.friend,p.spouse,p.quest?.partner].includes(id))?' · 인연 동행':'')+'</small></button>').join('')
+  const crewButtons=CrewUI.roster(pool,team,true)
   const roster=$('#guildRoster'),mapHTML=chosen?'<canvas id="planMap"></canvas>':'<p>다른 마을과 연결되는 길이 없습니다.</p>'
   const extra=(
    (chosen?'<div class="itineraryButtons"><button data-do="riskLayer" aria-pressed="'+showRisk+'">'+(showRisk?'위험 표시 끄기':'지도에 위험 표시')+'</button>'+(showRisk?'<small>원 · 험지 / 사각형 · 최근 관측 / 점선 사각형 · 오래된 관측</small>':'')+'</div>':'')+
@@ -9319,7 +9455,6 @@ const ReturnLoopUI=(()=>{
     '<b>'+town(w,option)+'</b><small>'+option.legs+'개월 · 식량 '+option.food+'</small><small>'+
     (blocked?'공성 중':support?'귀환 보고서 · +'+ReturnLoop.pay+'냥':request)+'</small></button>'
   }).join('')
-  const crew=team.map(id=>esc(pool.find(p=>p.id===id)?.name??'')).join(' · ')
   return '<section class="travelBasics" aria-label="여행 준비">'+
    '<div class="travelStep"><h3>목적지</h3><small>마을 식량 '+Math.floor(h.food)+' · 운영금 '+Travel.cash(w)+'냥</small></div>'+
    (routesHTML?'<div class="simpleRoutes">'+routesHTML+'</div>':'<p>다른 마을로 가는 길이 없습니다.</p>')+
@@ -9328,11 +9463,11 @@ const ReturnLoopUI=(()=>{
     (closed?'<small>'+town(w,r)+' 장터 공성 중 · '+fmt(w.tick)+'</small>':'')+
     (missing&&ReturnLoop.canProvision(w)?'<button data-do="tripProvisions">밀가루 1로 식량 마련</button>':'')+
     '<button data-do="waitRoute">본거지에서 1개월 대기</button></div>':'')+
-   '<div class="simpleCrew"><div class="travelStep"><h3>동행 대원</h3><small>'+team.length+'명 선택</small></div>'+
-   (team.length?'<p>'+crew+'</p>':'')+
+   '<div class="simpleCrew"><div class="travelStep"><h3>동행 대원</h3></div>'+
+   CrewUI.formation(pool,team,true)+
    (companion?'<button data-do="pick:'+s.who+'" '+(team.length>=3?'disabled':'')+'>'+esc(s.name)+' 동행에 추가</button>':'')+
    (team.length<2?'<button class="primary" data-do="rotate" '+(pool.length<2?'disabled':'')+'>추천 대원 2명 선택</button>':'')+
-   '<details id="tripCrew"'+($('#tripCrew')?.open?' open':'')+'><summary>'+ (team.length?'대원 바꾸기':'직접 대원 고르기')+
+   '<details id="tripCrew"'+($('#tripCrew')?.open?' open':'')+'><summary>'+ (team.length?'대원 고르기 · '+pool.length+'명 가능':'직접 대원 고르기')+
    '</summary>'+crewButtons+'</details></div></section>'
  }
  function summary(r,team,pool,crewButtons,routes,purpose){
@@ -9357,7 +9492,8 @@ const ReturnLoopUI=(()=>{
    (team.length<2?'<small class="tripWarning">출발까지 대원 '+(2-team.length)+'명 필요</small>':'')+
    (canJoin?'<button data-do="pick:'+follow.who+'" '+(team.length>=3?'disabled':'')+'>'+esc(follow.name)+' 동행에 추가</button>':'')+
    '<button data-do="rotate" '+(pool.length<2?'disabled':'')+'>'+(team.length<2?'빠른 편성 · 대원 2명':'피로 낮은 대원으로 편성')+'</button>'+
-   '<details id="tripCrew"'+($('#tripCrew')?.open?' open':'')+'><summary>대원 '+team.length+'/3 · '+(team.map(id=>esc(pool.find(p=>p.id===id)?.name??'')).join(' · ')||'편성')+
+   CrewUI.formation(pool,team,true)+
+   '<details id="tripCrew"'+($('#tripCrew')?.open?' open':'')+'><summary>대원 고르기 · '+pool.length+'명 가능'+
    '</summary>'+crewButtons+'</details></section>'
  }
  function purposeLabel(purpose,follow){
