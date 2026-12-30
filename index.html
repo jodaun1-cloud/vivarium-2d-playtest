@@ -402,7 +402,6 @@ main footer{color:#bdcabe;gap:8px}
 #villageMenuBody{display:grid;gap:13px;padding:12px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#6d897a #152e27;min-height:0}
 .villageMenuGroup h3{margin:0 0 5px;color:#d3dccb;font-size:13px;font-weight:700}
 .villageMenuActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.villageMenuActions.records{grid-template-columns:repeat(3,minmax(0,1fr))}
 #river #villageMenu button{min-width:44px;min-height:44px;padding:6px 7px;border:1px solid #617e6e;border-radius:8px;background:#213d32;color:#f5ecd8;box-shadow:none;line-height:1.3}
 #river #villageMenu .villageMenuActions button{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px}
 #river #villageMenu button:hover,#river #villageMenu button:focus-visible{outline:2px solid #e9cc96;outline-offset:1px;background:#304b3d}
@@ -485,6 +484,7 @@ main footer{color:#bdcabe;gap:8px}
    <button type="button" data-village="news">최근 소식</button>
    <button type="button" data-village="adventure">모험 일지</button>
    <button type="button" data-village="grove">숲 일지</button>
+   <button type="button" data-village="save">저장·복귀</button>
   </div></div>
   <div class="villageMenuGroup"><h3>화면과 소리</h3><div class="villageMenuActions">
    <button type="button" id="villageMenuNames" data-village="names" aria-pressed="false"><b>주민 이름</b><small></small></button>
@@ -598,6 +598,7 @@ main footer{color:#bdcabe;gap:8px}
 #river #guildDesk.simple-trip button.primary,#river #journey .simple-road button.primary{background:#ecc986;color:#242718;border-color:#ecc986;font-weight:800}
 #river #guildDesk.simple-trip button:focus-visible,#river #journey .simple-road button:focus-visible,#river .travelMore summary:focus-visible{outline:2px solid #ffe0a1;outline-offset:2px}
 #river #guildDesk.simple-trip .simpleRoute:focus-visible{outline-offset:3px}
+#river #guildDesk.simple-trip .crewRecommend{font-size:14px}
 #river #guildDesk.simple-trip #guildGo{min-width:116px}
 .travelBasics{padding:0;border:0;display:grid;gap:11px}
 .travelBasics .travelStep{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
@@ -7874,6 +7875,8 @@ villageMenu.onclick=async e=>{
   if(action==='scenery'){
    Stage.close();book.hidden=true;$('#rClose').click()
    $('#rHide').click();$('#rHide').focus()
+  }else if(action==='save'){
+   await menu()
   }else if(action==='news'){
    Stage.close();book.hidden=true;$('#rClose').click();$('#rRecent').showPopover()
   }else{
@@ -9860,10 +9863,10 @@ const ReturnLoopUI=(()=>{
     (missing&&ReturnLoop.canProvision(w)?'<button data-do="tripProvisions">밀가루 1로 식량 마련</button>':'')+
     '<button data-do="waitRoute">본거지에서 1개월 대기</button></div>':'')+
    '<div class="simpleCrew"><div class="travelStep"><h3>동행 대원</h3></div>'+
+   (team.length<2?'<button class="primary crewRecommend" data-do="rotate" '+(pool.length<2?'disabled':'')+'>추천 대원 2명 선택</button>':'')+
    '<p class="crewNext">'+(team.length>=2?'대원이 정해졌어요. 짐 준비로 넘어가세요.':team.length===1?'함께 갈 대원을 한 명 더 고르세요.':'두 명부터 출발할 수 있어요. 추천을 받거나 직접 고르세요.')+'</p>'+
    CrewUI.formation(pool,team,true)+
    (companion?'<button data-do="pick:'+s.who+'" '+(team.length>=3?'disabled':'')+'>'+esc(s.name)+' 동행에 추가</button>':'')+
-   (team.length<2?'<button class="primary" data-do="rotate" '+(pool.length<2?'disabled':'')+'>추천 대원 2명 선택</button>':'')+
    '<details id="tripCrew"'+($('#tripCrew')?.open?' open':'')+'><summary>'+ (team.length?'대원 고르기 · '+pool.length+'명 가능':'직접 대원 고르기')+
    '</summary>'+crewButtons+'</details></div></section>'
  }
